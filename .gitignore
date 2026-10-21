@@ -1,0 +1,10 @@
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+/tools/playwright/.auth/
+/tools/playwright/.env
+/tools/testRigor/.env
+/tools/playwright/test-summary/html-report/
+/tools/playwright/video-demo-playwright.md
+/tools/testRigor/video-demo-testRigor.md

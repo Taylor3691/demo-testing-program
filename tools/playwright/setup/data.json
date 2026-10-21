@@ -1,0 +1,8 @@
+{
+  "baseUrl": "http://localhost:5173",
+  "apiUrl": "http://localhost:3000",
+  "searchCases": [
+    { "searchTerm": "iPhone 15 Pro Max", "expectedProduct": "iPhone 15 Pro Max" },
+    { "searchTerm": "Samsung Galaxy S24 Ultra", "expectedProduct": "Samsung Galaxy S24 Ultra" }
+  ]
+}
