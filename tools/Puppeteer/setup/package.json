@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "test:basic": "set \"NODE_PATH=%CD%\\node_modules\" && node ..\\test-cases\\basic-test\\TC-REG-001.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.13.0"
+  }
+}

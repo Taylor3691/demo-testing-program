@@ -1,0 +1,10 @@
+{
+  "name": "eshop-cypress-basic-test",
+  "private": true,
+  "scripts": {
+    "test": "cypress run --config-file cypress.config.js"
+  },
+  "devDependencies": {
+    "cypress": "^16.1.1"
+  }
+}
