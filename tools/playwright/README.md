@@ -38,6 +38,12 @@ Sau khi khởi động SUT, chạy `npx playwright codegen --target=playwright-t
 
 Lời thoại quay video chi tiết nằm trong `video-demo-playwright.md`; Git chủ động bỏ qua tệp kịch bản quay này.
 
+Kịch bản video riêng để giới thiệu/cài đặt và tạo project mới nằm trong `video-install-playwright.md` (cũng được Git bỏ qua theo yêu cầu).
+
 ## Git và giới hạn
 
 Git bỏ qua `node_modules`, kết quả chạy, báo cáo HTML và `.env`/trạng thái xác thực riêng. Mã test, cấu hình, dữ liệu mẫu và tài liệu vẫn được theo dõi. Đã chạy `npm test` sau khi cài dependency/browser và khởi động SUT: 1 test đạt. Backend seed lại `database.sqlite` khi khởi động; tệp đã được khôi phục sau lần chạy. Cài dependency frontend/backend ghi nhận lần lượt 19 và 5 cảnh báo lỗ hổng từ dependency hiện có; không chạy lệnh tự sửa.
+
+## Demo Video
+
+[Watch the Playwright demo video](https://youtu.be/oaj5BZe5qu4)

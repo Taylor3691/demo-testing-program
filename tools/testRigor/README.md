@@ -35,6 +35,12 @@ Trong testRigor, mở **Test Data → Data Sets**, tạo dataset, vào **Rows �
 
 Cài tiện ích testRigor Recorder trên Chrome. Tạo suite Desktop Web với URL SUT runner có thể truy cập, chọn **Start new recording**, thêm sản phẩm vào giỏ, mở trang giỏ rồi dừng ghi. Lưu test case được tạo, chạy/replay và đối chiếu với `test-cases/record-and-playback/cart-recorder.test`. Cần tài khoản/workspace testRigor; runner đám mây không thể mặc định truy cập `localhost`.
 
+Kịch bản video giới thiệu/cài đặt và tạo suite mới nằm trong `video-install-testRigor.md`; Git bỏ qua file kịch bản này theo yêu cầu.
+
 ## Git và giới hạn
 
 Git bỏ qua `.env` để không đưa bí mật lên phiên bản, nhưng vẫn giữ kịch bản, cấu hình mẫu và tài liệu. Chưa thực thi testRigor vì môi trường hiện không cung cấp workspace/credentials; kết quả chạy cần được xác nhận trực tiếp trên nền tảng.
+
+## Demo Video
+
+[Watch the testRigor demo video](https://youtu.be/DYEvbOVv4bI)
