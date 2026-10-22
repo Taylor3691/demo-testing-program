@@ -43,4 +43,4 @@ Git bỏ qua `.env` để không đưa bí mật lên phiên bản, nhưng vẫn
 
 ## Demo Video
 
-[Watch the testRigor demo video](https://youtu.be/DYEvbOVv4bI)
+[Watch the testRigor demo video](https://youtu.be/fIPrAvGE5W4)
