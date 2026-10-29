@@ -1,3 +1,4 @@
+# Demo cài đặt
 stagehand+midscene: https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3
 testRigor: https://www.youtube.com/watch?v=fIPrAvGE5W4
 playwright: https://www.youtube.com/watch?v=oaj5BZe5qu4
@@ -5,3 +6,29 @@ browuser: https://www.youtube.com/watch?v=5zfyfkAiPEw
 selenium: https://www.youtube.com/watch?v=nB9v7bolzTw
 Crypress: https://youtu.be/aCL3zg8R6J8
 Puppeter: https://youtu.be/mUjdHkKioJo
+
+# Demo luồng cơ bản
+Theo thứ tự: 
+ 1. Record & Playback 
+ 2. Checkpoints & Assertions
+ 3. Data-Driven Testing
+selenium
+browuser
+Crypress:
++ https://youtu.be/fn-iB0vuXGU
++ https://youtu.be/0mTKGd4Rts4
++ https://youtu.be/ZN7fuhALpY0
+
+Puppeter
++ https://youtu.be/r6htZGw4x-U
++ https://youtu.be/VUT93LGoQ9g
++ https://youtu.be/9MM-k5MO8OA
+
+stagehand + midscene: https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
+
+Playwright record: https://youtu.be/u15L_yxzcv8
+Playwright assertions: https://youtu.be/EjBuXzOAlBI
+Playwright data-driven: https://youtu.be/yXdRM9kgGsU
+TestRigor record: https://youtu.be/_msyN7INYHQ
+TestRigor assertions: https://youtu.be/5sYYpmk_lOk
+TestRigor data-driven: https://youtu.be/wi1Q09FtmWw
