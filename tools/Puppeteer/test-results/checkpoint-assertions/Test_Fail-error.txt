@@ -1,0 +1,6 @@
+TEST FAILED CÓ CHỦ ĐÍCH
+Thời gian: 2026-10-29T10:18:41.113Z
+AssertionError [ERR_ASSERTION]: Expected URL chứa "/inventory.html", Actual URL: "http://localhost:5173/cart"
+    at main (D:\HK7\Tester\demo-testing-program\tools\Puppeteer\test-cases\checkpoint-assertions\Test_Fail.js:86:12)
+Screenshot: D:\HK7\Tester\demo-testing-program\tools\Puppeteer\test-results\checkpoint-assertions\Test_Fail.png
+Video: D:\HK7\Tester\demo-testing-program\tools\Puppeteer\test-results\checkpoint-assertions\Test_Fail.mp4

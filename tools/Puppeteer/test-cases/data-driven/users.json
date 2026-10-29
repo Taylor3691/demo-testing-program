@@ -1,0 +1,34 @@
+[
+  {
+    "testName": "TC01 - Đăng nhập đúng thông tin",
+    "email": "test@eshop.com",
+    "password": "Test1234!",
+    "expectedResult": "PASS",
+    "expectedUrl": "/",
+    "errorMessage": ""
+  },
+  {
+    "testName": "TC02 - Sai mật khẩu",
+    "email": "test@eshop.com",
+    "password": "WrongPassword123",
+    "expectedResult": "FAIL",
+    "expectedUrl": "/login",
+    "errorMessage": "Đăng nhập thất bại. Vui lòng kiểm tra lại."
+  },
+  {
+    "testName": "TC03 - Để trống Email",
+    "email": "",
+    "password": "Test1234!",
+    "expectedResult": "FAIL_EMPTY",
+    "expectedUrl": "/login",
+    "errorMessage": ""
+  },
+  {
+    "testName": "TC04 - Để trống Password",
+    "email": "test@eshop.com",
+    "password": "",
+    "expectedResult": "FAIL_EMPTY",
+    "expectedUrl": "/login",
+    "errorMessage": ""
+  }
+]

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puppeteer Data-Driven Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; color: #1f2937; }
+    h1 { margin-bottom: 8px; }
+    .summary { display: flex; gap: 16px; margin: 20px 0; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 9px; text-align: left; }
+    th { background: #f3f4f6; }
+    .passed { color: #15803d; font-weight: bold; }
+    .failed { color: #b91c1c; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Puppeteer Data-Driven Testing Report</h1>
+  <div>Generated: 2026-10-29T10:20:05.726Z</div>
+  <div class="summary">
+    <div class="card">Total: <strong>4</strong></div>
+    <div class="card passed">Passed: 3</div>
+    <div class="card failed">Failed: 1</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Row</th><th>Test case</th><th>Email</th><th>Password</th>
+        <th>Expected result</th><th>Expected URL</th><th>Actual URL</th>
+        <th>Status</th><th>Duration</th><th>Error</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td>1</td>
+          <td>TC01 - Đăng nhập đúng thông tin</td>
+          <td>test@eshop.com</td>
+          <td>*********</td>
+          <td>PASS</td>
+          <td>/</td>
+          <td>http://localhost:5173/login</td>
+          <td class="failed">FAILED</td>
+          <td>47525 ms</td>
+          <td>Timed out after waiting 20000ms</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>TC02 - Sai mật khẩu</td>
+          <td>test@eshop.com</td>
+          <td>****************</td>
+          <td>FAIL</td>
+          <td>/login</td>
+          <td>/login</td>
+          <td class="passed">PASSED</td>
+          <td>17594 ms</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>TC03 - Để trống Email</td>
+          <td>(rỗng)</td>
+          <td>*********</td>
+          <td>FAIL_EMPTY</td>
+          <td>/login</td>
+          <td>/login</td>
+          <td class="passed">PASSED</td>
+          <td>11015 ms</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>TC04 - Để trống Password</td>
+          <td>test@eshop.com</td>
+          <td>(rỗng)</td>
+          <td>FAIL_EMPTY</td>
+          <td>/login</td>
+          <td>/login</td>
+          <td class="passed">PASSED</td>
+          <td>12062 ms</td>
+          <td>-</td>
+        </tr>
+    </tbody>
+  </table>
+</body>
+</html>
