@@ -1,7 +1,7 @@
 describe('Record and playback', () => {
   it('passes', () => {
     cy.visit('localhost:5173')
-
+    
     cy.get('#root a[href="/login"]').click();
     cy.get('[data-cy="email"]').click();
     cy.get('[data-cy="email"]').type('test@eshop.com');

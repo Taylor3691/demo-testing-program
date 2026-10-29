@@ -1,19 +1,27 @@
 const { defineConfig } = require("cypress");
+const path = require("path");
 
 module.exports = defineConfig({
   e2e: {
-    //baseUrl: "http://localhost:5173",
+    // baseUrl: "http://localhost:5173",
     specPattern: "../test-cases/**/*.cy.js",
     fixturesFolder: "../test-cases/data-driven",
     supportFile: false,
+
+    // Ghi hình & Chụp ảnh
     video: true,
     screenshotOnRunFailure: true,
-    screenshotsFolder: "cypress/screenshots",
-    videosFolder: "cypress/videos",
+
+    // Đảm bảo đường dẫn lưu screenshot/video rõ ràng
+    screenshotsFolder: "../test-cases/screenshots",
+    videosFolder: "../test-cases/videos",
+
+    // Tự động xóa kết quả cũ trước khi run mới
+    trashAssetsBeforeRuns: true,
 
     experimentalStudio: true,
     setupNodeEvents(on, config) {
-      // Khai báo các Node event/plugin của Cypress tại đây
+      // implement node event listeners here
     },
   },
 });

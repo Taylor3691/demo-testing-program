@@ -1,5 +1,5 @@
-describe('Kịch bản FAIL CÓ CHỦ ĐÍCH - Demo bắt lỗi Cypress', () => {
-    it('Báo lỗi FAIL do Expected URL không khớp với Actual URL', () => {
+describe('Kịch bản FAIL Assertion Luồng mua hàng đơn giản', () => {
+    it('Báo lỗi Fail do Expected URL không khớp với Actual URL', () => {
         //Mở trang chủ
         cy.visit('http://localhost:5173');
 
@@ -18,7 +18,7 @@ describe('Kịch bản FAIL CÓ CHỦ ĐÍCH - Demo bắt lỗi Cypress', () => 
         cy.get('header a[href="/cart"]').click();
 
         // Thực tế trang web chuyển hướng sang URL là: "/cart"
-        // Nhưng ta cố tình bắt Cypress kiểm tra sailà: "/inventory.html"
+        // Nhưng ta cố tình bắt Cypress kiểm tra sai là: "/inventory.html"
         cy.log('Đang kiểm tra cố ý sai Expected URL...');
         cy.url().should('include', '/inventory.html');
     });
