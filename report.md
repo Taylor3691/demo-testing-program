@@ -1379,7 +1379,7 @@ Phần 3 này tập trung về việc so sánh, phân tích, đưa ra kết lu�
 Sơ đồ dưới đây nối từng chức năng kiểm thử với phần ứng dụng cần kiểm thử:
 
 ```mermaid
-flowchart TB
+flowchart LR
     F["Chức năng kiểm thử"] --> UI["Giao diện / E2E"]
     UI --> DOM["DOM, biểu mẫu, điều hướng, session"]
     F --> CT["Component Testing"]
@@ -1555,7 +1555,7 @@ flowchart LR
 Sơ đồ phân cấp các lớp này giúp thấy rõ mỗi loại kiểm thử nhắm vào thành phần nào:
 
 ```mermaid
-flowchart TB
+flowchart LR
     APP["Ứng dụng web"] --> FRONT["Frontend"]
     FRONT --> COMP["Component cô lập"]
     COMP --> PROPS["Props, state, dữ liệu giả"]
@@ -1645,7 +1645,7 @@ flowchart TB
 Các loại bằng chứng có thể nhóm theo câu hỏi cần trả lời khi xem lại lần chạy:
 
 ```mermaid
-flowchart TB
+flowchart LR
     E["Bằng chứng kiểm thử"] --> STEP["Theo dõi từng bước"]
     STEP --> LOG["Command Log, DOM snapshot"]
     E --> VIS["Quan sát giao diện"]
@@ -1728,7 +1728,7 @@ flowchart TB
 Có thể nhìn các tiêu chí chọn Cypress qua ba nhánh: môi trường phát triển, mô hình vận hành và mức hỗ trợ AI:
 
 ```mermaid
-flowchart TB
+flowchart LR
     C["Tiêu chí đánh giá Cypress"] --> DEV["Môi trường phát triển"]
     DEV --> JS["Node.js, JavaScript / TypeScript"]
     C --> COST["Vận hành và chi phí"]
@@ -1820,9 +1820,629 @@ Chi phí trong bảng là mô hình tổng quát được ghi nhận trong các 
 
 # 4. Các quy trình kiểm thử
 ## 4.1 End-to-End Testing (E2E)
+
+**Pipeline chung:** Xác định hành trình người dùng và kết quả cần đạt; chuẩn bị môi trường, dữ liệu và trạng thái ban đầu; mở ứng dụng trong trình duyệt; thực hiện các thao tác qua giao diện; kiểm tra kết quả hiển thị cùng những tác động nghiệp vụ cần thiết; lưu bằng chứng, rồi dọn dữ liệu thử nghiệm.
+
+```mermaid
+flowchart LR
+    A["Kịch bản và tiêu chí đạt"] --> B["Chuẩn bị môi trường, dữ liệu"]
+    B --> C["Mở ứng dụng trong browser"]
+    C --> D["Thực hiện hành động người dùng"]
+    D --> E["Kiểm tra UI và kết quả nghiệp vụ"]
+    E --> F["Lưu log, ảnh, báo cáo"]
+    F --> G["Dọn dữ liệu thử nghiệm"]
+```
+
+**Cypress.**
+
+**Mục tiêu:** kiểm tra một luồng người dùng hoàn chỉnh qua UI và các tầng tích hợp của hệ thống.
+**Ví dụ:** đăng nhập bằng tài khoản hợp lệ và xác minh trang Dashboard xuất hiện.
+
+
+```mermaid
+flowchart LR
+    A["Spec + dữ liệu"] --> B["cy.visit() mở ứng dụng"]
+    B --> C["Query, click, nhập liệu"]
+    C --> D["Frontend gửi request"]
+    D --> E["Backend trả response"]
+    E --> F["DOM / URL cập nhật"]
+    F --> G["Retry assertion"]
+    G --> H["PASS/FAIL + Command Log, screenshot, video"]
+```
+
+*Cypress tương tác trực tiếp với browser và ghi lại Command Log.*
+
+**Puppeteer.**
+
+**Mục tiêu:** kiểm tra một hành trình hoàn chỉnh từ browser đến backend và dịch vụ tích hợp.
+**Ví dụ:** đăng nhập, truy cập Dashboard và xác minh URL, UI cùng request liên quan.
+
+
+```mermaid
+flowchart LR
+    A["Tạo BrowserContext"] --> B["Mở Page và ứng dụng"]
+    B --> C["Thực hiện hành trình UI"]
+    C --> D["Theo dõi request/response"]
+    D --> E["Assert URL, DOM và network"]
+    E --> F["Lưu screenshot, đóng context"]
+    F --> G["PASS / FAIL"]
+```
+
+*Puppeteer dùng BrowserContext riêng và cho phép quan sát traffic của browser.*
+
+**Playwright.**
+
+Kiểm thử toàn bộ luồng tương tác thực tế từ giao diện trình duyệt đến máy chủ backend.
+
+```mermaid
+flowchart LR
+    A["Chạy test và tạo context cô lập"] --> B["Điều hướng tới ứng dụng"]
+    B --> C["Locator thực hiện thao tác"]
+    C --> D["Request tới backend"]
+    D --> E["Auto-wait và assertion"]
+    E --> F["HTML report, trace, video"]
+```
+
+*Playwright dùng context cô lập, auto-wait và artifacts.*
+
+**testRigor.**
+
+Kiểm thử toàn bộ luồng người dùng thông qua các chỉ dẫn tiếng Anh tự nhiên được AI diễn dịch.
+
+```mermaid
+flowchart LR
+    A["Viết bước bằng Plain English"] --> B["Khởi tạo browser trên cloud"]
+    B --> C["Vision/NLP nhận diện phần tử"]
+    C --> D["Thực hiện thao tác UI"]
+    D --> E["Smart Waiting"]
+    E --> F["Lưu screenshot từng bước"]
+    F --> G["Pass/Fail + video"]
+```
+
+*testRigor diễn giải ngôn ngữ tự nhiên bằng Vision/NLP trên cloud.*
+
+**Stagehand.**
+
+Demo dùng repo `eshop-sut`, commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`, với React/Vite tại `http://localhost:5173` và backend Express/SQLite tại `http://localhost:3000`. Đặc tả đối chiếu là tài liệu yêu cầu nghiệp vụ EShop, nhất là FR-07, FR-08, FR-09 và FR-10. Luồng đi qua web, API và CSDL cục bộ; EShop không tích hợp cổng thanh toán thật hoặc sandbox bên thứ ba trong demo này.
+
+Mỗi lần chạy tạo một tài khoản test mới để không vướng giới hạn một lần dùng coupon. Người dùng đăng nhập qua UI, thêm một **Tai nghe AirPods Pro 2** giá **6.000.000 đồng** từ trang danh sách, mở giỏ rồi tới Checkout. Với `SAVE10`, FR-09 yêu cầu giảm 10%, tức còn **5.400.000 đồng**. Test ghi lại sai lệch nhưng không tạo đơn với số tiền sai; sau đó đổi sang `BIGBUY`, giảm cố định 50.000 đồng để tiếp tục nhánh checkout có kỳ vọng **5.950.000 đồng**. Cuối luồng, test gọi `GET /api/orders/my-orders` để kiểm tra số tiền, trạng thái đơn và kiểm tra lại giỏ theo FR-08.
+
+Trong EShop, phần có thể giao cho AI là nhận diện nút của đúng sản phẩm hoặc tìm ô coupon khi bố cục đổi. Phép tính giảm giá và trạng thái CSDL cần oracle xác định. Lỗi SAVE10 minh họa rõ điều này: thông báo “Áp dụng thành công” vẫn xuất hiện dù thành tiền sai. Khả năng hoàn thành thao tác vì vậy cần được đánh giá tách với khả năng phát hiện lỗi; lần chạy này chưa so sánh độ bền khi đổi UI hoặc đo chi phí AI.
+
+
+```mermaid
+flowchart LR
+    A["Tạo user và đăng nhập"] --> B["Chọn AirPods<br/>6.000.000 đồng"]
+    B --> C["observe() / act()<br/>áp SAVE10"]
+    C --> D["extract() đọc tiền"]
+    D --> E{"Đúng 5.400.000?"}
+    E -->|"Sai"| F["Ghi lỗi<br/>không tạo đơn"]
+    E -->|"Đúng"| G["Tiếp tục BIGBUY"]
+    F --> G
+    G --> H["act() + extract()<br/>đối chiếu 5.950.000"]
+    H --> I["Checkout và GET my-orders"]
+    I --> J["Assert đơn hàng, trạng thái,<br/>giỏ rỗng"]
+```
+
+*EShop dùng observe/act/extract của Stagehand cùng oracle API; lần chạy được ghi nhận chưa bật AI.*
+
+**Midscene.**
+
+Demo dùng repo `eshop-sut`, commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`, với React/Vite tại `http://localhost:5173` và backend Express/SQLite tại `http://localhost:3000`. Đặc tả đối chiếu là tài liệu yêu cầu nghiệp vụ EShop, nhất là FR-07, FR-08, FR-09 và FR-10. Luồng đi qua web, API và CSDL cục bộ; EShop không tích hợp cổng thanh toán thật hoặc sandbox bên thứ ba trong demo này.
+
+Mỗi lần chạy tạo một tài khoản test mới để không vướng giới hạn một lần dùng coupon. Người dùng đăng nhập qua UI, thêm một **Tai nghe AirPods Pro 2** giá **6.000.000 đồng** từ trang danh sách, mở giỏ rồi tới Checkout. Với `SAVE10`, FR-09 yêu cầu giảm 10%, tức còn **5.400.000 đồng**. Test ghi lại sai lệch nhưng không tạo đơn với số tiền sai; sau đó đổi sang `BIGBUY`, giảm cố định 50.000 đồng để tiếp tục nhánh checkout có kỳ vọng **5.950.000 đồng**. Cuối luồng, test gọi `GET /api/orders/my-orders` để kiểm tra số tiền, trạng thái đơn và kiểm tra lại giỏ theo FR-08.
+
+Trong EShop, phần có thể giao cho AI là nhận diện nút của đúng sản phẩm hoặc tìm ô coupon khi bố cục đổi. Phép tính giảm giá và trạng thái CSDL cần oracle xác định. Lỗi SAVE10 minh họa rõ điều này: thông báo “Áp dụng thành công” vẫn xuất hiện dù thành tiền sai. Khả năng hoàn thành thao tác vì vậy cần được đánh giá tách với khả năng phát hiện lỗi; lần chạy này chưa so sánh độ bền khi đổi UI hoặc đo chi phí AI.
+
+
+```mermaid
+flowchart LR
+    A["Tạo user và đăng nhập"] --> B["Chọn AirPods<br/>6.000.000 đồng"]
+    B --> C["aiInput() / aiTap()<br/>áp SAVE10"]
+    C --> D["aiNumber() đọc tiền"]
+    D --> E{"Đúng 5.400.000?"}
+    E -->|"Sai"| F["Ghi lỗi<br/>không tạo đơn"]
+    E -->|"Đúng"| G["Tiếp tục BIGBUY"]
+    F --> G
+    G --> H["aiInput() / aiTap()<br/>đối chiếu 5.950.000"]
+    H --> I["Checkout và GET my-orders"]
+    I --> J["Assert đơn hàng, trạng thái,<br/>giỏ rỗng"]
+```
+
+*EShop dùng aiTap/aiInput/aiNumber của Midscene cùng oracle API; lần chạy được ghi nhận chưa bật AI.*
+
+**Selenium.**
+
+**Mục tiêu:** Kiểm tra một quy trình nghiệp vụ hoàn chỉnh từ góc nhìn người dùng, có thể đi qua nhiều trang và liên quan đến backend, cơ sở dữ liệu thông qua giao diện.
+
+**Ví dụ:** Đăng nhập → Tìm sản phẩm → Thêm vào giỏ → Đặt hàng → Xác minh thông báo xác nhận. Selenium xác minh hành vi từ trình duyệt; để kiểm tra chính xác dữ liệu nội bộ có thể bổ sung API/DB assertions.
+
+
+```mermaid
+flowchart LR
+    A["Khởi tạo WebDriver"] --> B["Mở ứng dụng"]
+    B --> C["Thực hiện bước nghiệp vụ"]
+    C --> D{"Điều kiện trung gian đạt?"}
+    D -->|"Có"| E["Tiếp tục các bước"]
+    E --> F["Assert kết quả cuối"]
+    D -->|"Không"| G["Ghi FAIL và bằng chứng"]
+    F --> H{"Toàn bộ tiêu chí đạt?"}
+    H -->|"Có"| I["Ghi PASS"]
+    H -->|"Không"| G
+    I --> J["Đóng phiên, dọn dữ liệu"]
+    G --> J
+```
+
+*Selenium chạy các bước xác định và kiểm tra điều kiện trung gian qua WebDriver.*
+
+**Browser Use.**
+
+**Mục tiêu:** Kiểm thử một luồng nghiệp vụ hoàn chỉnh qua nhiều trang hoặc chức năng, từ đầu vào đến kết quả cuối cùng.
+
+**Ví dụ:** Truy cập cửa hàng → tìm sản phẩm → thêm vào giỏ → tiến hành đặt hàng trong môi trường kiểm thử → kiểm tra xác nhận đơn hàng.
+
+
+```mermaid
+flowchart LR
+    A["Cung cấp mục tiêu + tiêu chí"] --> B["Agent quan sát trang"]
+    B --> C["LLM lập bước kế tiếp"]
+    C --> D["Agent thực hiện thao tác"]
+    D --> E["Kiểm tra trạng thái mới"]
+    E --> F{"Còn bước cần làm?"}
+    F -->|"Có"| B
+    F -->|"Không"| G["Đối chiếu success criteria"]
+    G --> H{"Đạt yêu cầu?"}
+    H -->|"Có"| I["PASS + lịch sử"]
+    H -->|"Không"| J["FAIL + bước lỗi"]
+```
+
+*Browser Use lặp observe-plan-act và tự đánh giá tiêu chí hoàn thành.*
+
+**Katalon Studio.**
+
+Kiểm thử trọn vẹn hành trình người dùng trên giao diện trình duyệt thật từ lúc khởi tạo đến khi xuất báo cáo.
+
+```mermaid
+flowchart LR
+    A["Chạy Test Suite<br/>Profile + Browser"] --> B["Khởi chạy WebDriver"]
+    B --> C["Mở URL và lấy Test Object"]
+    C --> D{"Locator chính hoạt động?"}
+    D -->|"Có"| E["Thực thi keyword + Smart Wait"]
+    D -->|"Không"| F["Thử locator dự phòng<br/>Self-healing"]
+    F --> E
+    E --> G["Checkpoint / WebUI.verify*"]
+    G --> H["Report, log, screenshot, TestOps"]
+```
+
+*Katalon kết hợp Object Repository, WebDriver và nhánh self-healing.*
+
+**mabl.**
+
+Kiểm thử toàn diện luồng người dùng đa trình duyệt được kích hoạt tự động từ sự kiện triển khai CI/CD.
+
+```mermaid
+flowchart LR
+    A["CI/CD deployment event"] --> B["mabl Cloud chọn plan"]
+    B --> C["Mở browser đa trình duyệt"]
+    C --> D["Tìm phần tử và thao tác"]
+    D --> E{"Selector cũ còn khớp?"}
+    E -->|"Có"| G["Chạy assertion"]
+    E -->|"Không"| F["Adaptive auto-healing"]
+    F --> G
+    G --> H["Lưu Screenshot, DOM, HAR, console"]
+    H --> I["Pass/Fail + AI failure summary"]
+```
+
+*mabl được kích hoạt từ CI/CD và chạy trên cloud với adaptive auto-healing.*
+
 ## 4.2 Component Testing
+
+**Pipeline chung:** Chọn component và trạng thái cần kiểm tra; tạo fixture cho props, state và dữ liệu; mount component trong browser hoặc môi trường render; thực hiện tương tác; kiểm tra DOM, sự kiện và kết quả hiển thị; sau cùng unmount và xóa fixture để test kế tiếp bắt đầu sạch.
+
+```mermaid
+flowchart LR
+    A["Chọn component + trạng thái"] --> B["Chuẩn bị props, fixture, mock"]
+    B --> C["Mount component"]
+    C --> D["Tương tác"]
+    D --> E["Assert DOM, event, state"]
+    E --> F["Unmount / reset"]
+```
+
+**Cypress.**
+
+**Mục tiêu:** kiểm tra độc lập giao diện, trạng thái và hành vi của một component.
+**Ví dụ:** mount `LoginButton` với prop `disabled` và xác minh bằng `.should('be.disabled')`.
+
+```mermaid
+flowchart LR
+    A["Chọn component + props"] --> B["Khởi động dev server"]
+    B --> C["cy.mount() trong browser"]
+    C --> D["Tương tác với component"]
+    D --> E["Assert DOM, state, event"]
+    E --> F["Command Log + PASS/FAIL"]
+```
+
+*Cypress Component Testing dùng dev server và cy.mount().*
+
+**Playwright.** Mô hình component hiện được tổ chức như một test browser thông thường: component được bọc trong story, render qua gallery page do dự án phục vụ, rồi fixture `mount` trả locator để thao tác và assert. Vì gallery thuộc dev server của dự án, story quyết định providers, props và mock của từng trạng thái ([tài liệu Component Testing](https://playwright.dev/docs/test-components)).
+
+```mermaid
+flowchart LR
+    A["Story: props, providers, mock"] --> B["Dev server phục vụ gallery"]
+    B --> C["Mount fixture nạp story"]
+    C --> D["Locator tương tác component"]
+    D --> E["Assertion và artifacts"]
+```
+
+*Playwright Component Testing render story qua gallery do project phục vụ.*
+
+**Puppeteer.** Puppeteer điều khiển trang browser nhưng không tự cung cấp fixture mount cho framework component. Muốn kiểm tra component, cần render nó trong một host như Storybook hoặc trang demo, rồi kiểm tra giao diện đã render; test đó phụ thuộc host page.
+
+**testRigor.** Kịch bản tập trung vào hành vi người dùng trên giao diện đang chạy, không mount component độc lập bằng framework fixture. Có thể kiểm tra một component thông qua trang chứa nó, nhưng phạm vi sẽ bao gồm host app và assertion theo hành vi hiển thị.
+
+**Stagehand.**
+
+Stagehand có thể thao tác component đã render trong trang Storybook hoặc một host kiểm thử. SDK không cung cấp cơ chế mount component; framework host đảm nhiệm props, mock dependency và kiểm tra sự kiện. API browser hỗ trợ tương tác, còn test host hoặc runner xác định kết quả.
+
+
+```mermaid
+flowchart LR
+    A["Host framework khai báo story,<br/>props và mock"] --> B["Host mount component"]
+    B --> C["Browser hiển thị component"]
+    C --> D["Stagehand observe / act"]
+    D --> E["Framework runner assert event,<br/>state và kết quả"]
+```
+
+*Stagehand tương tác với component đã render; việc mount thuộc host framework.*
+
+**Midscene.**
+
+Midscene có thể thao tác component đã render trên một trang host như Storybook. Việc mount, cấp props, mock dependency và kiểm tra sự kiện thuộc framework host. Tích hợp Midscene với Playwright không tự tạo ra khả năng mount component của Playwright Component Testing.
+
+
+```mermaid
+flowchart LR
+    A["Host framework khai báo story,<br/>props và mock"] --> B["Host mount component"]
+    B --> C["Browser hiển thị component"]
+    C --> D["Midscene nhận diện và tương tác"]
+    D --> E["Framework runner assert event,<br/>state và kết quả"]
+```
+
+*Midscene tương tác với component đã render; việc mount thuộc host framework.*
+
+**Selenium.** WebDriver thao tác với phần tử trong một trang browser, không mount component framework. Để giữ phạm vi hẹp, nhóm có thể phục vụ story hoặc trang harness riêng; nếu cần test state nội bộ thì dùng runner component của framework.
+
+**Browser Use.** Agent có thể tương tác với component trên trang đã mở, nhưng không thiết lập props hoặc mount component như một component runner. Vì vậy, đây là kiểm tra giao diện trong host page chứ không phải mount độc lập.
+
+**Katalon Studio.** Luồng Web Recorder và browser test xác minh component qua trang ứng dụng đang chạy. Nếu mục tiêu là component cô lập với fixture/props, cần thực hiện ở runner component của framework rồi dùng Katalon cho luồng tích hợp giao diện.
+
+**mabl.** Test browser kiểm tra trạng thái component như người dùng nhìn thấy trong ứng dụng; quá trình tạo test không mount riêng component vào harness. Các trường hợp props hoặc state biên phù hợp hơn với component runner của framework.
+
 ## 4.3 API Testing
+
+**Pipeline chung:** Chọn endpoint và hợp đồng cần xác minh; chuẩn bị môi trường, dữ liệu và thông tin xác thực; gửi request với method, headers, parameters và body; kiểm tra status, headers, response body/schema và lỗi nghiệp vụ; xác minh side effect nếu cần; cuối cùng dọn dữ liệu được tạo.
+
+```mermaid
+flowchart LR
+    A["Endpoint + hợp đồng"] --> B["Auth, môi trường, dữ liệu"]
+    B --> C["Gửi request"]
+    C --> D["Assert status / headers / body"]
+    D --> E["Kiểm tra side effect"]
+    E --> F["Dọn dữ liệu"]
+```
+
+**Cypress.**
+
+**Mục tiêu:** kiểm tra endpoint, dữ liệu trả về và logic backend mà không cần thao tác qua UI.
+**Ví dụ:** với endpoint giả định `POST /api/users`, xác minh response có status `201` và dữ liệu người dùng đã tạo.
+
+```mermaid
+flowchart LR
+    A["Endpoint + method + expected"] --> B["cy.request()"]
+    B --> C["Backend xử lý"]
+    C --> D["Status, headers, body"]
+    D --> E["Assert contract / nghiệp vụ"]
+    E --> F["Kiểm tra side effect và dọn dữ liệu"]
+```
+
+*Cypress API Testing gửi request bằng cy.request() và assert response.*
+
+**Puppeteer.** Puppeteer quan sát request và response phát sinh khi browser chạy, nhưng không phải API test client độc lập. Với endpoint test, script thường dùng HTTP client của Node hoặc thư viện test khác để gửi request và assert; sự kiện mạng từ `Page` chủ yếu giúp đối chiếu traffic của giao diện [[9]](#pptr-ref-9).
+
+**Playwright.**
+
+Kiểm thử trực tiếp các endpoint REST API mà không cần mở giao diện trình duyệt.
+
+```mermaid
+flowchart LR
+    SETUP["Khai báo base URL, headers và token"] --> CTX["Tạo APIRequestContext"]
+    CTX --> REQUEST["Gửi GET / POST / PUT / DELETE"]
+    REQUEST --> RESPONSE["Nhận status, headers và payload"]
+    RESPONSE --> STATUS{"Status code đạt yêu cầu?"}
+    STATUS -->|"Có"| BODY["Assert schema và dữ liệu nghiệp vụ"]
+    STATUS -->|"Không"| FAIL["Ghi lỗi response"]
+    BODY --> SIDE{"Cần xác minh side effect?"}
+    SIDE -->|"Có"| VERIFY["Đọc dữ liệu hoặc gọi endpoint đối chiếu"]
+    SIDE -->|"Không"| CLEAN["Dọn dữ liệu test"]
+    VERIFY --> CLEAN
+    FAIL --> CLEAN
+    CLEAN --> RESULT["Lưu kết quả API test"]
+```
+
+*Playwright APIRequestContext kiểm tra contract và side effect.*
+
+**testRigor.**
+
+Kiểm thử tích hợp dữ liệu từ API vào quy trình kiểm thử giao diện người dùng.
+
+```mermaid
+flowchart LR
+    SCRIPT["Viết luồng Plain English"] --> API["Gọi API lấy hoặc tạo dữ liệu"]
+    API --> RESPONSE["Nhận JSON response"]
+    RESPONSE --> VARIABLE["Trích xuất giá trị vào biến test"]
+    VARIABLE --> UI["Điền giá trị vào form Web UI"]
+    UI --> ASSERT["Thực thi thao tác và assertion trên giao diện"]
+    ASSERT --> RESULT["Báo kết quả luồng API + UI"]
+```
+
+*testRigor chuyển dữ liệu API vào kịch bản Web UI.*
+
+**Stagehand.**
+
+Stagehand tập trung vào browser; `extract()` đọc dữ liệu trang, không phải bộ kiểm thử endpoint HTTP. Cần dùng HTTP client như `fetch` để gửi request và assertion kiểm tra status, schema, dữ liệu nghiệp vụ. Phản hồi của `page.goto()` chỉ phục vụ lần điều hướng tương ứng, không thay thế toàn bộ quy trình API testing.
+
+
+```mermaid
+flowchart LR
+    A["Runner gửi request qua HTTP client"] --> B["API trả status / schema / data"]
+    B --> C["Assert response, lưu oracle"]
+    C --> D["Stagehand mở trang liên quan"]
+    D --> E["act() / extract() trạng thái UI"]
+    E --> F["Đối chiếu UI với oracle API"]
+```
+
+*Stagehand không gửi endpoint test; runner ghép HTTP client với browser workflow.*
+
+**Midscene.**
+
+Midscene tập trung vào GUI; `aiAssert()` kiểm tra UI bằng AI, không phải API gửi request HTTP. Để kiểm thử endpoint, cần HTTP client như `fetch` hoặc Playwright `APIRequestContext`, rồi so sánh status, schema và dữ liệu. API cũng có thể chuẩn bị dữ liệu hoặc đối chiếu đơn sau thao tác UI.
+
+
+```mermaid
+flowchart LR
+    A["Runner gửi request qua HTTP client"] --> B["API trả status / schema / data"]
+    B --> C["Assert response, lưu oracle"]
+    C --> D["Midscene mở trang liên quan"]
+    D --> E["Tương tác / aiAssert() trạng thái UI"]
+    E --> F["Đối chiếu UI với oracle API"]
+```
+
+*Midscene không gửi endpoint test; runner ghép HTTP client với browser workflow.*
+
+**Selenium.** WebDriver không gửi hay assert API request thay cho thư viện HTTP. Test suite có thể ghép client như Requests/Rest Assured để tạo dữ liệu hoặc xác minh backend, còn Selenium kiểm tra kết quả được trình bày trên trang [[11]](#sel-ref-11).
+
+**Browser Use.** Agent browser không tự biến thành API contract test. Khi cần kiểm tra API, dùng HTTP client hoặc custom tool để gửi request và kiểm tra response; Browser Use tiếp tục đảm nhiệm luồng giao diện nếu test cần cả hai lớp.
+
+**Katalon Studio.**
+
+Gửi yêu cầu trực tiếp tới REST/SOAP endpoint thông qua Web Service Object và tái sử dụng dữ liệu cho bước kiểm thử giao diện.
+
+```mermaid
+flowchart LR
+    REQUEST["Khai báo Web Service Request"] --> PROFILE["Nạp URL, headers và token từ Profile"]
+    PROFILE --> SEND["Gọi WS.sendRequest()"]
+    SEND --> API["Backend xử lý request"]
+    API --> VERIFY["WS.verifyResponseStatusCode / ElementPropertyValue"]
+    VERIFY --> EXTRACT["Trích xuất token hoặc ID từ payload"]
+    EXTRACT --> UI["Truyền dữ liệu sang bước WebUI.*"]
+    UI --> RESULT["Assert giao diện và lưu kết quả"]
+```
+
+*Katalon truyền dữ liệu Web Service Object sang bước WebUI.*
+
+**mabl.**
+
+Thiết lập nhanh dữ liệu kiểm thử qua tầng API trước khi xác minh giao diện người dùng và dọn dẹp dữ liệu sau khi chạy.
+
+```mermaid
+flowchart LR
+    SETUP["API Setup: POST /api/orders"] --> CHECK["Xác nhận status 201"]
+    CHECK --> VARS["Trích xuất orderId và authToken"]
+    VARS --> BROWSER["Mở browser và nạp phiên đăng nhập"]
+    BROWSER --> UI["Mở trang đơn hàng và chạy UI assertions"]
+    UI --> TEARDOWN["API Teardown: DELETE /api/orders/orderId"]
+    TEARDOWN --> RESULT["Lưu kết quả và dọn dữ liệu"]
+```
+
+*mabl nối API setup, browser UI assertions và API teardown.*
+
 ## 4.4 Accessibility Testing
+
+**Pipeline chung:** Chọn trang, component và trạng thái tương tác cần đánh giá; xác định bộ tiêu chí áp dụng; đưa giao diện vào đúng trạng thái; chạy scan tự động cho các lỗi có thể phát hiện từ DOM; kiểm tra riêng tên truy cập, cấu trúc ngữ nghĩa, thứ tự focus và thao tác bàn phím; bổ sung đánh giá thủ công với công nghệ hỗ trợ; sau khi sửa lỗi thì chạy lại và lưu kết quả. Scan tự động chỉ phát hiện một phần vấn đề, không tự chứng minh giao diện đã dễ dùng hoặc đáp ứng đầy đủ WCAG.
+
+```mermaid
+flowchart LR
+    A["Chọn tiêu chí + trang / trạng thái"] --> B["Đưa UI vào trạng thái cần kiểm tra"]
+    B --> C["Scan tự động trên DOM"]
+    C --> D["Assert tên, role, focus, bàn phím"]
+    D --> E["Đánh giá thủ công với công nghệ hỗ trợ"]
+    E --> F["Sửa lỗi, chạy lại, lưu báo cáo"]
+```
+
+**Cypress.**
+
+**Mục tiêu:** kiểm tra khả năng sử dụng giao diện bằng semantics, bàn phím và các quy tắc accessibility.
+**Ví dụ:** xác minh các ô nhập trên trang đăng nhập có accessible name phù hợp; đây là một kiểm tra cụ thể, không đại diện cho toàn bộ WCAG.
+
+```mermaid
+flowchart LR
+    INPUT["Chọn page/component, rules và expected"] --> RENDER["Render bằng cy.visit() hoặc cy.mount()"]
+    RENDER --> SCOPE["Xác định target và trạng thái"]
+    SCOPE --> SCAN["Chạy assertion, plugin hoặc Cloud scan"]
+    SCAN --> ANALYZE["Phân tích semantics, focus, keyboard và contrast"]
+    ANALYZE --> ASSERT["Assert hành vi theo rule / WCAG"]
+    ASSERT --> FOUND{"Có violation?"}
+    FOUND -->|"Không"| PASS["PASS"]
+    FOUND -->|"Có"| FAIL["FAIL kèm vị trí phần tử"]
+    PASS --> REVIEW["Manual review"]
+    FAIL --> REVIEW
+    REVIEW --> RESULT["Lưu kết quả và bằng chứng"]
+```
+
+*Cypress kết hợp assertion/plugin/Cloud scan với review thủ công.*
+
+**Puppeteer.**
+
+**Mục tiêu:** kiểm tra Accessibility Tree và bổ sung quét accessibility bằng axe-core khi cần.
+**Ví dụ:** kiểm tra accessible name của form đăng nhập, sau đó chạy `@axe-core/puppeteer` để tìm violation.
+
+Puppeteer có thể dùng `page.accessibility.snapshot()` để lấy accessibility tree và kiểm tra trực tiếp role, accessible name, focus hoặc trạng thái của node. Đây là dữ liệu do Puppeteer cung cấp nhưng không phải bộ quét WCAG hoàn chỉnh. Gói bổ sung `@axe-core/puppeteer` tích hợp axe-core với `Page` hoặc `Frame`, tự đưa bộ máy phân tích vào trang và trả về các vi phạm phát hiện được. Kết quả tự động vẫn cần được kết hợp với assertion cụ thể và đánh giá thủ công [[13]](#pptr-ref-13)[[19]](#pptr-ref-19).
+
+```mermaid
+flowchart LR
+    A["Mở trang, chọn element bằng ARIA"] --> B["Lấy accessibility snapshot"]
+    B --> C["Assert role, name, focus, state"]
+    C --> D{"Cần scan WCAG tự động?"}
+    D -->|"Có"| E["Chạy axe-core trên Page/Frame"]
+    D -->|"Không"| F["Manual review"]
+    E --> G["Review violations"]
+    G --> F
+    F --> H["Lưu kết luận"]
+```
+
+*Puppeteer dùng snapshot và có thể bổ sung axe-core; kết quả cần review.*
+
+**Playwright.** Có thể thêm `@axe-core/playwright` vào test, điều hướng và mở trạng thái cần quét, chạy `AxeBuilder.analyze()` rồi assert danh sách violation. Locator theo role giúp thao tác theo ngữ nghĩa nhưng tự nó không phải accessibility audit; tài liệu Playwright cũng khuyến nghị kết hợp scan tự động với đánh giá thủ công ([Accessibility testing](https://playwright.dev/docs/accessibility-testing)).
+
+
+```mermaid
+flowchart LR
+    TEST["Mở trang và thiết lập trạng thái"] --> LOCATOR["Tương tác bằng locator theo role/name"]
+    LOCATOR --> AXE["Tạo AxeBuilder từ Page"]
+    AXE --> ANALYZE["Gọi analyze()"]
+    ANALYZE --> VIOLATIONS["Nhận danh sách violations"]
+    VIOLATIONS --> ASSERT["Assert rule, impact và node liên quan"]
+    ASSERT --> MANUAL["Review keyboard, focus và screen reader"]
+    MANUAL --> RESULT["Lưu kết quả tự động và thủ công"]
+```
+
+*Playwright ghép AxeBuilder scan với assertion và review thủ công.*
+
+**testRigor.** Nền tảng có tùy chọn chạy accessibility test trên từng page sau khi bật trong phần Error Reporting, dùng ngưỡng lỗi để quyết định lỗi nào được báo cáo. Đây là khác biệt so với các SDK cần người viết tự tích hợp scan vào mã test; việc review và xác minh thủ công vẫn cần thiết ([tài liệu Accessibility của testRigor](https://testrigor.com/accessibility-testing/)).
+
+```mermaid
+flowchart LR
+    CONFIG["Bật accessibility test trong Error Reporting"] --> RUN["Chạy test suite trên cloud"]
+    RUN --> PAGES["Quét từng page trong hành trình"]
+    PAGES --> FILTER["Áp severity threshold đã cấu hình"]
+    FILTER --> FOUND{"Có issue vượt ngưỡng?"}
+    FOUND -->|"Có"| ISSUE["Ghi accessibility issue vào report"]
+    FOUND -->|"Không"| PASS["Page đạt ngưỡng tự động"]
+    ISSUE --> REVIEW["Review thủ công và xác minh"]
+    PASS --> REVIEW
+    REVIEW --> RESULT["Tổng hợp kết quả của suite"]
+```
+
+*testRigor quét các page trên cloud theo severity threshold.*
+
+**Stagehand.**
+
+Stagehand dùng cây accessibility để hiểu trang trong một số bước thao tác, nhưng điều đó không phải phép kiểm tra WCAG. Cần kết hợp bộ quét như axe, kiểm thử keyboard, focus và screen reader. AI hoặc extraction chỉ hỗ trợ thu thập thông tin, còn vi phạm phải được đối chiếu với tiêu chí cụ thể.
+
+
+```mermaid
+flowchart LR
+    PAGE["Stagehand mở và quan sát trang"] --> TREE["Accessibility tree / extract hỗ trợ hiểu UI"]
+    TREE --> LIMIT["Đây không phải WCAG scanner"]
+    LIMIT --> AXE["Chạy axe hoặc scanner có rule xác định"]
+    AXE --> KEYBOARD["Kiểm tra keyboard, focus và screen reader"]
+    KEYBOARD --> WCAG["Đối chiếu findings với tiêu chí WCAG"]
+    WCAG --> REVIEW["QA xác minh và lưu kết luận"]
+```
+
+*Stagehand dùng thông tin cây accessibility làm trợ giúp, rồi xác minh bằng rule độc lập.*
+
+**Midscene.**
+
+Midscene có thể hỗ trợ kiểm tra điều kiện nhìn thấy như thành phần bị che hoặc thông báo hiển thị không đầy đủ. Để đánh giá khả năng truy cập có hệ thống, cần bộ quét như axe, kiểm thử bàn phím và screen reader theo phạm vi. Nhận xét thị giác bằng AI không đủ để kết luận trang đạt WCAG.
+
+
+```mermaid
+flowchart LR
+    PAGE["Midscene quan sát giao diện"] --> VISUAL["Phát hiện dấu hiệu nhìn thấy<br/>như che khuất hoặc thông báo thiếu"]
+    VISUAL --> LIMIT["Visual AI không kết luận đạt WCAG"]
+    LIMIT --> AXE["Chạy axe hoặc scanner có rule xác định"]
+    AXE --> KEYBOARD["Kiểm tra keyboard, focus và screen reader"]
+    KEYBOARD --> WCAG["Đối chiếu violations với tiêu chí WCAG"]
+    WCAG --> REVIEW["QA xác minh và lưu kết luận"]
+```
+
+*Midscene tách nhận xét trực quan khỏi kết quả scanner WCAG.*
+
+**Selenium.** WebDriver có thể điều hướng và gửi phím để kiểm tra focus hoặc thứ tự tab, còn scan WCAG thường được ghép qua axe-core hoặc thư viện tương tự trong test runner. Tách kết quả scan khỏi assertion keyboard giúp báo cáo rõ lỗi cấu trúc nào được tự động phát hiện và hành vi nào cần kiểm tra riêng [[11]](#sel-ref-11).
+
+
+```mermaid
+flowchart LR
+    A["Mở page và thiết lập trạng thái"] --> B["WebDriver gửi Tab / Shift+Tab"]
+    B --> C["Assert focus và thứ tự tab"]
+    C --> D["Chạy axe-core integration"]
+    D --> E["Nhận rule violations"]
+    E --> F["Ghi riêng keyboard và scan findings"]
+    F --> G["Bằng chứng + manual review"]
+```
+
+*Selenium ghi nhận riêng keyboard assertions và axe findings.*
+
+**Browser Use.** Agent có thể được giao nhiệm vụ thử điều hướng bằng bàn phím hoặc đọc giao diện, nhưng kết quả agent không phải một kết luận tuân thủ WCAG. Nếu dùng Browser Use cho bước khám phá, nên ghép scanner hoặc custom tool để tạo kết quả có rule và assertion xác định ([hướng dẫn Browser Use](https://docs.browser-use.com/open-source/quickstart)).
+
+
+```mermaid
+flowchart LR
+    GOAL["Giao mục tiêu khám phá accessibility cho Agent"] --> AGENT["Agent thử đọc giao diện hoặc điều hướng bàn phím"]
+    AGENT --> OBS["Ghi nhận hành vi và trạng thái quan sát"]
+    OBS --> LIMIT["Kết quả Agent không kết luận tuân thủ WCAG"]
+    LIMIT --> SCAN["Gọi scanner hoặc custom tool có rule xác định"]
+    SCAN --> ASSERT["Assert rule, impact và element"]
+    ASSERT --> REVIEW["QA kiểm tra screen reader và trường hợp cần phán đoán"]
+    REVIEW --> RESULT["Lưu kết quả có thể tái lập"]
+```
+
+*Browser Use hỗ trợ khám phá; scanner tạo kết quả theo rule.*
+
+**Katalon Studio.** Có thể tích hợp axe-core để chạy scan cùng test thông thường; tài liệu Katalon hướng dẫn nhập thư viện và dùng nó trong script. Trang hướng dẫn ghi rõ integration này không được hỗ trợ chính thức cho mọi trường hợp, nên cần xác minh tương thích với project trước khi áp dụng ([tài liệu accessibility automation](https://docs.katalon.com/katalon-studio/integrations/accessibility-test-automation-in-katalon-studio)).
+
+```mermaid
+flowchart LR
+    PROJECT["Katalon project"] --> IMPORT["Import axe-core integration"]
+    IMPORT --> TEST["Test script mở page và thiết lập trạng thái"]
+    TEST --> SCAN["Gọi accessibility scan"]
+    SCAN --> FINDINGS["Nhận violations và element liên quan"]
+    FINDINGS --> ASSERT["Ghi assertion / execution log"]
+    ASSERT --> REVIEW["Xác minh thủ công và kiểm tra tương thích"]
+    REVIEW --> RESULT["Lưu kết quả cùng test execution"]
+    NOTE["Tích hợp không được hỗ trợ chính thức cho mọi trường hợp"] -. "xác minh project" .-> IMPORT
+```
+
+*Katalon tích hợp axe-core trong script; cần kiểm tra tương thích project.*
+
+**mabl.**
+
+Nhúng trực tiếp các bước kiểm tra tiêu chuẩn WCAG vào hành trình người dùng thực tế để theo dõi chất lượng trợ năng liên tục.
+
+```mermaid
+flowchart LR
+    PAGE["Mở page, modal hoặc form trong browser test"] --> CHECK["Thực thi Accessibility Check"]
+    CHECK --> CONFIG["Áp WCAG 2.1 AA và severity threshold"]
+    CONFIG --> SCAN["Quét DOM, ARIA và contrast"]
+    SCAN --> DECISION{"Có lỗi Critical / Serious?"}
+    DECISION -->|"Có"| FAIL["Đánh dấu step Fail và khoanh vùng phần tử"]
+    DECISION -->|"Không"| PASS["Đánh dấu Pass và cập nhật Accessibility Dashboard"]
+    FAIL --> REPORT["Lưu findings và hướng khắc phục"]
+    PASS --> REPORT
+```
+
+*mabl đặt Accessibility Check trong hành trình browser và dashboard.*
 
 # 5. AI supporting
 
