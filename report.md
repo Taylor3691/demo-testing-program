@@ -1821,7 +1821,14 @@ Chi phí trong bảng là mô hình tổng quát được ghi nhận trong các 
 # 4. Các quy trình kiểm thử
 ## 4.1 End-to-End Testing (E2E)
 
-**Pipeline chung:** Xác định hành trình người dùng và kết quả cần đạt; chuẩn bị môi trường, dữ liệu và trạng thái ban đầu; mở ứng dụng trong trình duyệt; thực hiện các thao tác qua giao diện; kiểm tra kết quả hiển thị cùng những tác động nghiệp vụ cần thiết; lưu bằng chứng, rồi dọn dữ liệu thử nghiệm.
+**Pipeline chung:**
+
+- **Bước 1:** Xác định hành trình người dùng và kết quả cần đạt.
+- **Bước 2:** Chuẩn bị môi trường, dữ liệu và trạng thái ban đầu.
+- **Bước 3:** Mở ứng dụng trong trình duyệt.
+- **Bước 4:** Thực hiện các thao tác qua giao diện.
+- **Bước 5:** Kiểm tra kết quả hiển thị cùng những tác động nghiệp vụ cần thiết.
+- **Bước 6:** Lưu bằng chứng, rồi dọn dữ liệu thử nghiệm.
 
 ```mermaid
 flowchart LR
@@ -1838,6 +1845,7 @@ flowchart LR
 **Mục tiêu:** kiểm tra một luồng người dùng hoàn chỉnh qua UI và các tầng tích hợp của hệ thống.
 **Ví dụ:** đăng nhập bằng tài khoản hợp lệ và xác minh trang Dashboard xuất hiện.
 
+Cypress đi theo pipeline chung từ mở ứng dụng đến thao tác, assertion và lưu bằng chứng; điểm riêng là lệnh chạy gắn chặt với browser và Command Log. Cách này gần Playwright ở kiểm thử E2E có kiểm soát, còn Puppeteer thiên về API điều khiển browser mức thấp hơn.
 
 ```mermaid
 flowchart LR
@@ -1857,6 +1865,7 @@ flowchart LR
 **Mục tiêu:** kiểm tra một hành trình hoàn chỉnh từ browser đến backend và dịch vụ tích hợp.
 **Ví dụ:** đăng nhập, truy cập Dashboard và xác minh URL, UI cùng request liên quan.
 
+Puppeteer cũng mở ứng dụng, chạy hành trình rồi đối chiếu UI và kết quả nghiệp vụ theo pipeline chung, nhưng phần nổi bật là điều khiển Page và quan sát network trực tiếp. Nó gần Playwright về browser automation; khác ở chỗ test runner, assertion và báo cáo thường do nhóm ghép thêm.
 
 ```mermaid
 flowchart LR
@@ -1874,6 +1883,8 @@ flowchart LR
 
 Kiểm thử toàn bộ luồng tương tác thực tế từ giao diện trình duyệt đến máy chủ backend.
 
+Playwright giữ đủ các bước của pipeline chung, đồng thời tách Browser Context và dùng auto-wait cùng trace/video để hỗ trợ chẩn đoán. Nó tương đồng với Cypress ở luồng E2E có assertion rõ ràng, nhưng quản lý context và artifacts theo cơ chế riêng.
+
 ```mermaid
 flowchart LR
     A["Chạy test và tạo context cô lập"] --> B["Điều hướng tới ứng dụng"]
@@ -1888,6 +1899,8 @@ flowchart LR
 **testRigor.**
 
 Kiểm thử toàn bộ luồng người dùng thông qua các chỉ dẫn tiếng Anh tự nhiên được AI diễn dịch.
+
+testRigor vẫn đi từ mục tiêu, thao tác UI đến xác minh và báo cáo, nhưng đầu vào là chỉ dẫn Plain English được xử lý trên cloud bằng Vision/NLP. Cách tiếp cận AI này gần Browser Use; khác ở chỗ testRigor thực thi kịch bản ngôn ngữ tự nhiên còn Browser Use lặp quan sát và lập bước tiếp theo.
 
 ```mermaid
 flowchart LR
@@ -1909,6 +1922,7 @@ Mỗi lần chạy tạo một tài khoản test mới để không vướng gi�
 
 Trong EShop, phần có thể giao cho AI là nhận diện nút của đúng sản phẩm hoặc tìm ô coupon khi bố cục đổi. Phép tính giảm giá và trạng thái CSDL cần oracle xác định. Lỗi SAVE10 minh họa rõ điều này: thông báo “Áp dụng thành công” vẫn xuất hiện dù thành tiền sai. Khả năng hoàn thành thao tác vì vậy cần được đánh giá tách với khả năng phát hiện lỗi; lần chạy này chưa so sánh độ bền khi đổi UI hoặc đo chi phí AI.
 
+Stagehand giữ hành trình UI và oracle nghiệp vụ của pipeline chung, nhưng giao một số thao tác nhận diện cho observe/act/extract rồi đối chiếu kết quả qua API. Nó gần Midscene ở lớp AI điều khiển browser; báo cáo EShop lưu ý nhánh AI chưa được bật trong lần chạy được ghi nhận.
 
 ```mermaid
 flowchart LR
@@ -1934,6 +1948,7 @@ Mỗi lần chạy tạo một tài khoản test mới để không vướng gi�
 
 Trong EShop, phần có thể giao cho AI là nhận diện nút của đúng sản phẩm hoặc tìm ô coupon khi bố cục đổi. Phép tính giảm giá và trạng thái CSDL cần oracle xác định. Lỗi SAVE10 minh họa rõ điều này: thông báo “Áp dụng thành công” vẫn xuất hiện dù thành tiền sai. Khả năng hoàn thành thao tác vì vậy cần được đánh giá tách với khả năng phát hiện lỗi; lần chạy này chưa so sánh độ bền khi đổi UI hoặc đo chi phí AI.
 
+Midscene cũng theo hành trình UI rồi xác minh bằng oracle API, nhưng dùng aiTap/aiInput/aiNumber để nhận diện và đọc dữ liệu trên màn hình. Cách dùng gần Stagehand; điểm khác nằm ở API thao tác AI, còn lần chạy EShop được ghi nhận cũng chưa bật nhánh AI.
 
 ```mermaid
 flowchart LR
@@ -1957,6 +1972,7 @@ flowchart LR
 
 **Ví dụ:** Đăng nhập → Tìm sản phẩm → Thêm vào giỏ → Đặt hàng → Xác minh thông báo xác nhận. Selenium xác minh hành vi từ trình duyệt; để kiểm tra chính xác dữ liệu nội bộ có thể bổ sung API/DB assertions.
 
+Selenium thực hiện tuần tự các bước pipeline chung bằng WebDriver, thường đặt rõ điều kiện trung gian, kết quả cuối và bước đóng phiên. Nó gần Katalon vì Katalon cũng dựa trên WebDriver; Katalon bổ sung thêm Test Object, Profile và self-healing tích hợp.
 
 ```mermaid
 flowchart LR
@@ -1981,6 +1997,7 @@ flowchart LR
 
 **Ví dụ:** Truy cập cửa hàng → tìm sản phẩm → thêm vào giỏ → tiến hành đặt hàng trong môi trường kiểm thử → kiểm tra xác nhận đơn hàng.
 
+Browser Use vẫn cần mục tiêu, tiêu chí đạt và kiểm tra kết quả như pipeline chung, nhưng thay chuỗi thao tác cố định bằng vòng lặp quan sát, lập kế hoạch và hành động của Agent. Nó gần testRigor ở việc dùng AI, nhưng Browser Use tự chọn bước tiếp theo theo trạng thái hiện tại.
 
 ```mermaid
 flowchart LR
@@ -2002,6 +2019,8 @@ flowchart LR
 
 Kiểm thử trọn vẹn hành trình người dùng trên giao diện trình duyệt thật từ lúc khởi tạo đến khi xuất báo cáo.
 
+Katalon bao phủ hành trình, assertion và bằng chứng như pipeline chung, được tổ chức thành Test Suite, Profile và Test Object; khi locator lỗi có thể thử self-healing. Nó gần Selenium ở nền WebDriver nhưng đóng gói thêm quản lý đối tượng và báo cáo.
+
 ```mermaid
 flowchart LR
     A["Chạy Test Suite<br/>Profile + Browser"] --> B["Khởi chạy WebDriver"]
@@ -2020,6 +2039,8 @@ flowchart LR
 
 Kiểm thử toàn diện luồng người dùng đa trình duyệt được kích hoạt tự động từ sự kiện triển khai CI/CD.
 
+mabl vẫn chạy hành trình và assertion theo pipeline chung, nhưng thường được kích hoạt từ CI/CD và thực thi trên cloud đa trình duyệt với adaptive auto-healing. Nó gần testRigor ở mô hình cloud có AI, còn điểm nhấn riêng là plans, reusable flows và artifacts phục vụ CI.
+
 ```mermaid
 flowchart LR
     A["CI/CD deployment event"] --> B["mabl Cloud chọn plan"]
@@ -2037,7 +2058,14 @@ flowchart LR
 
 ## 4.2 Component Testing
 
-**Pipeline chung:** Chọn component và trạng thái cần kiểm tra; tạo fixture cho props, state và dữ liệu; mount component trong browser hoặc môi trường render; thực hiện tương tác; kiểm tra DOM, sự kiện và kết quả hiển thị; sau cùng unmount và xóa fixture để test kế tiếp bắt đầu sạch.
+**Pipeline chung:**
+
+- **Bước 1:** Chọn component và trạng thái cần kiểm tra.
+- **Bước 2:** Tạo fixture cho props, state và dữ liệu.
+- **Bước 3:** Mount component trong browser hoặc môi trường render.
+- **Bước 4:** Thực hiện tương tác.
+- **Bước 5:** Kiểm tra DOM, sự kiện và kết quả hiển thị.
+- **Bước 6:** Unmount và xóa fixture để test kế tiếp bắt đầu sạch.
 
 ```mermaid
 flowchart LR
@@ -2053,6 +2081,8 @@ flowchart LR
 **Mục tiêu:** kiểm tra độc lập giao diện, trạng thái và hành vi của một component.
 **Ví dụ:** mount `LoginButton` với prop `disabled` và xác minh bằng `.should('be.disabled')`.
 
+Cypress thực hiện đủ bước chọn trạng thái, mount, tương tác và assert của pipeline chung bằng Component Testing runner cùng cy.mount(). Cách này gần Playwright ở việc kiểm tra component trong browser, nhưng Cypress khởi chạy môi trường CT riêng thay vì dựa trên story gallery.
+
 ```mermaid
 flowchart LR
     A["Chọn component + props"] --> B["Khởi động dev server"]
@@ -2066,6 +2096,8 @@ flowchart LR
 
 **Playwright.** Mô hình component hiện được tổ chức như một test browser thông thường: component được bọc trong story, render qua gallery page do dự án phục vụ, rồi fixture `mount` trả locator để thao tác và assert. Vì gallery thuộc dev server của dự án, story quyết định providers, props và mock của từng trạng thái ([tài liệu Component Testing](https://playwright.dev/docs/test-components)).
 
+Playwright giữ các bước chuẩn bị trạng thái, render, tương tác và assertion, với component được đặt trong story/gallery do project phục vụ. Cách này gần Cypress ở kiểm thử browser cô lập; khác ở mô hình gallery và mount fixture dựa trên story.
+
 ```mermaid
 flowchart LR
     A["Story: props, providers, mock"] --> B["Dev server phục vụ gallery"]
@@ -2078,12 +2110,17 @@ flowchart LR
 
 **Puppeteer.** Puppeteer điều khiển trang browser nhưng không tự cung cấp fixture mount cho framework component. Muốn kiểm tra component, cần render nó trong một host như Storybook hoặc trang demo, rồi kiểm tra giao diện đã render; test đó phụ thuộc host page.
 
+Puppeteer chỉ tham gia phần browser sau khi component đã được render trong Storybook hoặc host page; mount và fixture vẫn do framework bên ngoài quản lý. Nó giống Selenium ở cách kiểm tra giao diện đang chạy, nhưng không cung cấp component runner như Cypress.
+
 **testRigor.** Kịch bản tập trung vào hành vi người dùng trên giao diện đang chạy, không mount component độc lập bằng framework fixture. Có thể kiểm tra một component thông qua trang chứa nó, nhưng phạm vi sẽ bao gồm host app và assertion theo hành vi hiển thị.
+
+testRigor kiểm tra trạng thái component thông qua hành vi nhìn thấy trên host app, nên không có bước mount component độc lập trong pipeline chung. Phạm vi của nó gần Puppeteer trên trang đã chạy, nhưng thao tác được mô tả bằng ngôn ngữ tự nhiên.
 
 **Stagehand.**
 
 Stagehand có thể thao tác component đã render trong trang Storybook hoặc một host kiểm thử. SDK không cung cấp cơ chế mount component; framework host đảm nhiệm props, mock dependency và kiểm tra sự kiện. API browser hỗ trợ tương tác, còn test host hoặc runner xác định kết quả.
 
+Stagehand không thay host framework ở bước mount: Storybook hoặc test host tạo props, mock và trạng thái, sau đó Stagehand tương tác với component đã render. Điều này gần Midscene; khác Cypress và Playwright, nơi có runner/fixture component chuyên dụng.
 
 ```mermaid
 flowchart LR
@@ -2099,6 +2136,7 @@ flowchart LR
 
 Midscene có thể thao tác component đã render trên một trang host như Storybook. Việc mount, cấp props, mock dependency và kiểm tra sự kiện thuộc framework host. Tích hợp Midscene với Playwright không tự tạo ra khả năng mount component của Playwright Component Testing.
 
+Midscene bắt đầu sau khi host framework đã mount component, rồi dùng các thao tác AI trên giao diện trước khi runner kiểm tra event và kết quả. Cách tổ chức giống Stagehand; cả hai phụ thuộc host để tạo fixture thay vì tự mount component.
 
 ```mermaid
 flowchart LR
@@ -2112,15 +2150,30 @@ flowchart LR
 
 **Selenium.** WebDriver thao tác với phần tử trong một trang browser, không mount component framework. Để giữ phạm vi hẹp, nhóm có thể phục vụ story hoặc trang harness riêng; nếu cần test state nội bộ thì dùng runner component của framework.
 
+Selenium chỉ điều khiển phần tử trong trang đã phục vụ, còn props, mock và mount thuộc harness của framework theo pipeline chung. Nó gần Puppeteer ở việc kiểm tra host page, nhưng dùng WebDriver và có thể kết hợp nhiều ngôn ngữ test.
+
 **Browser Use.** Agent có thể tương tác với component trên trang đã mở, nhưng không thiết lập props hoặc mount component như một component runner. Vì vậy, đây là kiểm tra giao diện trong host page chứ không phải mount độc lập.
+
+Browser Use tham gia ở bước tương tác với component đã render, không thiết lập props hay mount fixture; phần kiểm tra vì vậy phản ánh host page. Nó gần Stagehand/Midscene ở điều khiển giao diện bằng Agent, nhưng không thay component runner của framework.
 
 **Katalon Studio.** Luồng Web Recorder và browser test xác minh component qua trang ứng dụng đang chạy. Nếu mục tiêu là component cô lập với fixture/props, cần thực hiện ở runner component của framework rồi dùng Katalon cho luồng tích hợp giao diện.
 
+Katalon xác minh component qua ứng dụng đang chạy bằng Web Recorder hoặc browser test, nên pipeline chỉ bao phủ trạng thái hiển thị trong host. Nó gần Selenium ở kiểm thử giao diện tích hợp; component cô lập vẫn cần runner của framework.
+
 **mabl.** Test browser kiểm tra trạng thái component như người dùng nhìn thấy trong ứng dụng; quá trình tạo test không mount riêng component vào harness. Các trường hợp props hoặc state biên phù hợp hơn với component runner của framework.
+
+mabl kiểm tra component như một phần trạng thái người dùng nhìn thấy trong browser test, không có bước mount riêng trong pipeline chung. Cách này gần Katalon và testRigor ở phạm vi app đang chạy; props/state biên phù hợp hơn với component runner.
 
 ## 4.3 API Testing
 
-**Pipeline chung:** Chọn endpoint và hợp đồng cần xác minh; chuẩn bị môi trường, dữ liệu và thông tin xác thực; gửi request với method, headers, parameters và body; kiểm tra status, headers, response body/schema và lỗi nghiệp vụ; xác minh side effect nếu cần; cuối cùng dọn dữ liệu được tạo.
+**Pipeline chung:**
+
+- **Bước 1:** Chọn endpoint và hợp đồng cần xác minh.
+- **Bước 2:** Chuẩn bị môi trường, dữ liệu và thông tin xác thực.
+- **Bước 3:** Gửi request với method, headers, parameters và body.
+- **Bước 4:** Kiểm tra status, headers, response body/schema và lỗi nghiệp vụ.
+- **Bước 5:** Xác minh side effect nếu cần.
+- **Bước 6:** Dọn dữ liệu được tạo.
 
 ```mermaid
 flowchart LR
@@ -2136,6 +2189,8 @@ flowchart LR
 **Mục tiêu:** kiểm tra endpoint, dữ liệu trả về và logic backend mà không cần thao tác qua UI.
 **Ví dụ:** với endpoint giả định `POST /api/users`, xác minh response có status `201` và dữ liệu người dùng đã tạo.
 
+Cypress đi theo pipeline API từ chuẩn bị dữ liệu đến gửi request, assert response và dọn dữ liệu bằng cy.request(). Nó gần Playwright ở khả năng gọi endpoint trực tiếp; điểm riêng là lệnh API nằm trong cùng chuỗi command của Cypress.
+
 ```mermaid
 flowchart LR
     A["Endpoint + method + expected"] --> B["cy.request()"]
@@ -2149,9 +2204,13 @@ flowchart LR
 
 **Puppeteer.** Puppeteer quan sát request và response phát sinh khi browser chạy, nhưng không phải API test client độc lập. Với endpoint test, script thường dùng HTTP client của Node hoặc thư viện test khác để gửi request và assert; sự kiện mạng từ `Page` chủ yếu giúp đối chiếu traffic của giao diện [[9]](#pptr-ref-9).
 
+Puppeteer không tự đảm nhiệm phần gửi request và contract assertion trong pipeline API; nhóm thường dùng HTTP client Node bên cạnh việc quan sát network của browser. Nó gần Stagehand/Midscene ở chỗ cần ghép client ngoài, nhưng Puppeteer có thể theo dõi traffic phát sinh từ Page.
+
 **Playwright.**
 
 Kiểm thử trực tiếp các endpoint REST API mà không cần mở giao diện trình duyệt.
+
+Playwright bao phủ request, kiểm tra status/payload và side effect bằng APIRequestContext, rồi có thể nối với browser test. Cách này gần Cypress ở kiểm thử endpoint trực tiếp; khác biệt chính nằm ở APIRequestContext và việc tái sử dụng context/request state.
 
 ```mermaid
 flowchart LR
@@ -2175,6 +2234,8 @@ flowchart LR
 
 Kiểm thử tích hợp dữ liệu từ API vào quy trình kiểm thử giao diện người dùng.
 
+testRigor nhấn mạnh luồng kết hợp: gọi API để lấy hoặc tạo dữ liệu, trích giá trị rồi đưa vào form UI. Nó vẫn có request và kiểm tra theo pipeline chung, nhưng gần mabl ở API–UI integration hơn là một API contract test tách biệt.
+
 ```mermaid
 flowchart LR
     SCRIPT["Viết luồng Plain English"] --> API["Gọi API lấy hoặc tạo dữ liệu"]
@@ -2191,6 +2252,7 @@ flowchart LR
 
 Stagehand tập trung vào browser; `extract()` đọc dữ liệu trang, không phải bộ kiểm thử endpoint HTTP. Cần dùng HTTP client như `fetch` để gửi request và assertion kiểm tra status, schema, dữ liệu nghiệp vụ. Phản hồi của `page.goto()` chỉ phục vụ lần điều hướng tương ứng, không thay thế toàn bộ quy trình API testing.
 
+Stagehand không thay HTTP client ở bước gửi endpoint và assert contract; runner thực hiện API test rồi mới dùng Stagehand kiểm tra UI liên quan. Nó gần Midscene ở cách chia API oracle và browser AI thành hai phần.
 
 ```mermaid
 flowchart LR
@@ -2207,6 +2269,7 @@ flowchart LR
 
 Midscene tập trung vào GUI; `aiAssert()` kiểm tra UI bằng AI, không phải API gửi request HTTP. Để kiểm thử endpoint, cần HTTP client như `fetch` hoặc Playwright `APIRequestContext`, rồi so sánh status, schema và dữ liệu. API cũng có thể chuẩn bị dữ liệu hoặc đối chiếu đơn sau thao tác UI.
 
+Midscene dùng HTTP client hoặc APIRequestContext cho request, status và dữ liệu; aiAssert() chỉ bổ trợ xác minh trạng thái GUI. Cách này gần Stagehand, nhưng lời gọi AI và API browser khác nhau.
 
 ```mermaid
 flowchart LR
@@ -2221,11 +2284,17 @@ flowchart LR
 
 **Selenium.** WebDriver không gửi hay assert API request thay cho thư viện HTTP. Test suite có thể ghép client như Requests/Rest Assured để tạo dữ liệu hoặc xác minh backend, còn Selenium kiểm tra kết quả được trình bày trên trang [[11]](#sel-ref-11).
 
+Selenium tập trung vào browser nên bước request, response và contract của pipeline cần một HTTP library đi kèm; Selenium dùng để xác minh kết quả được trình bày trên trang. Cách ghép này gần Puppeteer và Browser Use, vốn cũng không tự thay API client.
+
 **Browser Use.** Agent browser không tự biến thành API contract test. Khi cần kiểm tra API, dùng HTTP client hoặc custom tool để gửi request và kiểm tra response; Browser Use tiếp tục đảm nhiệm luồng giao diện nếu test cần cả hai lớp.
+
+Browser Use có thể dùng custom tool hoặc HTTP client để chuẩn bị dữ liệu và kiểm tra response, còn Agent tiếp tục phần UI nếu cần. Nó gần Selenium ở việc ghép thư viện API bên ngoài, nhưng phần giao diện được Agent chọn thao tác.
 
 **Katalon Studio.**
 
 Gửi yêu cầu trực tiếp tới REST/SOAP endpoint thông qua Web Service Object và tái sử dụng dữ liệu cho bước kiểm thử giao diện.
+
+Katalon đi từ Web Service Request qua xác minh response, trích token/ID rồi truyền dữ liệu sang WebUI theo pipeline chung. Cách này gần mabl ở sự kết hợp API–UI; khác ở việc Katalon tổ chức request bằng Web Service Object và Profile.
 
 ```mermaid
 flowchart LR
@@ -2244,6 +2313,8 @@ flowchart LR
 
 Thiết lập nhanh dữ liệu kiểm thử qua tầng API trước khi xác minh giao diện người dùng và dọn dẹp dữ liệu sau khi chạy.
 
+mabl đặt API setup trước browser assertions rồi dọn bằng API teardown, nên thể hiện rõ vòng đời dữ liệu của pipeline chung. Nó gần Katalon và testRigor ở việc kết hợp API với UI, nhưng flow setup/teardown gắn vào cloud test plan.
+
 ```mermaid
 flowchart LR
     SETUP["API Setup: POST /api/orders"] --> CHECK["Xác nhận status 201"]
@@ -2258,7 +2329,17 @@ flowchart LR
 
 ## 4.4 Accessibility Testing
 
-**Pipeline chung:** Chọn trang, component và trạng thái tương tác cần đánh giá; xác định bộ tiêu chí áp dụng; đưa giao diện vào đúng trạng thái; chạy scan tự động cho các lỗi có thể phát hiện từ DOM; kiểm tra riêng tên truy cập, cấu trúc ngữ nghĩa, thứ tự focus và thao tác bàn phím; bổ sung đánh giá thủ công với công nghệ hỗ trợ; sau khi sửa lỗi thì chạy lại và lưu kết quả. Scan tự động chỉ phát hiện một phần vấn đề, không tự chứng minh giao diện đã dễ dùng hoặc đáp ứng đầy đủ WCAG.
+**Pipeline chung:**
+
+- **Bước 1:** Chọn trang, component và trạng thái tương tác cần đánh giá.
+- **Bước 2:** Xác định bộ tiêu chí áp dụng.
+- **Bước 3:** Đưa giao diện vào đúng trạng thái.
+- **Bước 4:** Chạy scan tự động cho các lỗi có thể phát hiện từ DOM.
+- **Bước 5:** Kiểm tra tên truy cập, cấu trúc ngữ nghĩa, thứ tự focus và thao tác bàn phím.
+- **Bước 6:** Bổ sung đánh giá thủ công với công nghệ hỗ trợ.
+- **Bước 7:** Sau khi sửa lỗi, chạy lại và lưu kết quả.
+
+Scan tự động chỉ phát hiện một phần vấn đề, không tự chứng minh giao diện đã dễ dùng hoặc đáp ứng đầy đủ WCAG.
 
 ```mermaid
 flowchart LR
@@ -2273,6 +2354,8 @@ flowchart LR
 
 **Mục tiêu:** kiểm tra khả năng sử dụng giao diện bằng semantics, bàn phím và các quy tắc accessibility.
 **Ví dụ:** xác minh các ô nhập trên trang đăng nhập có accessible name phù hợp; đây là một kiểm tra cụ thể, không đại diện cho toàn bộ WCAG.
+
+Cypress đi từ chọn trang và trạng thái đến scan/assert rồi review theo pipeline chung; điểm riêng là có thể dùng assertion, plugin hoặc Cypress Cloud. Nó gần Playwright ở khả năng tích hợp axe, nhưng hình thức triển khai phụ thuộc package hoặc dịch vụ Cypress.
 
 ```mermaid
 flowchart LR
@@ -2298,6 +2381,8 @@ flowchart LR
 
 Puppeteer có thể dùng `page.accessibility.snapshot()` để lấy accessibility tree và kiểm tra trực tiếp role, accessible name, focus hoặc trạng thái của node. Đây là dữ liệu do Puppeteer cung cấp nhưng không phải bộ quét WCAG hoàn chỉnh. Gói bổ sung `@axe-core/puppeteer` tích hợp axe-core với `Page` hoặc `Frame`, tự đưa bộ máy phân tích vào trang và trả về các vi phạm phát hiện được. Kết quả tự động vẫn cần được kết hợp với assertion cụ thể và đánh giá thủ công [[13]](#pptr-ref-13)[[19]](#pptr-ref-19).
 
+Puppeteer cung cấp accessibility snapshot để kiểm tra role/name/focus và có thể ghép axe-core khi cần scan rule. Nó theo các bước pipeline chung nhưng không tự là WCAG scanner hoàn chỉnh; gần Playwright ở việc tích hợp axe từ test code.
+
 ```mermaid
 flowchart LR
     A["Mở trang, chọn element bằng ARIA"] --> B["Lấy accessibility snapshot"]
@@ -2314,6 +2399,7 @@ flowchart LR
 
 **Playwright.** Có thể thêm `@axe-core/playwright` vào test, điều hướng và mở trạng thái cần quét, chạy `AxeBuilder.analyze()` rồi assert danh sách violation. Locator theo role giúp thao tác theo ngữ nghĩa nhưng tự nó không phải accessibility audit; tài liệu Playwright cũng khuyến nghị kết hợp scan tự động với đánh giá thủ công ([Accessibility testing](https://playwright.dev/docs/accessibility-testing)).
 
+Playwright giữ bước tạo trạng thái, scan, assert và review bằng AxeBuilder trên Page. Nó gần Cypress khi dùng axe-core, nhưng kết quả được gọi trực tiếp từ test Playwright và assertion được quản lý trong runner đó.
 
 ```mermaid
 flowchart LR
@@ -2329,6 +2415,8 @@ flowchart LR
 *Playwright ghép AxeBuilder scan với assertion và review thủ công.*
 
 **testRigor.** Nền tảng có tùy chọn chạy accessibility test trên từng page sau khi bật trong phần Error Reporting, dùng ngưỡng lỗi để quyết định lỗi nào được báo cáo. Đây là khác biệt so với các SDK cần người viết tự tích hợp scan vào mã test; việc review và xác minh thủ công vẫn cần thiết ([tài liệu Accessibility của testRigor](https://testrigor.com/accessibility-testing/)).
+
+testRigor tự quét các page trong suite theo cấu hình và severity threshold, rồi tổng hợp issue để review. Nó gần mabl ở scan trên nền tảng cloud; khác ở cách kích hoạt và tổ chức kết quả accessibility.
 
 ```mermaid
 flowchart LR
@@ -2349,6 +2437,7 @@ flowchart LR
 
 Stagehand dùng cây accessibility để hiểu trang trong một số bước thao tác, nhưng điều đó không phải phép kiểm tra WCAG. Cần kết hợp bộ quét như axe, kiểm thử keyboard, focus và screen reader. AI hoặc extraction chỉ hỗ trợ thu thập thông tin, còn vi phạm phải được đối chiếu với tiêu chí cụ thể.
 
+Stagehand có thể dùng accessibility tree để hiểu trang, nhưng pipeline đánh giá WCAG vẫn cần scanner, kiểm tra bàn phím và review riêng. Điều này gần Midscene ở vai trò hỗ trợ quan sát; khác mabl/testRigor, nơi có bước scan tích hợp sẵn.
 
 ```mermaid
 flowchart LR
@@ -2366,6 +2455,7 @@ flowchart LR
 
 Midscene có thể hỗ trợ kiểm tra điều kiện nhìn thấy như thành phần bị che hoặc thông báo hiển thị không đầy đủ. Để đánh giá khả năng truy cập có hệ thống, cần bộ quét như axe, kiểm thử bàn phím và screen reader theo phạm vi. Nhận xét thị giác bằng AI không đủ để kết luận trang đạt WCAG.
 
+Midscene hỗ trợ phát hiện một số dấu hiệu trực quan, sau đó phải bổ sung scanner theo rule và kiểm tra thủ công để hoàn tất pipeline. Nó gần Stagehand ở giới hạn của AI browser, nhưng thường nhấn mạnh nhận xét trên hình ảnh/giao diện.
 
 ```mermaid
 flowchart LR
@@ -2381,6 +2471,7 @@ flowchart LR
 
 **Selenium.** WebDriver có thể điều hướng và gửi phím để kiểm tra focus hoặc thứ tự tab, còn scan WCAG thường được ghép qua axe-core hoặc thư viện tương tự trong test runner. Tách kết quả scan khỏi assertion keyboard giúp báo cáo rõ lỗi cấu trúc nào được tự động phát hiện và hành vi nào cần kiểm tra riêng [[11]](#sel-ref-11).
 
+Selenium kiểm tra focus và thứ tự tab bằng WebDriver, còn scan WCAG được ghép qua axe-core hoặc thư viện tương tự. Cách chia hai loại kiểm tra này gần Katalon; khác ở chỗ Katalon có hướng dẫn integration cụ thể trong script.
 
 ```mermaid
 flowchart LR
@@ -2396,6 +2487,7 @@ flowchart LR
 
 **Browser Use.** Agent có thể được giao nhiệm vụ thử điều hướng bằng bàn phím hoặc đọc giao diện, nhưng kết quả agent không phải một kết luận tuân thủ WCAG. Nếu dùng Browser Use cho bước khám phá, nên ghép scanner hoặc custom tool để tạo kết quả có rule và assertion xác định ([hướng dẫn Browser Use](https://docs.browser-use.com/open-source/quickstart)).
 
+Browser Use có thể khám phá giao diện hoặc thử điều hướng bàn phím, nhưng pipeline cần scanner có rule để tạo finding ổn định và assertion được. Nó gần Selenium ở việc kết hợp kiểm tra tự động với review, còn Agent chủ yếu hỗ trợ bước khám phá.
 
 ```mermaid
 flowchart LR
@@ -2411,6 +2503,8 @@ flowchart LR
 *Browser Use hỗ trợ khám phá; scanner tạo kết quả theo rule.*
 
 **Katalon Studio.** Có thể tích hợp axe-core để chạy scan cùng test thông thường; tài liệu Katalon hướng dẫn nhập thư viện và dùng nó trong script. Trang hướng dẫn ghi rõ integration này không được hỗ trợ chính thức cho mọi trường hợp, nên cần xác minh tương thích với project trước khi áp dụng ([tài liệu accessibility automation](https://docs.katalon.com/katalon-studio/integrations/accessibility-test-automation-in-katalon-studio)).
+
+Katalon có thể gọi axe-core trong test script rồi lưu violations cùng execution log, sau đó review thủ công theo pipeline chung. Cách này gần Selenium ở việc ghép scanner vào test runner; cần lưu ý integration không được hỗ trợ chính thức cho mọi trường hợp.
 
 ```mermaid
 flowchart LR
@@ -2429,6 +2523,8 @@ flowchart LR
 **mabl.**
 
 Nhúng trực tiếp các bước kiểm tra tiêu chuẩn WCAG vào hành trình người dùng thực tế để theo dõi chất lượng trợ năng liên tục.
+
+mabl đưa Accessibility Check vào hành trình browser, áp ngưỡng WCAG và đưa kết quả lên dashboard. Nó gần testRigor ở scan cloud theo severity, nhưng mabl gắn kiểm tra vào từng bước của browser test.
 
 ```mermaid
 flowchart LR
