@@ -30,16 +30,1339 @@
 ## 1.2 Động lực 
 
 # 2. Giới thiệu các công cụ kiểm thử
-## 2.1 Crypress
-## 2.2 Puppeter
-## 2.3 PlayWright
+
+## 2.1 Cypress
+
+### 2.1.1 Giới thiệu
+
+Cypress là framework kiểm thử dành cho các ứng dụng web hiện đại, tập trung vào việc giúp developer và QA viết, chạy và debug test ngay trong quá trình phát triển. Công cụ sử dụng JavaScript hoặc TypeScript và cung cấp Cypress App để chạy test cục bộ trong browser thật. Hai testing mode cốt lõi của Cypress App là End-to-End Testing và Component Testing. Bên cạnh đó, cùng hệ sinh thái Cypress còn hỗ trợ kiểm thử HTTP API, network interception và accessibility. Cypress cung cấp hệ thống command chain dễ đọc để truy vấn DOM, thực hiện hành động và assertion trên trạng thái ứng dụng. Automatic Waiting, Retry-ability và Actionability Checks giúp test đồng bộ với giao diện mà không phải phụ thuộc quá nhiều vào thời gian chờ cố định. Open Mode, Command Log, DOM snapshot, screenshot và video hỗ trợ quan sát lại từng bước khi test chạy. Cypress App là công cụ miễn phí, mã nguồn mở; Cypress Cloud bổ sung khả năng ghi nhận kết quả, phân tích, Test Replay và điều phối test trên CI [[1]](#cy-ref-1).
+
+Cypress được Brian Mann khởi tạo vào năm 2014 với mục tiêu làm cho tự động hóa kiểm thử web nhanh, dễ sử dụng và đáng tin cậy hơn [[2]](#cy-ref-2). Dự án vẫn được phát triển tích cực; tại thời điểm khảo sát ngày 28/10/2026, repository chính thức đánh dấu Cypress 16.2.0 là phiên bản mới nhất [[3]](#cy-ref-3). Trang npm ghi nhận khoảng 2,04 triệu lượt tải trong tuần và repository có khoảng 51 nghìn GitHub stars, cho thấy Cypress vẫn có một hệ sinh thái đáng kể [[4]](#cy-ref-4)[[5]](#cy-ref-5). Tuy nhiên, Stack Overflow Developer Survey 2026 ghi nhận tỷ lệ người trả lời đã làm việc chuyên sâu với Cypress là 8,2%, thấp hơn Selenium 12,0% và Playwright 24,9%; đây là chỉ báo xu hướng, không phải số liệu thị phần tuyệt đối [[6]](#cy-ref-6).
+
+### 2.1.2 Nguyên lý
+
+Cypress được xây dựng để test code làm việc gần với ứng dụng ngay trong browser. Kiến trúc này giúp Cypress quan sát và tương tác trực tiếp với giao diện, đồng thời tối ưu quá trình viết test, chạy test và tìm nguyên nhân lỗi. Các lệnh `cy.*` được xếp vào hàng đợi để chạy theo thứ tự; query và assertion có thể tự thử lại, còn action chỉ được thực hiện khi phần tử sẵn sàng tương tác [[7]](#cy-ref-7)[[8]](#cy-ref-8)[[9]](#cy-ref-9).
+
+### 2.1.3 Kiến trúc
+
+#### Luồng hoạt động tổng quan
+
+Test Spec cung cấp script, dữ liệu và kết quả mong đợi. Các lệnh `cy.*` được đưa vào Command Queue, sau đó Cypress Runtime thực thi trong browser. Runtime tương tác hai chiều với Application Under Test; ứng dụng tiếp tục trao đổi dữ liệu với Backend/API. Đồng thời, Runtime phối hợp với Cypress Node Process để sử dụng cấu hình, task và file. Trạng thái thực tế được Assertions đối chiếu với kết quả mong đợi để tạo kết quả PASS hoặc FAIL. Trong quá trình chạy, Command Log, screenshot và video có thể được tạo làm bằng chứng. Kết quả và bằng chứng có thể được tổng hợp bởi Reporters hoặc gửi lên Cypress Cloud.
+
+```mermaid
+flowchart LR
+    SPEC["Test Spec<br/>Script + Data + Expected"] --> QUEUE["Command Queue<br/>Xếp lệnh cy.*"]
+    QUEUE --> RUNTIME["Cypress Runtime<br/>Chạy trong Browser"]
+    RUNTIME <--> AUT["Application Under Test<br/>DOM + Browser APIs"]
+    AUT <--> SERVER["Backend / API"]
+    RUNTIME <--> NODE["Cypress Node Process<br/>Config + Tasks + Files"]
+    RUNTIME --> ASSERT["Assertions<br/>Actual vs Expected"]
+    ASSERT --> RESULT["PASS / FAIL"]
+    RUNTIME --> EVIDENCE["Command Log<br/>Screenshot + Video"]
+    RESULT --> CLOUD["Reporters / Cypress Cloud"]
+    EVIDENCE --> CLOUD
+```
+
+<p align="center" style="text-align: center; margin: 8px 0 16px 0;">
+<em>Hình 1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Cypress.</em>
+</p>
+
+Các thành phần trong kiến trúc có những chức năng sau:
+
+- **Test Spec:** chứa script kiểm thử, dữ liệu đầu vào và kết quả mong đợi.
+- **Command Queue:** tiếp nhận các lệnh `cy.*`, sắp xếp và chuyển chúng cho Runtime thực thi theo thứ tự.
+- **Cypress Runtime:** chạy trong browser, thực thi command và điều phối việc tương tác với ứng dụng, Node Process, Assertions và dữ liệu hỗ trợ debug.
+- **Application Under Test:** ứng dụng web cần kiểm thử; nhận thao tác từ Runtime, cập nhật DOM và sử dụng các Browser API.
+- **Backend/API:** nhận request từ ứng dụng, xử lý nghiệp vụ và trả dữ liệu để ứng dụng cập nhật trạng thái.
+- **Cypress Node Process:** trao đổi với Runtime để cung cấp cấu hình, xử lý task và làm việc với file bên ngoài browser.
+- **Assertions:** so sánh trạng thái thực tế với kết quả mong đợi trong Test Spec.
+- **PASS/FAIL:** cho biết test đạt yêu cầu hay không.
+- **Command Log, Screenshot và Video:** ghi lại lệnh và bằng chứng của quá trình chạy để hỗ trợ kiểm tra, tìm lỗi.
+- **Reporters/Cypress Cloud:** nhận kết quả cùng bằng chứng để tổng hợp, lưu trữ và trình bày báo cáo.
+
+#### Ví dụ về thực hiện kiểm thử chức năng đăng nhập
+
+- **Test Spec:** khai báo tài khoản, các lệnh mở trang đăng nhập, nhập thông tin, nhấn nút đăng nhập và kết quả mong đợi là trang Dashboard xuất hiện.
+- **Command Queue:** tiếp nhận và xếp các lệnh `cy.*` theo thứ tự.
+- **Cypress Runtime:** thực thi lần lượt các lệnh trong browser và thao tác với form đăng nhập.
+- **Application Under Test:** nhận thao tác nhập tài khoản, mật khẩu và nhấn nút đăng nhập.
+- **Backend/API:** nhận thông tin đăng nhập từ ứng dụng, xử lý và trả kết quả.
+- **Cypress Node Process:** cung cấp cấu hình và file cần thiết cho Runtime.
+- **Assertions:** so sánh trạng thái thực tế của trang với kết quả mong đợi.
+- **PASS/FAIL:** trả về PASS nếu Dashboard xuất hiện đúng yêu cầu; ngược lại trả về FAIL.
+- **Command Log, Screenshot và Video:** Command Log ghi lại các lệnh; screenshot và video có thể được tạo làm bằng chứng.
+- **Reporters/Cypress Cloud:** tổng hợp kết quả và các bằng chứng thành báo cáo.
+
+### 2.1.4 Cài đặt
+
+#### Bước 1: Kiểm tra Node.js và npm
+
+Mở PowerShell/Terminal:
+
+```powershell
+node -v
+npm -v
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/cypress/Cypress_step1.png" alt="Kết quả kiểm tra phiên bản Node.js và npm" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8. Kiểm tra phiên bản Node.js và npm trước khi cài Cypress.</em>
+</p>
+
+Nếu hiện phiên bản, bạn có thể tiếp tục. Nếu báo không nhận diện lệnh, hãy cài Node.js trước.
+
+#### Bước 2: Đi tới thư mục dự án
+
+```powershell
+cd D:\duong-dan\du-an
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/cypress/Cypress_step2.png" alt="Di chuyển đến thư mục dự án" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 9. Di chuyển terminal đến thư mục dự án cần cài Cypress.</em>
+</p>
+
+Nếu dự án chưa có `package.json`:
+
+```powershell
+npm init -y
+```
+
+#### Bước 3: Cài Cypress trong dự án
+
+```powershell
+npm install --save-dev cypress
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/cypress/Cypress_step3_1.png" alt="Cài Cypress bằng npm" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 10. Cài Cypress dưới dạng development dependency.</em>
+</p>
+
+Sau khi cài, Cypress sẽ xuất hiện trong `devDependencies` của `package.json`.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/cypress/Cypress_step3_2.png" alt="Cypress trong devDependencies" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 11. Cypress xuất hiện trong <code>devDependencies</code> của dự án.</em>
+</p>
+
+#### Bước 4: Kiểm tra cài đặt
+
+```powershell
+npx cypress version
+```
+
+Kết quả thành công thường có dạng:
+
+```text
+Cypress package version: 1x.y.y
+Cypress binary version: 1x.y.y
+Electron version: ...
+Bundled Node version: ...
+```
+
+Số phiên bản thực tế có thể khác. Cần kiểm tra có cả Cypress package version, Cypress binary version và không xuất hiện lỗi `not installed`.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/cypress/Cypress_step4_1.png" alt="Kiểm tra phiên bản Cypress" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 12. Kiểm tra package version và binary version của Cypress.</em>
+</p>
+
+Để kiểm tra binary có hoạt động:
+
+```powershell
+npx cypress verify
+```
+
+Kết quả thành công:
+
+```text
+Cypress verification passed.
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/cypress/Cypress_step4_2.png" alt="Xác minh Cypress binary" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 13. Xác minh Cypress binary hoạt động thành công.</em>
+</p>
+
+Nếu thấy `Cypress binary version: not installed`, chạy:
+
+```powershell
+npx cypress install
+npx cypress verify
+```
+
+Các bước cài đặt và yêu cầu hệ thống bám theo hướng dẫn chính thức của Cypress [[26]](#cy-ref-26).
+
+---
+
+## 2.2 Puppeteer
+
+### 2.2.1 Giới thiệu
+
+Puppeteer là thư viện JavaScript cung cấp API cấp cao để điều khiển Chrome hoặc Firefox thông qua Chrome DevTools Protocol (CDP) hoặc WebDriver BiDi [[3]](#pptr-ref-3). Công cụ chạy trình duyệt ở chế độ Headless theo mặc định nhưng cũng có thể chạy Headful để người kiểm thử quan sát trực tiếp. Puppeteer có thể mở trang, tìm phần tử, nhấp chuột, nhập dữ liệu, điều hướng và mô phỏng các tương tác bàn phím, chuột hoặc cảm ứng. Ngoài thao tác UI, công cụ còn quan sát request/response, console, lỗi JavaScript, cookie và trạng thái của trình duyệt. Những khả năng này giúp Puppeteer phù hợp với browser automation, UI testing, kiểm thử tích hợp qua trình duyệt và End-to-End Testing. Puppeteer cũng hỗ trợ chụp screenshot, tạo PDF, thu thập timeline trace và crawl nội dung của ứng dụng web [[3]](#pptr-ref-3). Tuy nhiên, Puppeteer là browser automation library chứ không phải test framework hoàn chỉnh; test runner, assertion và reporter thường phải được bổ sung từ bên ngoài [[4]](#pptr-ref-4). Vì vậy, giá trị cốt lõi của Puppeteer nằm ở khả năng điều khiển và quan sát browser thật một cách trực tiếp, linh hoạt và có thể lập trình.
+
+Năm 2017, Google đưa Headless Mode vào Chrome 59, tạo điều kiện để Chrome chạy trong môi trường tự động mà không cần giao diện hiển thị [[2]](#pptr-ref-2). Trong bối cảnh đó, Puppeteer được phát triển để đơn giản hóa việc sử dụng năng lực tự động hóa của Chrome thông qua API JavaScript cấp cao; dự án hiện do Chrome Browser Automation team duy trì [[4]](#pptr-ref-4). Tính đến ngày 29/10/2026, phiên bản mới nhất là Puppeteer 25.16.0, phát hành ngày 22/10/2026 [[5]](#pptr-ref-5), hỗ trợ Chrome for Testing 156.0.8078.47 và Firefox 158.0.1 [[6]](#pptr-ref-6). Gói `puppeteer` vẫn có lượng tải xuống lớn trên npm, cho thấy công cụ tiếp tục được sử dụng đáng kể trong hệ sinh thái JavaScript [[7]](#pptr-ref-7).
+
+### 2.2.2 Nguyên lý
+
+Puppeteer được xây dựng để điều khiển Chrome và Firefox bằng API JavaScript cấp cao, giúp người dùng không phải làm việc trực tiếp với giao thức tự động hóa cấp thấp. Kiến trúc này tối ưu sự đơn giản, tốc độ và tính linh hoạt khi tự động hóa browser. Puppeteer chạy ngoài tiến trình browser và gửi lệnh qua CDP hoặc WebDriver BiDi [[3]](#pptr-ref-3)[[4]](#pptr-ref-4).
+
+### 2.2.3 Kiến trúc
+
+#### Luồng hoạt động tổng quan
+
+Test Script cung cấp dữ liệu và kết quả mong đợi, sau đó gọi Puppeteer API. API chuyển lệnh qua Automation Protocol: Chrome dùng CDP mặc định, còn Firefox dùng WebDriver BiDi mặc định. Browser thực thi lệnh trong một BrowserContext có cookie và storage riêng. Test thao tác với Page hoặc Frame để quan sát DOM/UI, điều hướng/network và thông tin console/error/trace. Các dữ liệu thu được tạo thành Actual Result, rồi được assertion trong test hoặc thư viện bên ngoài so sánh với kết quả mong đợi để kết luận PASS hoặc FAIL [[4]](#pptr-ref-4).
+
+```mermaid
+flowchart LR
+    A[Test Script<br/>Data + Expected] --> B[Puppeteer API]
+    B --> C{Automation Protocol}
+    C -->|Chrome| D[CDP]
+    C -->|Firefox| E[WebDriver BiDi]
+    D --> F[Browser]
+    E --> F
+    F --> G[BrowserContext<br/>Cookie + Storage]
+    G --> H[Page / Frame]
+    H --> I[DOM và UI]
+    H --> J[Navigation và Network]
+    H --> K[Console / Error / Trace]
+    I --> L[Actual Result]
+    J --> L
+    K --> L
+    L --> M[Assertion<br/>PASS / FAIL]
+```
+
+<p align="center" style="text-align: center; margin: 8px 0 16px 0;">
+<em>Hình 1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Puppeteer.</em>
+</p>
+
+Các thành phần trong kiến trúc có những chức năng sau:
+
+- **Test Script:** chứa mã tự động hóa, dữ liệu đầu vào và kết quả mong đợi.
+- **Puppeteer API:** cung cấp các lệnh JavaScript cấp cao để khởi chạy browser, mở trang và thực hiện thao tác.
+- **Automation Protocol:** chọn giao thức phù hợp để chuyển lệnh từ Puppeteer API đến browser.
+- **CDP:** là giao thức mặc định để Puppeteer điều khiển Chrome.
+- **WebDriver BiDi:** là giao thức mặc định để Puppeteer điều khiển Firefox [[4]](#pptr-ref-4).
+- **Browser:** nhận lệnh từ giao thức và thực thi trang web ở chế độ Headless hoặc Headful.
+- **BrowserContext:** tạo phiên độc lập, không dùng chung cookie và local storage với context khác [[10]](#pptr-ref-10).
+- **Page/Frame:** đại diện cho tab, document chính hoặc iframe mà test cần thao tác [[12]](#pptr-ref-12).
+- **DOM và UI:** cung cấp phần tử và trạng thái giao diện để test đọc hoặc tương tác.
+- **Navigation và Network:** cung cấp URL, hoạt động điều hướng, request và response của trang.
+- **Console/Error/Trace:** cung cấp log, lỗi và dữ liệu trace để theo dõi hoặc tìm nguyên nhân lỗi [[11]](#pptr-ref-11)[[15]](#pptr-ref-15).
+- **Actual Result:** tập hợp trạng thái và dữ liệu thực tế thu được sau khi browser thực thi.
+- **Assertion — PASS/FAIL:** so sánh Actual Result với kết quả mong đợi và kết luận test đạt hay không.
+
+#### Ví dụ về thực hiện kiểm thử chức năng đăng nhập
+
+- **Test Script:** khai báo tài khoản, các bước đăng nhập và kết quả mong đợi là trang Dashboard xuất hiện.
+- **Puppeteer API:** khởi chạy browser, mở Page, truy cập trang đăng nhập, nhập tài khoản và nhấn nút đăng nhập.
+- **Automation Protocol:** chọn giao thức tương ứng với browser được cấu hình.
+- **CDP/WebDriver BiDi:** dùng CDP nếu chạy Chrome hoặc WebDriver BiDi nếu chạy Firefox để chuyển lệnh đến browser.
+- **Browser:** thực hiện các thao tác đăng nhập trên trang web.
+- **BrowserContext:** lưu cookie và storage của phiên đăng nhập, tách biệt với các context khác.
+- **Page/Frame:** đại diện cho trang đăng nhập và vùng document mà test đang thao tác.
+- **DOM và UI:** phản ánh giá trị trong form, thông báo đăng nhập và nội dung Dashboard.
+- **Navigation và Network:** ghi nhận request đăng nhập, response và việc chuyển trang đến Dashboard.
+- **Console/Error/Trace:** cung cấp log, lỗi hoặc trace nếu cần phân tích quá trình chạy.
+- **Actual Result:** tổng hợp URL, nội dung Dashboard, response và lỗi thực tế thu được.
+- **Assertion — PASS/FAIL:** trả về PASS nếu kết quả đúng mong đợi; ngược lại trả về FAIL.
+
+### 2.2.4 Cài đặt
+
+#### Bước 1: Kiểm tra Node.js và npm
+
+Mở PowerShell hoặc Terminal:
+
+```powershell
+node -v
+npm -v
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/puppeteer/Puppeteer_step1.png" alt="Kết quả kiểm tra phiên bản Node.js và npm" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 10. Kiểm tra Node.js và npm trước khi cài đặt Puppeteer.</em>
+</p>
+
+Nếu cả hai lệnh hiển thị phiên bản, có thể tiếp tục. Nếu terminal báo không nhận diện lệnh, cần cài Node.js trước. Phiên bản Puppeteer hiện tại yêu cầu Node.js theo phiên bản maintenance LTS được nêu trong tài liệu hệ thống [[18]](#pptr-ref-18).
+
+#### Bước 2: Đi tới thư mục dự án
+
+```powershell
+cd D:\duong-dan\du-an
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/puppeteer/Puppeteer_step2.png" alt="Di chuyển tới thư mục dự án" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 11. Mở terminal tại thư mục dự án cần cài Puppeteer.</em>
+</p>
+
+Nếu dự án chưa có `package.json`, chạy:
+
+```powershell
+npm init -y
+```
+
+#### Bước 3: Cài đặt Puppeteer
+
+```powershell
+npm install --save-dev puppeteer
+```
+
+Gói `puppeteer` tự động tải Chrome for Testing tương thích. Nếu install script bị package manager chặn, có thể cài browser thủ công [[1]](#pptr-ref-1):
+
+```powershell
+npx puppeteer browsers install
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/puppeteer/Puppeteer_step3.png" alt="Cài đặt package Puppeteer bằng npm" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 12. Cài đặt Puppeteer và browser tương thích trong dự án.</em>
+</p>
+
+#### Bước 4: Kiểm tra package đã được cài đặt
+
+```powershell
+npm list puppeteer
+```
+
+Kết quả thành công có dạng:
+
+```text
+your-project
+└── puppeteer@25.x.x
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/puppeteer/Puppeteer_step4.png" alt="Kết quả kiểm tra package Puppeteer" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 13. Xác nhận Puppeteer đã được npm cài đặt trong dự án.</em>
+</p>
+
+---
+
+## 2.3 Playwright
+
+### 2.3.1 Giới thiệu
+
+Playwright là một framework kiểm thử tự động mã nguồn mở hiện đại được phát triển và duy trì bởi Microsoft, chuyên biệt cho việc kiểm thử ứng dụng web từ đầu cuối (End-to-End). Công cụ hỗ trợ điều khiển tất cả các trình duyệt web hiện đại hàng đầu bao gồm Chromium (Google Chrome, Microsoft Edge), Firefox và WebKit (Apple Safari) thông qua một API duy nhất. Playwright cho phép kỹ sư tương tác trực tiếp ở cấp độ giao thức trình duyệt, hỗ trợ đa dạng các ngôn ngữ lập trình phổ biến như TypeScript, JavaScript, Python, C# (.NET) và Java. Framework được tích hợp sẵn các cơ chế tiên tiến như tự động chờ (Auto-waiting), cô lập môi trường thực thi (Browser Contexts) siêu nhanh và khả năng can thiệp tầng mạng sâu. Nhờ hiệu năng vượt bậc và tính ổn định cao, Playwright nhanh chóng trở thành tiêu chuẩn kiểm thử tự động thế hệ mới cho các ứng dụng web phức tạp.
+
+Về nguồn gốc và độ thịnh hành, Playwright chính thức ra mắt vào đầu năm 2020 bởi nhóm kỹ sư nòng cốt từng phát triển Puppeteer tại Google trước khi chuyển sang làm việc tại Microsoft. [1] Dự án ra đời nhằm giải quyết triệt để sự cố "flaky test" (bài test chạy lúc được lúc không) của các công cụ truyền thống như Selenium khi đối mặt với các ứng dụng Single Page Application (SPA) và Progressive Web App (PWA). Tính đến nay, Playwright đã trở thành một trong hai framework kiểm thử web hàng đầu thế giới (cùng với Cypress), đạt hàng triệu lượt tải hàng tuần trên npm, sở hữu cộng đồng đóng góp sôi nổi trên GitHub với các bản cập nhật định kỳ hàng tháng từ Microsoft [5], và đang dần thay thế hoàn toàn Selenium ở các dự án phát triển mới. [6]
+
+### 2.3.2 Nguyên lý
+
+Nguyên lý cốt lõi của Playwright được xây dựng nhằm mục tiêu tối đa hóa tốc độ thực thi, độ tin cậy và triệt tiêu hoàn toàn sự cố bất đồng bộ (flakiness) trong quá trình kiểm thử ứng dụng web. Thay vì dựa trên kiến trúc HTTP WebDriver trung gian của Selenium, Playwright sử dụng kiến trúc đa quy trình (multi-process architecture) và giao tiếp trực tiếp với tiến trình trình duyệt thông qua một kết nối WebSocket nhị phân duy nhất được duy trì liên tục trong suốt vòng đời của bài test. [11]
+
+### 2.3.3 Kiến trúc
+
+Cấu trúc kiến trúc của Playwright bao gồm các thành phần tương tác chặt chẽ với nhau:
+1. **Playwright API**: Interface chính mà developers sử dụng để viết test bằng các ngôn ngữ được hỗ trợ.
+2. **Browser Launcher**: Thành phần chịu trách nhiệm khởi động và quản lý vòng đời các phiên bản trình duyệt.
+3. **Browser Contexts**: Môi trường cô lập tương tự như "incognito profile" trong trình duyệt, cho phép tạo hàng trăm ngữ cảnh kiểm thử độc lập chỉ trong vài mili-giây mà không tốn tài nguyên mở lại tiến trình trình duyệt.
+4. **Pages**: Đại diện cho một tab trình duyệt bên trong Context, nơi diễn ra các thao tác tương tác giao diện và kiểm thử.
+5. **CDP (Chrome DevTools Protocol)**: Giao thức mà Playwright sử dụng để giao tiếp trực tiếp với trình duyệt Chromium.
+6. **WebSocket connections**: Được sử dụng để giao tiếp với Firefox và WebKit thông qua kết nối duy nhất, giúp các lệnh được gửi nhận tức thì hai chiều, giảm tối đa các điểm có thể gây lỗi mạng.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/playwright/playwright_architecture.png" alt="Kiến trúc đa tiến trình của Playwright" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.1: Sơ đồ kiến trúc đa tiến trình (Multi-process Architecture) của Playwright</em>
+</p>
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/playwright/image_5.png" alt="Mô hình kết nối WebSocket đơn nhất của Playwright" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.2: Cơ chế truyền thông trực tiếp qua một kết nối WebSocket duy nhất của Playwright</em>
+</p>
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/playwright/selenium_http_model.png" alt="Mô hình kết nối HTTP WebDriver của Selenium" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.3: Mô hình giao tiếp HTTP WebDriver nhiều tầng của Selenium (dùng để đối chiếu kiến trúc)</em>
+</p>
+
+> [!NOTE]
+> **Đối chiếu kiến trúc giữa Hình 2.2 và Hình 2.3:**  
+> Trong khi **Selenium (Hình 2.3)** gửi từng thao tác thông qua các HTTP request riêng lẻ đến WebDriver Server trung gian rồi mới chuyển tiếp đến trình duyệt (tạo độ trễ lớn và dễ lỗi thời gian chờ), **Playwright (Hình 2.2)** duy trì kết nối WebSocket hai chiều liên tục, bắn lệnh trực tiếp xuống nhân trình duyệt và nhận sự kiện DOM đẩy ngược lên ngay tức khắc.
+
+Quy trình hoạt động khi thực thi một bài test:
+1. Khởi tạo một phiên bản trình duyệt mới (*browser instance*).
+2. Tạo một *browser context* - môi trường cô lập tài nguyên (cookies, cache).
+3. Tạo một trang mới (*page*) trong browser context.
+4. Thực hiện các hành động test như điều hướng, click, nhập dữ liệu (kết hợp cơ chế Auto-waiting tự động chờ DOM sẵn sàng).
+5. Kiểm tra kết quả thông qua các assertion.
+6. Đóng page, browser context và browser để giải phóng tài nguyên.
+
+### 2.3.4 Cài đặt
+
+#### 1. Cài đặt với Node.js: [13]
+
+- **Bước 1**: Mở terminal (hoặc terminal tích hợp trong VS Code: `Ctrl + ~`).
+- **Bước 2**: Tạo một thư mục mới cho dự án và di chuyển vào đó:
+  ```bash
+  mkdir playwright-demo
+  cd playwright-demo
+  ```
+- **Bước 3**: Khởi tạo dự án Playwright:
+  ```bash
+  npm init playwright@latest
+  ```
+- **Bước 4**: Trình cài đặt sẽ hỏi bạn các câu lựa chọn cấu hình:
+  - a. *Choose between TypeScript or JavaScript*: Chọn **TypeScript**.
+  - b. *Name of your test folder*: Mặc định là **tests** (nhấn Enter).
+  - c. *Add a GitHub Actions workflow*: Chọn **true** hoặc **false** tùy nhu cầu.
+  - d. *Install Playwright browsers*: Chọn **true** (để cài đặt các trình duyệt cần thiết: Chromium, Firefox, WebKit).
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/playwright/image_1.png" alt="Minh họa lựa chọn cấu hình khi khởi tạo Playwright" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.1: Giao diện dòng lệnh lựa chọn cấu hình khi khởi tạo dự án Playwright</em>
+</p>
+
+- **Bước 5**: Sau khi quá trình hoàn tất, Playwright và các trình duyệt liên quan sẽ được cài đặt. Cấu trúc thư mục cơ bản và file test mẫu (`tests/example.spec.ts`) sẽ tự động được tạo.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/playwright/image_2.png" alt="Thông báo cài đặt hoàn tất Playwright" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.2: Màn hình thông báo hoàn tất cài đặt Playwright và các lệnh vận hành cơ bản</em>
+</p>
+
+- **Bước 6**: Nếu bạn bỏ qua bước cài đặt trình duyệt ở trên, hoặc muốn cài đặt lại/thêm trình duyệt, bạn có thể chạy:
+  ```bash
+  npx playwright install
+  ```
+
+#### 2. Cài đặt với các ngôn ngữ khác:
+- **Python: [14]**
+  ```bash
+  pip install pytest-playwright
+  playwright install
+  ```
+- **.NET / C#: [15]**
+  ```bash
+  dotnet new nunit -n PlaywrightTests
+  cd PlaywrightTests
+  dotnet add package Microsoft.Playwright.NUnit
+  dotnet build
+  pwsh bin/Debug/netX/playwright.ps1 install
+  ```
+- **Java: [16]**
+  Thêm dependency vào file `pom.xml`:
+  ```xml
+  <dependency>
+    <groupId>com.microsoft.playwright</groupId>
+    <artifactId>playwright</artifactId>
+    <version>1.48.0</version>
+  </dependency>
+  ```
+
+---
+
 ## 2.4 TestRigor
+
+### 2.4.1 Giới thiệu
+
+testRigor là một nền tảng kiểm thử tự động không mã (No-Code / Codeless) thế hệ mới hoạt động hoàn toàn trên nền tảng điện toán đám mây (Cloud-native). Công cụ cho phép người dùng viết toàn bộ các kịch bản kiểm thử bằng tiếng Anh tự nhiên thuần túy (Plain English), mô phỏng chính xác hành vi và nhận thức thị giác của người dùng cuối. testRigor hỗ trợ kiểm thử đa nền tảng bao gồm Desktop Web, Mobile Web, ứng dụng Native/Hybrid Mobile (iOS & Android), API cũng như các luồng xử lý đa kênh. Hệ thống ứng dụng trí tuệ nhân tạo thị giác máy tính (AI Computer Vision) kết hợp cùng nhận dạng ký tự quang học (OCR) để tương tác trực tiếp trên màn hình hiển thị mà không phụ thuộc vào mã nguồn HTML bên dưới. Nhờ cơ chế tự động sửa lỗi kịch bản (Self-healing), testRigor giúp các tổ chức giảm thiểu tới 99,5% thời gian và chi phí bảo trì kịch bản kiểm thử định kỳ.
+
+Về nguồn gốc và độ thịnh hành, testRigor tiên phong ứng dụng các công nghệ tiên tiến bao gồm AI Computer Vision, nhận dạng ký tự quang học (OCR) và xử lý ngôn ngữ tự nhiên (NLP) để giải quyết bài toán lớn nhất của ngành kiểm thử: sự đứt gãy liên tục của kịch bản do cấu trúc mã nguồn web thay đổi. Về mức độ thịnh hành, testRigor nằm trong top giải pháp No-Code/AI Testing hàng đầu, thuộc danh sách Inc. 5000 (2025) với tốc độ tăng trưởng doanh thu 3 năm đạt trên 521%. [1] Công cụ hiện được hơn 90.000+ công ty (bao gồm nhiều doanh nghiệp Fortune 500) tin dùng để chuyển đổi đội ngũ QA Manual thành Automation Testers mà không cần lập trình. [2] testRigor cũng là nền tảng tiên phong hỗ trợ kết nối trực tiếp với các AI Coding Agents qua giao thức MCP (Model Context Protocol) và Claude Code Skills [3], đang dần thay thế Selenium/Cypress trong kiểm thử UAT, Regression Testing và các luồng người dùng End-to-End.
+
+### 2.4.2 Nguyên lý
+
+Nguyên lý hoạt động của testRigor được thiết kế theo tư duy "End-User Emulation" – mô phỏng nhận thức thị giác và tương tác của con người trên ứng dụng thay vì bám vào cấu trúc kỹ thuật của cây DOM HTML.
+
+### 2.4.3 Kiến trúc
+
+Hệ thống vận hành theo quy trình tuần tự 5 giai đoạn khép kín:
+
+1. **INPUT**: Tiếp nhận kịch bản kiểm thử bằng tiếng Anh tự nhiên (*Plain English Scripts*), cấu hình môi trường trình duyệt trên Cloud (*Browser Config*) và bộ dữ liệu kiểm thử (*Test Data*).
+2. **PRE-CONDITIONS**: Khởi tạo máy ảo sạch trên hạ tầng đám mây, thiết lập đường truyền bảo mật (Secure Tunnel) nếu cần kiểm thử môi trường nội bộ (`localhost`), và chuẩn bị trạng thái phiên làm việc (*Session State*).
+3. **AI ANALYSIS & EXECUTION**: 
+   - Bộ xử lý ngôn ngữ tự nhiên (NLP) diễn giải câu lệnh thành ý định thao tác người dùng.
+   - AI Computer Vision & OCR quét toàn bộ ảnh chụp màn hình render của trang web.
+   - Thuật toán *Smart Element Matching* tự động khớp câu lệnh tiếng Anh với phần tử hiển thị dựa trên nội dung và vị trí tương quan không gian (ví dụ: "below", "to the right of") rồi thực thi kịch bản trên Web & API.
+4. **AUTO-WAITING & SELF-HEALING**: Hệ thống tự động chờ các luồng xử lý ngầm (AJAX, chuyển động CSS, tải API) hoàn tất (*Smart Waiting*). Đồng thời, thuật toán *Self-Healing* tự động phân tích và điều chỉnh bộ định vị khi giao diện HTML hoặc bố cục trang web thay đổi (*Auto Fix Locators*), ngăn ngừa việc bài test bị lỗi vô cớ.
+5. **OUTPUT & ARTIFACTS**: Trả về trạng thái Pass/Fail, bằng chứng ảnh chụp màn hình từng bước có highlight vị trí tương tác, video quay lại toàn bộ phiên test và tự động đồng bộ kết quả sang các hệ thống quản lý dự án (*Jira/Slack/TestRail*).
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/testrigor/testrigor_architecture.png" alt="Sơ đồ nguyên lý hoạt động 5 giai đoạn của testRigor" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.1: Sơ đồ chi tiết quy trình xử lý tuần tự tích hợp AI của testRigor</em>
+</p>
+
+### 2.4.4 Cài đặt
+
+Quy trình thiết lập và cài đặt một bộ kiểm thử trên nền tảng testRigor: [9]
+
+- **a. Bước 1**: Đăng nhập vào ứng dụng testRigor bằng tài khoản của bạn tại [https://testrigor.com](https://testrigor.com).
+- **b. Bước 2**: Cấu hình Test Suite kiểm thử website với các thông tin:
+  - **Test Suite Name**: Nhập tên bộ test rõ ràng, dễ hiểu.
+  - **Type of testing**: Chọn loại kiểm thử (*Desktop Web Testing*, *Mobile Web Testing*, hoặc *Native and Hybrid Mobile*) tùy theo yêu cầu.
+  - **URL to run test on**: Nhập URL trang web cần kiểm thử.
+  - **Testing credentials...**: (Tùy chọn) Nhập tài khoản/mật khẩu đăng nhập. testRigor sẽ tự động xử lý luồng đăng nhập qua từ khóa `login` mà không cần viết kịch bản riêng.
+  - **OS and Browser**: Chọn hệ điều hành và trình duyệt muốn chạy test.
+  - **Number of test cases to generate using AI**: Chọn số lượng test case muốn AI tự động sinh ra dựa trên mô tả ứng dụng (từ 0 đến 200). Chọn giá trị **3**.
+- **c. Bước 3**: Bấm **Create Test Suite**.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/testrigor/image_7.png" alt="Giao diện tạo mới Test Suite trên testRigor" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.1: Giao diện cấu hình tạo mới Test Suite và chỉ định số lượng test case sinh bằng AI</em>
+</p>
+
+- **d. Bước 4**: Màn hình tiếp theo sẽ hiển thị 3 test case do AI tạo ra. Bạn có thể chỉnh sửa, tạo lại hoặc xóa các test case này. Bấm **Add and Build**.
+- **e. Bước 5**: Tại trang danh sách test cases, các test case do AI khởi tạo sẽ tự động thực thi. Trạng thái hiển thị màu **hổ phách (amber)** kèm thông báo tiến độ và thời gian còn lại dự kiến.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/testrigor/image_8.png" alt="Các test case đang trong tiến trình chạy với trạng thái màu hổ phách" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.2: Các test case do AI khởi tạo đang được thực thi trên môi trường Cloud</em>
+</p>
+
+- **f. Bước 6**: Khi hoàn tất, trạng thái chuyển sang màu **xanh (green)** nếu Pass, hoặc màu **đỏ (red)** nếu Fail. Bạn có thể bấm vào để xem log chi tiết.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/testrigor/image_9.png" alt="Các test case hoàn thành với trạng thái màu xanh Pass" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.3: Trạng thái bài test chuyển sang màu xanh lá sau khi thực thi thành công</em>
+</p>
+
+- **g. Bước 7**: Để tạo test case mới, bấm **Add Custom Test Case** ở góc trên bên trái màn hình.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/testrigor/image_10.png" alt="Nút chức năng Add Custom Test Case" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.4: Vị trí nút chức năng Add Custom Test Case trên giao diện quản trị</em>
+</p>
+
+- **h. Bước 8**: Cửa sổ popup xuất hiện, nhập mô tả (*Description*) và các bước kiểm thử (*Test steps*) bằng ngôn ngữ tự nhiên (Plain English). Sau đó bấm **Add and Run**.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/testrigor/image_11.png" alt="Cửa sổ nhập liệu kịch bản kiểm thử bằng Plain English" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.5: Cửa sổ popup soạn thảo kịch bản kiểm thử bằng tiếng Anh tự nhiên</em>
+</p>
+
+- **i. Bước 9**: Cửa sổ đóng lại, test case vừa tạo sẽ lập tức được thực thi trên giao diện danh sách test cases.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/testrigor/image_13.png" alt="Kịch bản kiểm thử tùy chỉnh hoàn thành thành công" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 8.6: Test case tùy chỉnh vừa tạo đã thực thi thành công và hiển thị trên danh sách</em>
+</p>
+
+---
+
 ## 2.5 Stagehand
+
+### 2.5.1 Giới thiệu
+
+Stagehand là SDK do Browserbase phát triển để điều khiển trình duyệt bằng lệnh lập trình và ngôn ngữ tự nhiên. Trong kiểm thử web, công cụ có thể tìm trường nhập liệu, thực hiện thao tác và đọc dữ liệu trên trang. Ba API AI chính là `act()`, `observe()` và `extract()`. Người viết có thể dùng AI ở bước nhận diện giao diện, sau đó dùng locator cho thao tác đã xác định. Stagehand v4 điều khiển browser qua Chrome DevTools Protocol (CDP), không cần Playwright làm dependency. Các API trực tiếp giúp chương trình giữ quyền kiểm soát việc điều hướng, nhập dữ liệu và chờ trạng thái. Để dùng Stagehand cho testing, cần bổ sung assertion và cách tổ chức test vì SDK không cung cấp toàn bộ vai trò của test runner. Báo cáo khảo sát công cụ qua luồng áp dụng mã giảm giá, tập trung vào cách phối hợp AI với phép kiểm chứng nghiệp vụ.
+
+Stagehand xuất phát từ nhu cầu kết hợp khả năng hiểu trang của AI với mức kiểm soát của mã tự động hóa. Thiết kế v4 cung cấp các công cụ riêng để chương trình hoặc agent framework bên ngoài điều phối luồng. Dự án có kho mã công khai, tài liệu theo phiên bản, cookbook và khoảng 25,8 nghìn sao GitHub tại thời điểm tra cứu. Số sao phản ánh sự quan tâm của cộng đồng, chưa phải bằng chứng về tỷ lệ phát hiện lỗi hay mức tiết kiệm công bảo trì.
+
+### 2.5.2 Nguyên lý
+
+Stagehand v4 tách việc mở trình duyệt khỏi việc tạo đối tượng Stagehand. `localBrowser` mở Chrome cục bộ, còn `browserbase` tạo hoặc kết nối phiên trình duyệt trên dịch vụ Browserbase. `Stagehand.create()` gắn lớp AI vào browser đã có. Đối tượng `page` cung cấp các thao tác trực tiếp như điều hướng, nhập liệu và chụp ảnh. Khi gọi `observe()`, Stagehand phân tích trang để đề xuất các hành động có selector. Lời gọi này trả kết quả cho chương trình lựa chọn, chưa thực thi hành động. `act()` nhận một chỉ dẫn hoặc đối tượng hành động và thực hiện thao tác. Ảnh chụp cấu trúc trang phục vụ thao tác có thể gộp cây accessibility của các frame. `extract()` đọc dữ liệu theo schema; tùy chọn ảnh hỗ trợ trường hợp cần thông tin thị giác. Chương trình có thể lấy selector do AI tìm được rồi dùng `page.locator()` cho bước nhập dữ liệu. Kết quả v4 nằm trong `result.data`, còn thông tin sử dụng và cache nằm ở metadata. Stagehand v4 đã bỏ bộ điều phối `agent()` của v3; người phát triển tự viết luồng hoặc tích hợp agent framework bên ngoài.
+
+### 2.5.3 Kiến trúc
+
+Kiến trúc của Stagehand v4 được phân chia thành các lớp điều khiển độc lập, cho phép chương trình kiểm thử giữ quyền kiểm soát tối đa đối với các thao tác cốt lõi trong khi tận dụng AI cho các tác vụ hiểu ngữ nghĩa giao diện phức tạp:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/stagehand/figure-2-color.png" alt="Các lớp điều khiển của Stagehand v4" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.5.1: Các lớp điều khiển của Stagehand v4. Nhánh lệnh trực tiếp không cần suy luận AI cho từng thao tác.</em>
+</p>
+
+Trong kiến trúc này, việc đọc và thao tác UI vẫn khác với kiểm tra dữ liệu backend. Chẳng hạn, dòng chữ “Đặt hàng thành công” trên trang chỉ là một bằng chứng giao diện. Muốn xác nhận đơn hàng thật sự được lưu với đúng số tiền, bài kiểm thử phải đối chiếu thêm dữ liệu từ API hoặc nguồn kiểm chứng của hệ thống.
+
+Các thành phần cốt lõi trong kiến trúc Stagehand bao gồm:
+- **Chương trình kiểm thử (Test Program/Runner):** Chịu trách nhiệm khởi tạo môi trường, tổ chức luồng thực thi, cung cấp dữ liệu kiểm thử và thực hiện các câu lệnh kiểm chứng (assertions).
+- **Stagehand SDK (Lớp điều phối AI):** Cung cấp bộ ba API cốt lõi (`act()`, `observe()`, `extract()`). Ở Stagehand v4, lớp này được gắn trực tiếp vào browser thông qua `Stagehand.create()`.
+- **Mô hình AI / Vision LLM:** Tiếp nhận ảnh chụp màn hình kết hợp cây accessibility đa frame để phân tích bố cục, trích xuất dữ liệu theo schema Zod hoặc đề xuất bộ định vị cho các hành động.
+- **Chrome DevTools Protocol (CDP):** Giao thức truyền thông trực tiếp giúp Stagehand điều khiển trình duyệt ở mức thấp mà không cần phụ thuộc vào thư viện bên thứ ba như Playwright.
+- **Trình duyệt thực thi:** Hỗ trợ linh hoạt giữa trình duyệt Chrome cục bộ (`localBrowser`) và phiên trình duyệt trên đám mây Browserbase (`browserbase`) phục vụ việc chạy phân tán và xem lại phiên test (Session Replay).
+- **Ứng dụng mục tiêu (AUT) & Backend/API:** Ứng dụng web cần kiểm thử và hệ thống dịch vụ backend phía sau.
+
+### 2.5.4 Cài đặt
+
+Quy trình cài đặt môi trường và thiết lập bộ kiểm thử với Stagehand v4:
+
+#### Bước 1: Chuẩn bị môi trường và dữ liệu
+Yêu cầu Node.js >= 22.18 (khuyến nghị Node.js 24.18.0), npm >= 11.16.0 và Google Chrome cài sẵn trên hệ thống. 
+
+Cài đặt package `@browserbasehq/stagehand` phiên bản 4.3.0, thư viện schema validation `zod` và `dotenv`:
+
+```bash
+npm install @browserbasehq/stagehand zod dotenv
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/stagehand/eshop-setup-stagehand.png" alt="Môi trường demo EShop Stagehand" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.5.2: Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.</em>
+</p>
+
+#### Bước 2: Khởi động ứng dụng kiểm thử
+Di chuyển vào thư mục demo, cài đặt dependencies và khởi chạy ứng dụng web cùng backend API trên cổng cục bộ (frontend tại `http://localhost:5173`, API tại `http://localhost:3000`):
+
+```bash
+cd demo
+npm ci
+node start-eshop.mjs
+```
+
+#### Bước 3: Chạy kịch bản kiểm thử ở chế độ xác định (Deterministic Mode)
+Mở một cửa sổ terminal mới và thực thi kịch bản bằng lệnh:
+
+```bash
+RUN_AI=0 npm run stagehand
+```
+
+Script tự động tạo tài khoản người dùng mới, đăng nhập qua UI, thêm sản phẩm vào giỏ, kiểm tra áp dụng mã giảm giá SAVE10 và BIGBUY, thực hiện checkout, đối chiếu trạng thái đơn hàng qua API backend và kiểm tra tính năng làm sạch giỏ hàng.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/stagehand/eshop-stagehand-run.png" alt="Nhật ký Stagehand chạy EShop" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.5.3: Nhật ký thật của demo Stagehand trên EShop: 5 PASS, 2 FAIL, chưa gọi AI.</em>
+</p>
+
+#### Bước 4: Cấu hình và kích hoạt nhánh kiểm thử tích hợp AI
+Để bật khả năng nhận diện bằng AI, tạo tệp cấu hình `.env` với thông tin API key và tên mô hình:
+
+```dotenv
+MODEL_NAME=replace-with-provider/model
+MODEL_API_KEY=replace-me
+ESHOP_WEB_URL=http://localhost:5173
+ESHOP_API_URL=http://localhost:3000
+```
+
+Chạy kịch bản kiểm thử với cờ kích hoạt AI:
+
+```bash
+RUN_AI=1 npm run stagehand
+```
+
+Ở chế độ này, Stagehand nạp cấu hình và truyền model vào `Stagehand.create()`. Nhánh AI dùng `observe()` tìm kiếm trường nhập liệu, `act()` kích hoạt nút áp dụng và `extract()` trích xuất giá trị thành tiền tự động.
+
+#### Bước 5: Đoạn mã adapter mẫu tích hợp Stagehand v4
+
+```ts
+import 'dotenv/config';
+import { writeFile } from 'node:fs/promises';
+import { localBrowser, Stagehand } from '@browserbasehq/stagehand';
+import { z } from 'zod/v4';
+import { runEshopFlow, runAI } from './eshop-flow';
+
+const browser = await localBrowser.launch({ headless: true });
+let stagehand: Awaited<ReturnType<typeof Stagehand.create>> | undefined;
+
+try {
+  if (runAI && (!process.env.MODEL_API_KEY || !process.env.MODEL_NAME)) {
+    throw new Error('Cần MODEL_NAME và MODEL_API_KEY');
+  }
+  stagehand = await Stagehand.create({
+    browser,
+    ...(runAI ? {
+      model: { modelName: process.env.MODEL_NAME as any, apiKey: process.env.MODEL_API_KEY },
+    } : {})
+  });
+  const page = await browser.context.activePage();
+  await page.setViewportSize(1440, 1000);
+
+  await runEshopFlow({
+    name: 'stagehand',
+    page,
+    fill: async (selector, value, description) => {
+      if (runAI) {
+        const { data } = await stagehand!.observe(`Find ${description}`);
+        if (data.length !== 1) throw new Error(`Cần một ô nhập, nhận ${data.length}`);
+        await page.locator(data[0].selector).fill(value);
+      } else {
+        await page.locator(selector).fill(value);
+      }
+    },
+    click: async (selector, description) => {
+      if (runAI) {
+        const result = await stagehand!.act(`Click ${description}`);
+        if (!result.data.success) throw new Error(result.data.message);
+      } else {
+        await page.locator(selector).click();
+      }
+    },
+    checkpoint: async (name, content) => {
+      console.log(`CHECKPOINT ${name}: ${content}`);
+    },
+    ...(runAI ? {
+      readTotal: async () => {
+        const { data } = await stagehand!.extract(
+          'Read Thành tiền after coupon in VND as a number',
+          z.object({ total: z.number() })
+        );
+        return data.total;
+      }
+    } : {}),
+  });
+
+  await writeFile('results/eshop-stagehand-metrics.json', JSON.stringify(await stagehand.metrics(), null, 2));
+} finally {
+  if (stagehand) await stagehand.close();
+  await browser.close();
+}
+```
+
+#### Bước 6: Đánh giá kết quả và thu thập bằng chứng
+Trong quá trình thực thi kịch bản, hệ thống đối chiếu kết quả giao diện và backend, ghi nhận chính xác các lỗi nghiệp vụ tồn tại trên hệ thống kiểm thử:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/stagehand/eshop-stagehand-save10.png" alt="EShop SAVE10 thực tế" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.5.4: EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.</em>
+</p>
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/stagehand/eshop-stagehand-bigbuy.png" alt="EShop BIGBUY thực tế" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.5.5: Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.</em>
+</p>
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/stagehand/eshop-stagehand-cart-after.png" alt="Giỏ EShop sau checkout" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.5.6: Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.</em>
+</p>
+
+---
+
 ## 2.6 Midscene
+
+### 2.6.1 Giới thiệu
+
+Midscene.js là công cụ mã nguồn mở đưa AI thị giác vào tự động hóa và kiểm thử giao diện web. Người kiểm thử mô tả thao tác và kết quả mong đợi bằng ngôn ngữ tự nhiên, sau đó agent quan sát màn hình để thực hiện. Công cụ hỗ trợ các bước như tìm sản phẩm, nhập biểu mẫu và kiểm tra thông báo trên trang. SDK có thể tích hợp vào Playwright hoặc Puppeteer để kết hợp thao tác AI với mã kiểm thử hiện có. Midscene Test cung cấp thêm cách tổ chức test bằng YAML, lifecycle hook và báo cáo thực thi. Với web testing, điểm đáng khảo sát là khả năng nhận diện nội dung đang hiển thị khi khó duy trì locator DOM. Người viết vẫn cần xác định dữ liệu đầu vào và điều kiện pass/fail, đặc biệt với số tiền hoặc quyền truy cập. Báo cáo dùng luồng áp dụng mã giảm giá trên repo EShop để phân tích phần việc AI hỗ trợ và các bước cần kiểm chứng chính xác.
+
+Ý tưởng của Midscene là dùng ảnh chụp màn hình làm đầu vào chung cho việc hiểu và thao tác giao diện. Cách tiếp cận này hướng đến kiểm tra những gì người dùng nhìn thấy, kể cả nội dung không có phần tử DOM riêng như hình vẽ trên Canvas. Dự án có mã nguồn công khai, tài liệu, ví dụ và khoảng 15,4 nghìn sao GitHub tại thời điểm tra cứu. Mức quan tâm đó cho thấy cộng đồng đang theo dõi dự án; độ tin cậy trong kiểm thử phải được đánh giá trên test case cụ thể.
+
+### 2.6.2 Nguyên lý
+
+Midscene hướng đến việc thao tác và kiểm tra giao diện theo những gì người dùng nhìn thấy. Kịch bản truyền vào agent có thể là một mục tiêu nhiều bước hoặc một thao tác cụ thể. Với `aiAct()`, agent chụp giao diện hiện tại rồi gửi yêu cầu cùng thông tin hình ảnh đến mô hình. Mô hình phân tích trạng thái và lập kế hoạch cho bước tiếp theo. Bộ định vị xác định vị trí mục tiêu trên ảnh. Adapter của nền tảng chuyển kết quả đó thành thao tác chuột, bàn phím hoặc cảm ứng. Trên web, adapter có thể làm việc với trang Playwright hoặc Puppeteer. Sau hành động, agent quan sát lại giao diện để quyết định tiếp tục hay dừng. Các API tức thời như `aiTap()` chỉ cần tìm mục tiêu cho một hành động đã biết, nên không lập cả chuỗi bước như `aiAct()`. Nhóm insight đọc trạng thái giao diện để trích xuất dữ liệu hoặc kiểm tra điều kiện. Đầu vào mặc định của nhóm này là ảnh; một số lời gọi có thể bổ sung DOM khi cần đọc thuộc tính không hiện trên màn hình. Báo cáo thực thi lưu ảnh và thông tin tác vụ để người kiểm thử xem lại.
+
+### 2.6.3 Kiến trúc
+
+Kiến trúc của Midscene.js được tổ chức xoay quanh mô hình thị giác đa phương thức (Multimodal Vision), sử dụng hình ảnh giao diện làm cầu nối giữa ngôn ngữ tự nhiên và các sự kiện điều khiển trình duyệt:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/midscene/figure-1-color.png" alt="Sơ đồ luồng tương tác của Midscene trong kiểm thử web" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.6.1: Luồng tương tác của Midscene trong bài kiểm thử web; sơ đồ tổng hợp từ tài liệu chính thức.</em>
+</p>
+
+Một assertion AI đánh giá điều kiện trên giao diện vẫn cần kết quả mong đợi rõ ràng. Ví dụ, việc nhấn đúng nút “Đặt hàng” chưa chứng minh hệ thống đã lưu đúng số tiền; bài kiểm thử cần đối chiếu thêm dữ liệu đơn hàng qua API nếu kiểm tra cả backend.
+
+Các thành phần cấu thành kiến trúc Midscene bao gồm:
+- **Kịch bản kiểm thử (Test Script/Runner):** Được viết bằng TypeScript thông qua Playwright Test, Puppeteer hoặc định nghĩa luồng bằng file YAML trong Midscene Test.
+- **Midscene Agent Core:** Lớp nhân điều phối gồm các phân hệ: lập kế hoạch đa bước (`aiAct`), thao tác hành vi (`aiTap`, `aiInput`, `aiHover`, `aiScroll`), trích xuất thông tin UI (`aiQuery`, `aiNumber`, `aiBoolean`) và kiểm chứng trạng thái (`aiAssert`, `aiWaitFor`).
+- **Mô hình AI thị giác (Vision LLM):** Mô hình đa phương thức phân tích ảnh chụp màn hình của trang web, nhận diện tọa độ của phần tử mục tiêu và đưa ra chỉ dẫn hành động tiếp theo.
+- **Platform Adapter:** Tầng tương thích nền tảng (`PlaywrightAgent`, `PuppeteerAgent`, Chrome Extension), chuyển đổi các chỉ dẫn vị trí tọa độ thành thao tác chuột, bàn phím hoặc cảm ứng thực tế trên trình duyệt.
+- **Trình duyệt & Giao diện ứng dụng (AUT):** Môi trường thực thi nơi ứng dụng web hiển thị, bao gồm cả các thành phần DOM truyền thống và các nội dung vẽ trên HTML5 Canvas.
+
+### 2.6.4 Cài đặt
+
+Quy trình thiết lập môi trường và vận hành kịch bản kiểm thử với Midscene.js:
+
+#### Bước 1: Chuẩn bị môi trường và thư viện
+Yêu cầu Node.js >= 22.18 (khuyến nghị 24.18.0), npm >= 11.16.0 và Google Chrome.
+
+Cài đặt package `@midscene/web` phiên bản 1.17.2, Playwright test framework và `dotenv`:
+
+```bash
+npm install @midscene/web @playwright/test dotenv
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/midscene/eshop-setup-midscene.png" alt="Môi trường demo EShop Midscene" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.6.2: Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.</em>
+</p>
+
+#### Bước 2: Khởi động ứng dụng kiểm thử
+Khởi chạy dịch vụ backend và frontend của ứng dụng thương mại điện tử (EShop):
+
+```bash
+cd demo
+npm ci
+node start-eshop.mjs
+```
+
+Địa chỉ frontend hoạt động tại `http://localhost:5173`, API backend tại `http://localhost:3000`.
+
+#### Bước 3: Thực thi kịch bản ở chế độ xác định (Deterministic Mode)
+Chạy kịch bản kiểm thử không sử dụng AI inference bằng lệnh:
+
+```bash
+RUN_AI=0 npm run midscene
+```
+
+Script thực hiện tuần tự việc tạo tài khoản, đăng nhập, đặt mua sản phẩm, nhập coupon SAVE10/BIGBUY, thanh toán checkout và xác thực dữ liệu đơn hàng. Kết quả thực thi được tổng hợp tự động vào báo cáo trực quan dạng HTML tại đường dẫn `demo/midscene_run/report/eshop-midscene.html`.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/midscene/eshop-midscene-report.png" alt="HTML report Midscene trên EShop" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.6.3: HTML report thật của demo EShop tại checkpoint SAVE10; ảnh cho thấy UI báo áp dụng mã thành công nhưng thành tiền sai.</em>
+</p>
+
+#### Bước 4: Thiết lập cấu hình và kích hoạt nhánh AI
+Để kích hoạt chế độ tương tác thông qua AI thị giác, cấu hình file `.env` với các tham số tương ứng với mô hình hỗ trợ vision:
+
+```dotenv
+MIDSCENE_MODEL_BASE_URL=https://your-provider.example/v1
+MIDSCENE_MODEL_API_KEY=replace-me
+MIDSCENE_MODEL_NAME=replace-me
+MIDSCENE_MODEL_FAMILY=replace-me
+ESHOP_WEB_URL=http://localhost:5173
+ESHOP_API_URL=http://localhost:3000
+```
+
+Chạy kịch bản với cờ kích hoạt AI:
+
+```bash
+RUN_AI=1 npm run midscene
+```
+
+Agent sẽ sử dụng `aiInput()` để định vị và nhập coupon, `aiTap()` để nhấp nút Áp dụng và `aiNumber()` để đọc số tiền thực tế hiển thị trên giao diện.
+
+#### Bước 5: Đoạn mã adapter mẫu tích hợp Midscene với Playwright
+
+```ts
+import 'dotenv/config';
+import { chromium } from '@playwright/test';
+import { PlaywrightAgent } from '@midscene/web/playwright';
+import { runEshopFlow, runAI, webUrl } from './eshop-flow';
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: 'vi-VN' });
+await page.goto(webUrl);
+
+const agent = new PlaywrightAgent(page, { reportFileName: 'eshop-midscene' });
+
+try {
+  await runEshopFlow({
+    name: 'midscene',
+    page,
+    fill: async (selector, value, description) => {
+      if (runAI) await agent.aiInput(description, { value });
+      else await page.locator(selector).fill(value);
+    },
+    click: async (selector, description) => {
+      if (runAI) await agent.aiTap(description);
+      else await page.locator(selector).click();
+    },
+    checkpoint: (name, content) => agent.recordToReport(name, { content }),
+    ...(runAI ? {
+      readTotal: () => agent.aiNumber('Số tiền sau giảm giá tại dòng Thành tiền, đơn vị đồng, chỉ trả số')
+    } : {}),
+  });
+  console.log(`Midscene report: ${agent.reportFile}`);
+} finally {
+  await agent.destroy();
+  await browser.close();
+}
+```
+
+#### Bước 6: Đánh giá kết quả và các bằng chứng lỗi phát hiện
+Bằng chứng đối chiếu cho thấy kịch bản đã phát hiện chính xác lỗi tính toán thành tiền sai khi áp dụng mã giảm giá SAVE10 và lỗi không xóa sản phẩm trong giỏ sau khi checkout thành công:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/midscene/eshop-midscene-save10.png" alt="EShop SAVE10 thực tế" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.6.4: EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.</em>
+</p>
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/midscene/eshop-midscene-bigbuy.png" alt="EShop BIGBUY thực tế" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.6.5: Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.</em>
+</p>
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/midscene/eshop-midscene-cart-after.png" alt="Giỏ EShop sau checkout" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.6.6: Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.</em>
+</p>
+
+---
+
 ## 2.7 Selenium
-## 2.8 Browuser
-## 2.9 Katalon
-## 2.10 mapl
+
+### 2.7.1 Giới thiệu
+
+**Selenium** là một bộ công cụ mã nguồn mở phổ biến trong lĩnh vực **kiểm thử tự động ứng dụng web (Web Automation Testing)**. Công cụ cho phép tự động hóa các thao tác trên trình duyệt như nhấp chuột, nhập dữ liệu, điều hướng và kiểm tra kết quả hiển thị. Selenium hỗ trợ nhiều ngôn ngữ lập trình như Java, Python, C# và JavaScript, đồng thời tương thích với các trình duyệt phổ biến như Chrome, Firefox và Edge. Nhờ đó, Selenium giúp giảm thiểu công việc thủ công, tiết kiệm thời gian và nâng cao hiệu quả kiểm thử phần mềm.
+
+Selenium ra đời vào năm **2004**, được phát triển bởi **Jason Huggins tại ThoughtWorks (Mỹ)**, với tên gọi ban đầu là *JavaScriptTestRunner*, nhằm tự động hóa các tác vụ kiểm thử lặp lại trên ứng dụng web. Sau đó, công cụ được phát triển thành dự án mã nguồn mở và ngày càng phổ biến. Đến năm 2026, Selenium vẫn duy trì vị thế trong lĩnh vực kiểm thử tự động. Theo khảo sát *Stack Overflow Developer Survey 2026*, **12% trong số 10.604 người trả lời câu hỏi về công cụ kiểm thử** cho biết đã sử dụng Selenium trong năm qua, cao hơn Cypress (8,2%) nhưng thấp hơn Playwright (24,9%). Bên cạnh đó, dự án Selenium đạt hơn **34.500 stars trên GitHub** tính đến tháng 10/2026, cho thấy sự quan tâm đáng kể từ cộng đồng lập trình viên.
+
+### 2.7.2 Nguyên lý
+
+Đặc trưng của Selenium là **cơ chế tự động hóa dựa trên kịch bản được lập trình sẵn (Script-based Automation)**, trong đó trình tự thực hiện và điều kiện kiểm tra được xác định bởi người viết mã kiểm thử. Nhờ vậy, Selenium cho phép kiểm soát chính xác quá trình thực thi, bảo đảm khả năng tái lập và tính nhất quán của các kịch bản kiểm thử.
+
+### 2.7.3 Kiến trúc
+
+Selenium hoạt động dựa trên kiến trúc điều khiển trình duyệt thông qua **WebDriver**, một giao diện lập trình ứng dụng (API) tuân theo tiêu chuẩn **W3C WebDriver**. Kiến trúc hoạt động của Selenium bao gồm các thành phần chính: **Test Script, Selenium WebDriver API, Browser Driver và Web Browser**.
+
+Khi thực thi một kịch bản kiểm thử (Test Script), các câu lệnh được viết bằng ngôn ngữ lập trình như Python, Java hoặc C# sẽ được thư viện Selenium WebDriver chuyển thành các yêu cầu theo giao thức WebDriver. Các yêu cầu này thường được truyền qua HTTP đến **Browser Driver** tương ứng, chẳng hạn như ChromeDriver đối với Chrome hoặc GeckoDriver đối với Firefox. Browser Driver đóng vai trò trung gian, tiếp nhận và chuyển các lệnh điều khiển đến trình duyệt để thực thi.
+
+Sau khi thực hiện lệnh, trình duyệt gửi kết quả hoặc thông tin lỗi ngược lại thông qua Browser Driver và WebDriver API để kịch bản kiểm thử tiếp tục xử lý. Quá trình này diễn ra theo **cơ chế gửi lệnh – thực thi – phản hồi (Command – Execution – Response)**. Dựa trên kết quả nhận được, kịch bản kiểm thử có thể sử dụng các câu lệnh kiểm tra (assertions) để đối chiếu trạng thái thực tế với kết quả mong đợi.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/selenium/selenium_architecture.png" alt="Selenium architecture" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 1: Kiến trúc và nguyên lý hoạt động của Selenium</em>
+</p>
+
+### 2.7.4 Cài đặt
+
+#### Prerequisite: 
+ 
+Kiểm tra **python** đã được cài đặt: 
+```powershell
+python --version
+```
+
+#### Cài đặt Selenium
+
+1. Tiến hành cài đặt **Selenium** với lệnh:
+```powershell
+pip install -U selenium
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/selenium/selenium_installation_2.png" alt="Selenium íntstallation" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 5: Cài đặt Selenium</em>
+</p>
+
+2. Kiểm tra **Selenium** đã được cài đặt bằng lệnh:
+```powershell
+pip list
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/selenium/selenium_installation_3.png" alt="Selenium íntstallation check" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 6: Kiểm tra cài đặt Selenium</em>
+</p>
+
+> Cách cài đặt Selenium là như nhau trên mọi hệ điều hành (Windows, MacOS, Linux).
+
+#### Kiểm tra Selenium
+
+- Tạo file `selenium_test.py`:
+
+```python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+
+driver = webdriver.Chrome()
+
+driver.get("https://selenium.dev/documentation")
+assert "Selenium" in driver.title
+
+elem = driver.find_element(By.ID, "m-documentationwebdriver")
+elem.click()
+assert "WebDriver" in driver.title
+
+time.sleep(10)
+
+driver.quit()
+```
+
+- Chạy thử chương trình:
+```powerpowershell
+python selenium_test.py
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/selenium/selenium_installation_4.png" alt="Selenium verify" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 7: Kết quả khi chạy script đơn giản với Selenium</em>
+</p>
+
+---
+
+## 2.8 Browser Use
+
+### 2.8.1 Giới thiệu
+
+**Browser Use** là một công cụ mã nguồn mở trong lĩnh vực **tự động hóa trình duyệt bằng trí tuệ nhân tạo (AI-powered Browser Automation)**. Công cụ kết hợp các mô hình ngôn ngữ lớn (LLM) với khả năng điều khiển trình duyệt, cho phép thực hiện các tác vụ như nhấp chuột, nhập dữ liệu, điều hướng và trích xuất thông tin thông qua yêu cầu bằng ngôn ngữ tự nhiên. Nhờ khả năng phân tích trạng thái trang web và tự quyết định hành động, Browser Use giúp giảm sự phụ thuộc vào các kịch bản lập trình cố định, mở ra hướng tiếp cận linh hoạt cho tự động hóa và kiểm thử ứng dụng web.
+
+Browser Use ra đời vào năm **2024**, được phát triển bởi **Magnus Müller và Gregor Žunič**, với ý tưởng kết hợp AI và công nghệ thu thập dữ liệu web để tạo ra các tác nhân có khả năng tự tương tác với trình duyệt. Dự án nhanh chóng thu hút sự quan tâm của cộng đồng và tiếp tục được phát triển dưới dạng mã nguồn mở. Tính đến tháng 10/2026, Browser Use đã đạt hơn **118.000 stars và 13.000 forks trên GitHub**, cho thấy sức hút đáng kể trong lĩnh vực tự động hóa bằng AI. Bên cạnh thư viện mã nguồn mở, Browser Use còn phát triển dịch vụ Cloud và API, hỗ trợ triển khai các AI Agent trên hạ tầng trình duyệt đám mây.
+
+### 2.8.2 Nguyên lý
+
+Khác với Selenium, Browser Use áp dụng **cơ chế tự động hóa dựa trên mục tiêu (Goal-driven Automation)** thay vì yêu cầu xác định trước toàn bộ trình tự thao tác. Nhờ khả năng ra quyết định linh hoạt của LLM, Browser Use có thể điều chỉnh phương án thực hiện khi trạng thái hoặc cấu trúc trang web thay đổi. Tuy nhiên, kết quả thực thi có thể không hoàn toàn nhất quán giữa các lần chạy do phụ thuộc vào quá trình suy luận của mô hình AI.
+
+### 2.8.3 Kiến trúc
+
+Browser Use hoạt động dựa trên kiến trúc **AI Agent kết hợp với mô hình ngôn ngữ lớn (Large Language Model – LLM)** nhằm tự động hóa quá trình điều khiển trình duyệt thông qua các yêu cầu bằng ngôn ngữ tự nhiên. Kiến trúc của Browser Use bao gồm các thành phần chính: **User Task, AI Agent, LLM, Browser Session và Browser Automation Layer**.
+
+Khi nhận được yêu cầu từ người dùng (User Task), **AI Agent** đóng vai trò điều phối quá trình thực thi. Trước tiên, Agent thu thập trạng thái hiện tại của trình duyệt thông qua Browser Session, bao gồm thông tin cấu trúc trang web và hình ảnh giao diện khi cần thiết. Dữ liệu này được đưa vào ngữ cảnh của LLM để phân tích, xác định mục tiêu và lựa chọn hành động phù hợp.
+
+Sau khi LLM đưa ra quyết định, AI Agent chuyển hành động được lựa chọn đến lớp tự động hóa trình duyệt (Browser Automation Layer). Lớp này thực thi các thao tác thông qua cơ chế điều khiển trình duyệt, chủ yếu dựa trên **Chrome DevTools Protocol (CDP)**. Kết quả thực thi và trạng thái trình duyệt sau hành động tiếp tục được thu thập để phục vụ bước xử lý tiếp theo.
+
+Toàn bộ quá trình vận hành theo **vòng lặp quan sát – suy luận – hành động (Observe – Reason – Act)**, trong đó Agent liên tục cập nhật trạng thái môi trường, sử dụng LLM để xác định hành động tiếp theo và thực thi cho đến khi hoàn thành tác vụ hoặc đạt điều kiện dừng.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/browser-use/browser_use_architecture.png" alt="Browser Use architecture" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 2: Kiến trúc và nguyên lý hoạt động của Browser Use</em>
+</p>
+
+### 2.8.4 Cài đặt
+
+#### Prerequisite: 
+ 
+Kiểm tra **python** đã được cài đặt: 
+```powershell
+python --version
+```
+
+#### Cài đặt Browser Use
+1. Tiến hành cài đặt môi trường bằng lệnh:
+```powershell
+pip install uv
+uv venv --python 3.12
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/browser-use/browser_use_installation_1.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 8: Cài đặt môi trường cho Browser Use</em>
+</p>
+
+2. Kích hoạt môi trường với lệnh:
+```powershell
+# Windows
+.venv/Scripts/activate
+
+# MacOS & Linux
+source .venv/bin/activate
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/browser-use/browser_use_installation_2.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 9: Kích hoạt môi trường cho Browser Use</em>
+</p>
+
+3. Cài đặt Browser Use:
+```powershell
+uv pip install browser-use
+uvx browser-use install
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/browser-use/browser_use_installation_3.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 10: Cài đặt Browser Use</em>
+</p>
+
+#### Chọn LLM để thiết lập Agent:
+- Tạo file `.env` và thiết lập API key cho LLM:
+```powershell
+# Browser Use LLM
+BROWSER_USE_API_KEY=YOUR_KEY
+```
+
+> Có thể chọn LLM từ các nền tảng khác (nếu được hỗ trợ), khi ấy key của file `.env` sẽ thay đổi tương ứng.
+> 
+> Google: GOOGLE_API_KEY=   
+> Open AI: OPENAI_API_KEY=   
+> Anthropic: ANTHROPIC_API_KEY=
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/browser-use/browser_use_installation_4.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 11: Tạo API key cho Browser Use agent</em>
+</p>
+
+#### Chạy chương trình để kiểm tra Browser Use
+- Tạo file `browser_use_test.py`:
+
+```python
+from browser_use import Agent, ChatBrowserUse
+from dotenv import load_dotenv
+import asyncio
+
+load_dotenv()
+
+async def main():
+    llm = ChatBrowserUse()
+    task = "Find the number 1 post on Show HN"
+    agent = Agent(task=task, llm=llm)
+    await agent.run()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+> Với external LLM, script sẽ thay đổi, xem thêm tại [đây](https://docs.browser-use.com/open-source/quickstart)
+
+- Chạy thử chương trình:
+```powerpowershell
+python browser_use_test.py
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/browser-use/browser_use_installation_6.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
+<em>Ảnh 12: Kết quả khi chạy script đơn giản với Browser Use</em>
+</p>
+
+> Ngoài cách sử dụng python framework, Browser Use còn có thể được cài đặt fully hosted cloud hoặc Browser Use CLI. Có thể xem thêm tại [đây](https://github.com/browser-use/browser-use#which-browser-use-do-i-need).
+
+---
+
+## 2.9 Katalon Studio
+
+### 2.9.1 Giới thiệu
+
+Katalon Studio là một nền tảng kiểm thử tự động theo hướng low-code (ít mã) và "all-in-one", cho phép kiểm thử ứng dụng Web, API, Mobile (Android/iOS) và Desktop (Windows) trên cùng một môi trường làm việc thống nhất. Công cụ được xây dựng dưới dạng một IDE hoàn chỉnh, tích hợp sẵn trình ghi thao tác (Web Recorder), kho đối tượng giao diện (Object Repository), bộ quản lý dữ liệu kiểm thử (Data Files) và hệ thống xuất báo cáo, nên người dùng không phải tự lắp ghép nhiều thư viện rời rạc như khi dùng Selenium thuần. Katalon Studio cung cấp hai chế độ soạn kịch bản song song: **Manual View** dạng bảng từ khóa (keyword-driven) dành cho tester ít kinh nghiệm lập trình và **Script View** viết bằng Groovy/Java dành cho kỹ sư cần tùy biến sâu. Ở tầng thực thi, công cụ kế thừa các framework mã nguồn mở đã được kiểm chứng là **Selenium WebDriver** cho web và **Appium** cho mobile, đồng thời tự động quản lý và cập nhật phiên bản driver của trình duyệt. Katalon hỗ trợ đầy đủ ba kỹ thuật kiểm thử tự động cốt lõi gồm **Record and Playback**, **Data-driven Testing** và **Checkpoint**, cùng với khả năng chạy song song đa trình duyệt và tích hợp CI/CD thông qua **Katalon Runtime Engine (KRE)**. Các tính năng trí tuệ nhân tạo như Self-healing locator, Smart Wait và trợ lý **Katalon AI Assistant (StudioAssist)** kết hợp giao thức MCP giúp rút ngắn đáng kể thời gian viết và bảo trì kịch bản. Katalon Studio cung cấp phiên bản Free cho cá nhân và gói Enterprise cho doanh nghiệp, đồng thời kết nối trực tiếp với nền tảng **Katalon TestOps** để quản lý và phân tích chất lượng kiểm thử tập trung. [1]
+
+Katalon Studio khởi đầu là một dự án nội bộ vào năm 2015 của đội ngũ kỹ sư tại **KMS Technology** – công ty phần mềm có trung tâm phát triển lớn tại Việt Nam – nhằm giảm rào cản kỹ thuật khi áp dụng Selenium và Appium vào các dự án thực tế. [2] Tháng 9/2016, công cụ chính thức được phát hành miễn phí ra công chúng, nhanh chóng được cộng đồng QA quốc tế đón nhận và sau đó tách ra thành công ty Katalon, Inc. độc lập, huy động thành công vòng gọi vốn Series A trị giá 27 triệu USD vào năm 2021. [2] Tính đến năm 2026, hệ sinh thái Katalon đã phục vụ hơn một triệu chuyên gia phần mềm tại hơn 80 quốc gia, trải rộng từ các startup công nghệ đến các tập đoàn lớn. Công cụ liên tục được đánh giá cao trên Gartner Peer Insights và được ghi nhận trong các báo cáo của Gartner cho nhóm công cụ kiểm thử phần mềm tăng cường bằng AI (AI-Augmented Software Testing). [3]
+
+### 2.9.2 Nguyên lý
+
+Ý tưởng cốt lõi của Katalon Studio là xây dựng một **lớp trừu tượng (abstraction layer)** phía trên các framework mã nguồn mở Selenium WebDriver và Appium, nhằm tối đa hóa khả năng tái sử dụng, tối thiểu hóa công sức thiết lập và bảo trì, đồng thời hạ thấp rào cản lập trình cho đội ngũ kiểm thử. Thay vì buộc kỹ sư phải tự dựng khung dự án (test runner, assertion, page object, reporting) từ đầu như khi dùng Selenium thuần, Katalon cung cấp sẵn cấu trúc dự án chuẩn hóa và bộ thư viện từ khóa tích hợp (built-in keywords) đóng gói trọn vẹn các thao tác phổ biến như mở trình duyệt, click, nhập liệu, gọi API hay kiểm tra kết quả. Nguyên lý trọng tâm thứ hai là **tách biệt bốn lớp độc lập của một bài kiểm thử**: logic kịch bản (Test Case), đối tượng giao diện (Test Object trong Object Repository), dữ liệu kiểm thử (Data Files) và cấu hình môi trường (Execution Profile). Nhờ sự phân tách này, khi giao diện thay đổi người dùng chỉ cần cập nhật locator ở một nơi duy nhất trong Object Repository, còn khi đổi bộ dữ liệu hoặc chuyển môi trường (Dev/Staging/Prod) thì không phải chỉnh sửa mã kịch bản. Katalon vận hành theo mô hình **kiểm thử hướng từ khóa (Keyword-driven Testing)**: mỗi bước kiểm thử là một từ khóa đi kèm đối tượng và tham số, có thể soạn trực quan dạng bảng ở Manual View hoặc viết mã Groovy ở Script View, trong đó hai chế độ luôn tự động đồng bộ hai chiều. Khi thực thi, toàn bộ test case được biên dịch thành mã Groovy chạy trên máy ảo Java (JVM), ánh xạ từng từ khóa thành các lời gọi chuẩn tới Selenium WebDriver, Appium hoặc HTTP Client tương ứng. Bên cạnh đó, cơ chế **Smart Wait** tự động theo dõi trạng thái DOM và chờ các yêu cầu AJAX/JavaScript hoàn tất trước khi tương tác, giúp giảm thiểu hiện tượng flaky test thường gặp ở Selenium truyền thống. Khi một bộ định vị mặc định bị gãy do thay đổi HTML, cơ chế **Self-healing** sẽ tự động thử lần lượt các phương thức định vị dự phòng (XPath tương đối, thuộc tính, CSS selector, hình ảnh) để bài test tiếp tục chạy và đề xuất cập nhật locator mới cho người dùng phê duyệt. [4] Mọi kết quả thực thi, log từng bước, ảnh chụp màn hình và video đều được thu thập tự động để xuất báo cáo hoặc đẩy lên Katalon TestOps. Như vậy, điểm khác biệt lớn nhất của Katalon Studio so với Selenium, Playwright hay Cypress không nằm ở giao thức điều khiển trình duyệt cấp thấp mà nằm ở triết lý đóng gói trọn vẹn toàn bộ vòng đời kiểm thử vào một IDE thống nhất.
+
+### 2.9.3 Kiến trúc
+
+Kiến trúc của Katalon Studio được tổ chức thành các tầng xếp chồng, trong đó mỗi tầng đảm nhận một vai trò chuyên biệt và che giấu độ phức tạp kỹ thuật của tầng bên dưới:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/katalon/katalon_architecture.png" alt="Kiến trúc tổng quan của Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.9.1: Sơ đồ kiến trúc phân tầng và luồng tương tác giữa các thành phần của Katalon Studio</em>
+</p>
+
+Các thành phần trong kiến trúc thực hiện các chức năng sau:
+
+1. **Tầng giao diện IDE (Eclipse RCP)**: Môi trường làm việc được xây dựng trên nền tảng Eclipse Rich Client Platform, bao gồm *Web Recorder & Object Spy* (ghi nhận thao tác người dùng và bắt thuộc tính phần tử giao diện), *Manual View* (soạn bước kiểm thử dạng bảng từ khóa không cần viết code), *Script View* (soạn thảo mã Groovy/Java chuyên sâu) và *Katalon AI Assistant (StudioAssist & MCP)* (trợ lý AI sinh mã, giải thích kịch bản và kết nối ngữ cảnh dự án).
+2. **Tầng tài nguyên dự án (Project Artifacts)**:
+   - *Test Cases*: đơn vị kịch bản chứa trình tự các bước kiểm thử và điểm kiểm tra.
+   - *Object Repository*: kho lưu trữ tập trung các Test Object kèm đa dạng chiến lược định vị (XPath, CSS, Attributes, Image).
+   - *Data Files*: quản lý nguồn dữ liệu kiểm thử từ Excel, CSV, Database (JDBC) hoặc Internal Data phục vụ Data-driven Testing.
+   - *Test Suites / Test Suite Collections*: gom nhóm test case, thiết lập ánh xạ biến dữ liệu (Data Binding) và cấu hình chạy tuần tự hoặc song song đa trình duyệt.
+   - *Custom Keywords*: cho phép kỹ sư định nghĩa các hàm Groovy dùng chung để mở rộng bộ từ khóa gốc.
+   - *Execution Profiles*: quản lý các tập biến toàn cục (`GlobalVariable`) theo từng môi trường chạy.
+3. **Tầng thực thi (Groovy Engine trên JVM)**: Biên dịch và điều phối kịch bản trên JVM; cung cấp các gói từ khóa *WebUI*, *Mobile*, *WS* (Web Service) và *Windows*, kết hợp cùng *Smart Wait*, *Self-healing* và *Test Listeners & Hooks* (chạy logic khởi tạo/dọn dẹp trước và sau mỗi bài test).
+4. **Tầng Driver điều khiển (Core Automation Drivers)**: Tầng giao tiếp trực tiếp với nền tảng thực thi gồm *Selenium WebDriver* (ChromeDriver, GeckoDriver, EdgeDriver, SafariDriver), *Appium* (UiAutomator2, XCUITest), *HTTP Client* (REST/SOAP) và *WinAppDriver*.
+5. **Ứng dụng cần kiểm thử (AUT)**: Trình duyệt Web, thiết bị di động thật hoặc trình giả lập (Emulator/Simulator), máy chủ Backend API và ứng dụng Windows Desktop.
+6. **Báo cáo & CI/CD**: Xuất báo cáo định dạng HTML, PDF, CSV, JUnit XML kèm log từng bước, screenshot và video; đồng bộ dữ liệu lên *Katalon TestOps*; thực thi dòng lệnh không giao diện qua *Katalon Runtime Engine (KRE)* trên Jenkins, GitHub Actions, GitLab CI hoặc Azure DevOps.
+
+Quy trình hoạt động tổng quan khi thực thi một bài kiểm thử:
+1. Kỹ sư ghi thao tác qua Web Recorder hoặc thiết kế kịch bản trong Manual/Script View; các phần tử UI được trích xuất và lưu tập trung vào Object Repository.
+2. Các Test Case được đưa vào Test Suite, liên kết với Data File (nếu kiểm thử hướng dữ liệu), chọn Execution Profile và trình duyệt đích.
+3. Groovy Engine biên dịch kịch bản trên JVM, nạp biến môi trường từ Profile và từng dòng dữ liệu từ Data File.
+4. Tầng thực thi gọi tuần tự từng Keyword; mỗi Keyword chuyển đổi thành lệnh điều khiển Selenium WebDriver, Appium hoặc HTTP Client gửi xuống AUT, đồng thời kích hoạt Smart Wait và Self-healing khi cần.
+5. Các lệnh xác minh (`WebUI.verify...`, Checkpoint) đối chiếu trạng thái thực tế với kỳ vọng, ghi nhận log chi tiết và chụp ảnh màn hình khi phát sinh lỗi.
+6. Kết thúc phiên chạy, hệ thống tổng hợp báo cáo HTML/PDF/JUnit và đồng bộ kết quả lên Katalon TestOps (hoặc trả mã thoát cho pipeline CI/CD thông qua KRE).
+
+### 2.9.4 Cài đặt
+
+Quy trình cài đặt, kích hoạt và xác minh hoạt động của Katalon Studio được thực hiện tuần tự qua các bước sau: [8]
+
+#### Bước 1: Kiểm tra yêu cầu hệ thống
+
+| Thành phần | Yêu cầu cấu hình |
+| :--- | :--- |
+| **Hệ điều hành** | Windows 10/11 (64-bit), macOS (Sonoma/Sequoia trở lên) hoặc Linux (Ubuntu 22.04/24.04 LTS có môi trường desktop) |
+| **CPU & RAM** | CPU tối thiểu 4 nhân; RAM tối thiểu 4–8 GB (khuyến nghị 16 GB khi chạy song song hoặc kèm giả lập Mobile) |
+| **Dung lượng ổ cứng** | Tối thiểu 2 GB trống cho bộ cài đặt (khuyến nghị SSD để tăng tốc khởi động IDE và ghi báo cáo) |
+| **Môi trường Java** | Không cần cài rời bên ngoài vì gói Katalon Studio đã đóng gói sẵn JRE tương thích |
+| **Kết nối mạng** | Có kết nối Internet để đăng nhập kích hoạt bản quyền và tải WebDriver tương ứng trình duyệt |
+
+#### Bước 2: Tạo tài khoản và tải bộ cài đặt Katalon Studio
+
+- Truy cập cổng tải xuống chính thức tại [https://katalon.com/download](https://katalon.com/download) và đăng ký một tài khoản Katalon miễn phí bằng email.
+- Lựa chọn phiên bản **Katalon Studio** phù hợp với hệ điều hành đang sử dụng (`.zip` / `.exe` cho Windows, `.dmg` cho macOS, hoặc `.tar.gz` cho Linux).
+
+#### Bước 3: Giải nén và khởi chạy ứng dụng
+
+- **Trên Windows / Linux**: Giải nén tệp tải về vào thư mục có đường dẫn không chứa dấu tiếng Việt hoặc ký tự đặc biệt (ví dụ `D:\Tools\Katalon_Studio`), sau đó khởi chạy từ Terminal/PowerShell:
+
+  ```powershell
+  cd D:\Tools\Katalon_Studio
+  .\katalon.exe
+  ```
+
+- **Trên macOS**: Mở tệp `.dmg`, kéo biểu tượng **Katalon Studio** vào thư mục **Applications** và nhấp đúp để mở ứng dụng.
+
+#### Bước 4: Đăng nhập và kích hoạt bản quyền (Activate License)
+
+- Ở lần khởi chạy đầu tiên, hộp thoại kích hoạt bản quyền sẽ xuất hiện. Nhấn chọn **Log in from Browser** để xác thực bằng tài khoản Katalon trên trình duyệt (hoặc cấu hình *License server* / *Offline license* đối với mạng doanh nghiệp nội bộ).
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/katalon/katalon_login_activate.png" alt="Hộp thoại đăng nhập và kích hoạt bản quyền Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.9.3: Hộp thoại đăng nhập tài khoản từ trình duyệt để kích hoạt giấy phép Katalon Studio [9]</em>
+</p>
+
+#### Bước 5: Khởi tạo dự án kiểm thử Web đầu tiên
+
+- Trên thanh menu chính, chọn **File → New → Project**.
+- Điền các thông tin cấu hình trong hộp thoại **New Project**:
+  - **Name**: Đặt tên dự án (ví dụ `DemoKatalon` hoặc `Testing is fun`).
+  - **Type**: Chọn **Web** (hoặc **Generic** nếu muốn kết hợp đa nền tảng).
+  - **Project**: Chọn **Blank** để tạo dự án trống hoặc chọn **Sample Web UI Tests Project** để nạp sẵn ví dụ mẫu.
+  - **Location**: Chọn đường dẫn lưu trữ dự án trên máy rồi nhấn **OK**.
+- Katalon Studio sẽ tự động khởi tạo cây thư mục chuẩn gồm `Test Cases`, `Object Repository`, `Test Suites`, `Data Files`, `Keywords`, `Profiles` và `Reports`.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/katalon/katalon_new_project.png" alt="Giao diện hộp thoại khởi tạo dự án mới trong Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.9.4: Cấu hình thông tin khởi tạo dự án Web UI Testing mới trong Katalon Studio [10]</em>
+</p>
+
+#### Bước 6: Cập nhật WebDriver và tạo kịch bản kiểm thử xác minh
+
+- Để đồng bộ phiên bản driver với trình duyệt cài trên máy, chọn **Tools → Update WebDrivers → Chrome** (các phiên bản Katalon mới cũng hỗ trợ tự động tải driver khi bắt đầu chạy test).
+- Người dùng có thể ghi nhanh thao tác bằng cách nhấn nút **Web Recorder** trên thanh công cụ, nhập URL kiểm thử và bấm **Record** → **Save Script**:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/katalon/katalon_web_recorder.png" alt="Hộp thoại Web Recorder ghi nhận thao tác trên trình duyệt" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.9.5: Công cụ Web Recorder cho phép nhập URL và ghi lại trực tiếp thao tác trên trình duyệt [10]</em>
+</p>
+
+- Hoặc tạo Test Case mới bằng chuột phải vào **Test Cases → New → Test Case**, kiểm tra giao diện bảng từ khóa ở tab **Manual** hoặc chuyển sang tab **Script** để nhập mã Groovy kiểm thử trang mẫu CURA Healthcare:
+
+  ```groovy
+  import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
+
+  WebUI.openBrowser('')
+  WebUI.navigateToUrl('https://katalon-demo-cura.herokuapp.com/')
+  WebUI.verifyTextPresent('CURA Healthcare Service', false)
+  WebUI.closeBrowser()
+  ```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/katalon/katalon_test_case_editor.png" alt="Giao diện soạn thảo Test Case ở chế độ Manual View và tab chuyển đổi Script" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.9.6: Trình soạn thảo Test Case trong Katalon Studio với chế độ bảng từ khóa (Manual) và tab mã nguồn (Script) [10]</em>
+</p>
+
+#### Bước 7: Thực thi bài kiểm thử và kiểm tra trạng thái hoàn tất
+
+- Chọn trình duyệt mục tiêu (**Chrome**) tại nút mũi tên cạnh biểu tượng **Run** trên thanh công cụ để bắt đầu chạy.
+- Katalon tự động mở trình duyệt điều khiển trang mục tiêu; khi khung **Job Progress** và **Log Viewer** ghi nhận trạng thái **Passed**, quá trình cài đặt và cấu hình Katalon Studio đã thành công trọn vẹn.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/katalon/katalon_run_test.png" alt="Katalon Studio thực thi kịch bản trên Chrome và trả về kết quả Passed" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.9.7: Katalon Studio điều khiển trình duyệt Chrome chạy kiểm thử trang CURA Healthcare Service và báo trạng thái Passed [10]</em>
+</p>
+
+#### Bước 8 (Tùy chọn): Sinh lệnh thực thi Console Mode cho Katalon Runtime Engine (CI/CD)
+
+- Khi cần đưa bộ kiểm thử lên máy chủ CI/CD chạy không giao diện (headless/console), mở công cụ **Build CMD** trên thanh công cụ để mở hộp thoại **Generate Command for Console Mode**, chọn Test Suite, trình duyệt, Profile và điền API Key để sinh câu lệnh chuẩn cho `katalonc`:
+
+```bash
+katalonc -noSplash -runMode=console -projectPath="D:\KatalonProjects\DemoKatalon\DemoKatalon.prj" -retry=0 -testSuitePath="Test Suites/TS-healthcare-tests" -browserType="Chrome" -executionProfile="default" -apiKey="<KATALON_API_KEY>"
+```
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/katalon/katalon_kre_cmd.png" alt="Hộp thoại Generate Command for Console Mode trong Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.9.8: Công cụ Command Builder tự động sinh lệnh dòng lệnh thực thi qua Katalon Runtime Engine [10]</em>
+</p>
+
+---
+
+## 2.10 mabl
+
+### 2.10.1 Giới thiệu
+
+mabl là một nền tảng kiểm thử tự động low-code, được xây dựng theo hướng "AI-native" và vận hành hoàn toàn dưới dạng dịch vụ đám mây (SaaS). Công cụ cho phép tạo và vận hành kiểm thử End-to-End cho ứng dụng Web, Mobile, API, đồng thời tích hợp sẵn kiểm thử trợ năng (Accessibility) và đo lường hiệu năng ngay trên cùng một nền tảng. Thay vì viết mã kịch bản từ đầu, người dùng tạo bài test bằng cách thao tác trực tiếp trên ứng dụng thông qua **mabl Trainer** trong **mabl Desktop App**; mỗi thao tác được ghi lại thành một bước low-code trực quan và khi cần vẫn có thể chèn đoạn mã JavaScript tùy biến. Các bài test sau đó được thực thi song song trên hạ tầng đám mây của mabl, giúp nhóm phát triển không phải tự cài đặt và bảo trì trình duyệt, Selenium Grid hay máy chủ chạy test. Điểm nổi bật cốt lõi của mabl là cơ chế **Adaptive Auto-healing**: khi giao diện thay đổi, nền tảng tự động đối chiếu đa thuộc tính để nhận diện lại phần tử và cập nhật bài test mà không cần sửa tay. Ngoài kết quả Pass/Fail, mỗi lần chạy còn tự động thu thập dữ liệu chẩn đoán phong phú như ảnh chụp màn hình, DOM snapshot, thay đổi giao diện (Visual Diff), thời gian tải trang, lỗi JavaScript và liên kết hỏng. mabl tích hợp chặt chẽ với các hệ thống CI/CD (GitHub Actions, Jenkins, GitLab, Azure DevOps), công cụ quản lý công việc (Jira), kênh liên lạc (Slack, Microsoft Teams), giao thức MCP và cung cấp **mabl CLI** để chạy test cục bộ. Đây là giải pháp thương mại hướng tới các đội ngũ Agile/DevOps chuyên nghiệp và cung cấp gói dùng thử miễn phí (Free Trial) cho người mới bắt đầu. [1]
+
+mabl được thành lập vào năm 2017 tại Boston (Mỹ) bởi **Izzy Azeri** và **Dan Belcher** – hai nhà sáng lập trước đó đã xây dựng Stackdriver, nền tảng giám sát hạ tầng đám mây được Google mua lại vào năm 2014. [2] Ý tưởng ra đời của mabl xuất phát từ thực tế rằng quy trình kiểm thử truyền thống dựa trên mã nguồn cứng thường xuyên trở thành nút thắt cổ chai trước tốc độ phát hành liên tục của DevOps và CI/CD. Vì vậy, ngay từ đầu mabl đã định vị là nền tảng "intelligent test automation" ứng dụng học máy và AI tạo sinh (GenAI) để giảm tối đa gánh nặng bảo trì kịch bản, cho phép cả QA, lập trình viên và nhân sự nghiệp vụ cùng tham gia đảm bảo chất lượng. Đến năm 2026, mabl đã trở thành một trong những nền tảng dẫn đầu thị trường kiểm thử low-code tích hợp AI (Agentic Testing) cho doanh nghiệp, thường xuyên được đặt lên bàn cân so sánh trực tiếp cùng testRigor và Katalon. [3]
+
+### 2.10.2 Nguyên lý
+
+Triết lý thiết kế của mabl là "kiểm thử thông minh thống nhất cho DevOps": tối đa hóa tốc độ khởi tạo kịch bản và tối thiểu hóa chi phí bảo trì để hoạt động đảm bảo chất lượng theo kịp nhịp độ phát hành liên tục của các nhóm Agile. Khác với các framework buộc kỹ sư phải tự dựng và vận hành hạ tầng như Selenium hay Playwright, mabl được thiết kế theo mô hình **cloud-native (SaaS)**, trong đó toàn bộ việc lưu trữ kịch bản, điều phối máy ảo, thực thi song song đa trình duyệt và phân tích kết quả đều do nền tảng đám mây đảm nhận. Kịch bản kiểm thử trong mabl không viết bằng các tệp mã nguồn tĩnh mà được "huấn luyện" (*train*): người dùng tương tác trực tiếp với ứng dụng trong cửa sổ trình duyệt cô lập của mabl Trainer, mỗi hành động được chuyển hóa thành một bước low-code có thể đóng gói thành **Flow** tái sử dụng và tham số hóa dữ liệu qua **DataTable**. Nguyên lý đột phá nhất của mabl nằm ở cách định danh phần tử giao diện: thay vì chỉ bám vào một chuỗi XPath hoặc CSS Selector duy nhất, mabl thu thập đồng thời hàng chục thuộc tính ngữ cảnh của phần tử (văn bản hiển thị, `id`, `class`, `aria-label`, tọa độ tương đối, thẻ cha/con và lịch sử tương tác). Khi thực thi trên đám mây, động cơ tìm kiếm phần tử chấm điểm độ tương đồng đa chiều với trạng thái DOM thực tế; nếu lập trình viên đổi tên class hay dịch chuyển vị trí nút bấm nhưng phần tử vẫn đạt ngưỡng tin cậy và vượt qua bước kiểm tra (assertion) đi kèm, mabl sẽ tự động chữa lành (**Adaptive Auto-healing**) và cập nhật hồ sơ phần tử cho các lần chạy kế tiếp. [4] Song song với kiểm tra chức năng, mỗi phiên chạy trên mabl Cloud đều tự động ghi nhận dữ liệu chẩn đoán toàn diện gồm ảnh chụp màn hình từng bước, DOM snapshot, tệp HAR mạng, lỗi JavaScript console, thời gian tải ứng dụng và vi phạm trợ năng WCAG. Các mô hình học máy đối chiếu luồng dữ liệu này với đường cơ sở lịch sử (*historical baseline*) để chủ động cảnh báo sai lệch giao diện (Visual Change Detection) hoặc suy giảm hiệu năng bất thường. Ở lớp tác nhân thông minh, mabl kết hợp AI tạo sinh (GenAI) để chuyển đặc tả ngôn ngữ tự nhiên thành khung kịch bản, đánh giá các điều kiện kiểm tra ngữ nghĩa phức tạp (*GenAI Assertions*) và tự động tóm tắt nguyên nhân lỗi thực thi. Cuối cùng, mabl gắn chặt kiểm thử vào vòng lặp phát triển thông qua cơ chế chạy cục bộ tức thì qua `mabl CLI` và kích hoạt tự động trên đám mây theo sự kiện triển khai (*Deployment Events*) từ hệ thống CI/CD.
+
+### 2.10.3 Kiến trúc
+
+Kiến trúc của mabl xoay quanh nền tảng đám mây trung tâm, kết nối liền mạch giữa môi trường tạo kiểm thử ở máy người dùng, ứng dụng mục tiêu và hệ sinh thái DevOps:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/mabl/mabl_architecture.png" alt="Kiến trúc Cloud-native và AI-native của nền tảng mabl" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.10.1: Sơ đồ kiến trúc tổng quan và luồng tương tác giữa các thành phần của mabl</em>
+</p>
+
+Các thành phần trong kiến trúc thực hiện các chức năng sau:
+
+1. **Tầng Tạo & Chạy cục bộ (Client / Authoring Layer)**:
+   - *mabl Desktop App*: ứng dụng đa nền tảng (Windows, macOS, Linux) dùng để quản lý kịch bản, chạy kiểm thử cục bộ và mở phiên ghi thao tác.
+   - *mabl Trainer*: trình ghi tương tác chạy trên cửa sổ trình duyệt sạch (stateless), tự động thu thập thuộc tính đa chiều của phần tử và chuyển thao tác thành bước kiểm thử.
+   - *Steps + Flows + JS Snippets*: hệ thống bước kiểm thử low-code (click, nhập liệu, điều kiện, vòng lặp), khối *Flows* dùng chung giữa nhiều bài test và đoạn mã JavaScript tùy chỉnh.
+   - *GenAI Test Creation & GenAI Assertions*: công cụ AI sinh kịch bản từ mô tả yêu cầu và xác minh nội dung động/hình ảnh bằng câu lệnh ngôn ngữ tự nhiên.
+   - *mabl CLI*: giao diện dòng lệnh cho phép lập trình viên kích hoạt chạy test headless ngay trên máy cá nhân hoặc trong script CI.
+2. **mabl Cloud (Nền tảng SaaS trung tâm)**:
+   - *Workspace Management*: quản lý tập trung *Applications*, *Environments* (Dev/Staging/Prod), *Tests & Flows*, *Plans* (kế hoạch điều phối lịch chạy và trình duyệt) cùng *DataTables & Credentials* được mã hóa an toàn.
+   - *Orchestrator & Scheduler*: bộ điều phối tiếp nhận yêu cầu từ lịch định kỳ, người dùng hoặc CI/CD để cấp phát tài nguyên thực thi.
+   - *Cloud Execution Engine*: cụm môi trường đám mây tự mở rộng quy mô, chạy song song kịch bản trên Chrome, Firefox, Edge, Safari (WebKit), thiết bị di động ảo và API.
+   - *Adaptive Auto-healing & AI Engine*: động cơ học máy chấm điểm tương đồng phần tử, tự sửa bước kiểm thử có kiểm soát qua assertion và vận hành các tác nhân GenAI.
+   - *Results, Diagnostics & AI Insights*: kho lưu trữ và phân tích biến động giao diện, chỉ số hiệu năng tải trang, kiểm tra trợ năng WCAG, tệp HAR/DOM và bản tóm tắt lỗi bằng AI.
+3. **Ứng dụng cần kiểm thử (AUT)**: Bao gồm Web Application, Mobile Application (Android/iOS) và REST/GraphQL API; đối với các môi trường staging nằm sau tường lửa nội bộ, **mabl Link Tunnel** thiết lập đường hầm mã hóa an toàn từ mạng doanh nghiệp lên mabl Cloud.
+4. **Kích hoạt thực thi & Tích hợp hệ sinh thái DevOps**: Hỗ trợ chạy theo lịch (*Scheduled Plans*), kích hoạt theo sự kiện triển khai (*Deployment Events*), tích hợp sẵn vào GitHub Actions, Jenkins, GitLab, Azure DevOps, đồng bộ lỗi hai chiều với Jira/Slack/Teams và mở truy vấn cho các AI Agent bên ngoài qua máy chủ **mabl MCP**.
+
+Quy trình hoạt động tổng quan khi thực thi một bài kiểm thử:
+1. Người kiểm thử khởi tạo bài test bằng mô tả GenAI hoặc mở mabl Trainer trong Desktop App để thao tác trên ứng dụng; Trainer ghi lại trình tự bước, assertion và bộ thuộc tính đa chiều của từng phần tử.
+2. Kịch bản được lưu đồng bộ lên Workspace trên mabl Cloud, gắn với Application, Environment, DataTable và đưa vào Plan kiểm thử.
+3. Phiên chạy được kích hoạt thủ công, theo lịch định kỳ hoặc tự động khi pipeline CI/CD phát tín hiệu Deployment Event.
+4. Orchestrator phân phối các bài test trong Plan tới Cloud Execution Engine để chạy song song trên các trình duyệt/thiết bị được cấu hình (đi qua mabl Link nếu AUT nằm ở mạng nội bộ).
+5. Tại mỗi bước tương tác, Adaptive Auto-healing & AI Engine đối chiếu phần tử thực tế; nếu UI thay đổi nhưng vượt qua kiểm định assertion, hệ thống tự động thích ứng và ghi nhận lịch sử auto-heal.
+6. Toàn bộ bằng chứng (screenshot, DOM, HAR, console log, chỉ số tốc độ, WCAG) được chuyển về Results & Insights; AI tự động phân tích nguyên nhân nếu có lỗi và đẩy thông báo tức thời về CI/CD, Slack hoặc Jira.
+
+### 2.10.4 Cài đặt
+
+Quy trình thiết lập môi trường làm việc với mabl (bao gồm cả giao diện mabl Desktop App và công cụ dòng lệnh `mabl CLI`) được thực hiện như sau: [7]
+
+#### Bước 1: Đăng ký tài khoản và khởi tạo Workspace trên mabl Cloud
+
+- Truy cập trang đăng ký dùng thử chính thức tại [https://www.mabl.com/trial-registration](https://www.mabl.com/trial-registration), điền email công việc (hoặc đăng nhập nhanh qua Google/Microsoft SSO).
+- Ngay sau khi kích hoạt tài khoản, hệ thống tự động cấp phát một **Workspace** trên đám mây – nơi quản lý tập trung toàn bộ ứng dụng, môi trường, kịch bản, kế hoạch chạy và bảng chỉ số chất lượng.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/mabl/mabl_workspace_dashboard.png" alt="Giao diện tổng quan Workspace của mabl sau khi khởi tạo tài khoản" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.10.4: Giao diện trang chủ Workspace trên mabl hiển thị tổng quan bài test, Flows, kết quả chạy theo môi trường và thanh điều hướng chức năng [1]</em>
+</p>
+
+#### Bước 2: Tải và cài đặt mabl Desktop App
+
+- Tại giao diện Workspace (hoặc truy cập `https://app.mabl.com/download`), tải bộ cài đặt **mabl Desktop App** tương ứng với hệ điều hành đang sử dụng (Windows 10/11, macOS Intel/Apple Silicon, hoặc Linux).
+- Tiến hành cài đặt:
+  - **Windows**: Chạy tệp cài đặt `.exe` và hoàn tất trình hướng dẫn thiết lập.
+  - **macOS**: Mở tệp `.dmg` và kéo biểu tượng **mabl** vào thư mục **Applications**.
+- Khởi động **mabl Desktop App** và đăng nhập vào Workspace vừa tạo ở Bước 1.
+
+#### Bước 3: Khai báo Application và Environment cần kiểm thử
+
+- Trong menu bên trái của mabl Desktop App, chọn **Configuration → Applications → New application**.
+- Đặt tên cho ứng dụng (ví dụ `Demo Web App`), tạo **Environment** (ví dụ `Staging` hoặc `Dev`) và khai báo đường dẫn Base URL của trang web mục tiêu (chẳng hạn `https://katalon-demo-cura.herokuapp.com/`).
+
+#### Bước 4: Khởi tạo bài kiểm thử đầu tiên bằng GenAI hoặc mabl Trainer
+
+- Nhấn nút **New test → Browser test** ở thanh điều hướng bên trái.
+- Tại màn hình khởi tạo, người dùng có thể nhập trực tiếp mô tả kịch bản bằng ngôn ngữ tự nhiên vào khung **What should we test today?** rồi nhấn **Start planning** để AI dựng khung kịch bản, hoặc nhấn **Create manually instead** để mở trực tiếp cửa sổ trình duyệt cô lập cùng thanh công cụ **mabl Trainer**, thao tác click/nhập liệu, thêm Assertion và bấm **Save**:
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/mabl/mabl_genai_test_creation.png" alt="Màn hình khởi tạo bài kiểm thử mới bằng mô tả GenAI hoặc tạo thủ công qua mabl Trainer" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.10.5: Màn hình tạo mới Browser Test trong mabl hỗ trợ cả sinh kịch bản bằng GenAI hoặc chuyển sang ghi thao tác trực tiếp với mabl Trainer [5]</em>
+</p>
+
+#### Bước 5: Thực thi bài kiểm thử và theo dõi kết quả trên Results
+
+- Mở bài kiểm thử vừa lưu và nhấn **Run test**, lựa chọn **Local run** (chạy nhanh ngay trên trình duyệt máy cá nhân để kiểm chứng tức thì) hoặc **Cloud run** (chạy song song trên hạ tầng trình duyệt đám mây của mabl kèm thu thập đầy đủ chẩn đoán).
+- Chuyển sang mục **Results** để theo dõi trạng thái thực thi thời gian thực (*Running* / *Passed* / *Failed*), xem ảnh chụp màn hình từng bước, log mạng và báo cáo phân tích lỗi.
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/mabl/mabl_cloud_parallel_runs.png" alt="Trang Results theo dõi các phiên chạy kiểm thử song song trên trình duyệt của mabl" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 2.10.6: Giao diện Results theo dõi trạng thái thực thi song song của các bài kiểm thử trình duyệt trên nền tảng mabl [5]</em>
+</p>
+
+#### Bước 6: Cài đặt và chạy kiểm thử qua mabl CLI
+
+Công cụ dòng lệnh `mabl CLI` cho phép lập trình viên quản lý Workspace và chạy kiểm thử headless trực tiếp từ Terminal (yêu cầu máy đã cài đặt **Node.js bản LTS**): [7]
+
+- Kiểm tra phiên bản Node.js và cài đặt toàn cục gói `@mablhq/mabl-cli`:
+
+  ```bash
+  node -v
+  npm install -g @mablhq/mabl-cli
+  mabl --version
+  ```
+
+- Đăng nhập xác thực phiên làm việc với tài khoản mabl qua trình duyệt và kiểm tra thông tin tài khoản:
+
+  ```bash
+  mabl auth login
+  mabl auth info
+  ```
+
+- Liệt kê danh sách bài test trong Workspace và kích hoạt chạy thử một bài test ở chế độ headless ngay từ dòng lệnh:
+
+  ```bash
+  mabl tests list
+  mabl tests run --id <TEST_ID> --headless
+  ```
+
+#### Bước 7 (Tùy chọn): Tích hợp tự động vào pipeline CI/CD
+
+Khi cấu hình trên máy chủ CI/CD (GitHub Actions, GitLab CI, Jenkins), sử dụng API Key loại *CI/CD Integration* (khởi tạo trong mục **Settings → APIs**) để kích hoạt sự kiện triển khai và đợi kết quả kiểm thử:
+
+```bash
+mabl auth activate-key <MABL_CICD_API_KEY>
+mabl deployments create --application-id <APPLICATION_ID> --environment-id <ENVIRONMENT_ID> --await-completion
+```
+
+> Bên cạnh `mabl CLI`, mabl cũng cung cấp sẵn Action/Plugin chính thức trên GitHub Marketplace, Jenkins, GitLab và Azure DevOps để nhúng bước kiểm thử tự động vào pipeline chỉ bằng vài dòng khai báo YAML.
 
 # 3. So sánh
 ## 3.1 So sánh các chức năng chính
@@ -54,3 +1377,294 @@
 ## 4.4 Accessibility Testing
 
 # 5. AI supporting
+
+
+# 6. Tài liệu tham khảo
+
+## Cypress
+
+Tất cả nguồn dưới đây được kiểm tra truy cập ngày **28/10/2026**.
+
+<a id="cy-ref-1"></a>
+[1] Cypress Documentation, “Why Cypress?”  
+https://docs.cypress.io/
+
+<a id="cy-ref-2"></a>
+[2] Cypress, “Our story: how Cypress began.”  
+https://www.cypress.io/about-us/our-story
+
+<a id="cy-ref-3"></a>
+[3] GitHub, “Releases · cypress-io/cypress.”  
+https://github.com/cypress-io/cypress/releases
+
+<a id="cy-ref-4"></a>
+[4] npm, “cypress.”  
+https://www.npmjs.com/package/cypress
+
+<a id="cy-ref-5"></a>
+[5] GitHub, “cypress-io/cypress.”  
+https://github.com/cypress-io/cypress
+
+<a id="cy-ref-6"></a>
+[6] Stack Overflow Developer Survey 2026, “Code Testing tools.”  
+https://survey.stackoverflow.co/2026/technology/data/code-test
+
+<a id="cy-ref-7"></a>
+[7] Cypress Documentation, “How Cypress works.”  
+https://docs.cypress.io/app/core-concepts/introduction-to-cypress
+
+<a id="cy-ref-8"></a>
+[8] Cypress Documentation, “Retry-ability.”  
+https://docs.cypress.io/app/core-concepts/retry-ability
+
+<a id="cy-ref-9"></a>
+[9] Cypress Documentation, “Interacting with elements.”  
+https://docs.cypress.io/app/core-concepts/interacting-with-elements
+
+<a id="cy-ref-10"></a>
+[10] Cypress Documentation, “Testing Types.”  
+https://docs.cypress.io/app/core-concepts/testing-types
+
+<a id="cy-ref-11"></a>
+[11] Cypress Documentation, “Get started with component testing.”  
+https://docs.cypress.io/app/component-testing/get-started
+
+<a id="cy-ref-12"></a>
+[12] Cypress Documentation, “API Testing.”  
+https://docs.cypress.io/app/guides/api-testing
+
+<a id="cy-ref-13"></a>
+[13] Cypress API Documentation, “cy.intercept().”  
+https://docs.cypress.io/api/commands/intercept
+
+<a id="cy-ref-14"></a>
+[14] Cypress Documentation, “Accessibility Testing.”  
+https://docs.cypress.io/app/guides/accessibility-testing
+
+<a id="cy-ref-15"></a>
+[15] Cypress Cloud Documentation, “Parallelization.”  
+https://docs.cypress.io/cloud/features/smart-orchestration/parallelization
+
+<a id="cy-ref-16"></a>
+[16] Cypress Documentation, “Browser launch options.”  
+https://docs.cypress.io/app/references/launching-browsers
+
+<a id="cy-ref-17"></a>
+[17] Cypress Documentation, “Frequently asked questions: Cypress App.”  
+https://docs.cypress.io/app/faq
+
+<a id="cy-ref-18"></a>
+[18] Cypress Documentation, “Open mode.”  
+https://docs.cypress.io/app/core-concepts/open-mode
+
+<a id="cy-ref-19"></a>
+[19] Cypress Documentation, “Debugging.”  
+https://docs.cypress.io/app/guides/debugging
+
+<a id="cy-ref-20"></a>
+[20] Cypress Documentation, “Screenshots and Videos.”  
+https://docs.cypress.io/app/guides/screenshots-and-videos
+
+<a id="cy-ref-21"></a>
+[21] Cypress Cloud Documentation, “Test Replay.”  
+https://docs.cypress.io/cloud/features/test-replay
+
+<a id="cy-ref-22"></a>
+[22] Cypress Documentation, “Reporters.”  
+https://docs.cypress.io/app/tooling/reporters
+
+<a id="cy-ref-23"></a>
+[23] Cypress Cloud Documentation, “AI features in Cypress.”  
+https://docs.cypress.io/cloud/features/cypress-ai-features
+
+<a id="cy-ref-24"></a>
+[24] Cypress Documentation, “Generate tests with cy.prompt.”  
+https://docs.cypress.io/app/guides/ai-test-generation
+
+<a id="cy-ref-25"></a>
+[25] Cypress API Documentation, “cy.prompt().”  
+https://docs.cypress.io/api/commands/prompt
+
+<a id="cy-ref-26"></a>
+[26] Cypress Documentation, “Installation.”  
+https://docs.cypress.io/app/get-started/install-cypress
+
+## Puppeteer
+
+Tất cả nguồn dưới đây được kiểm tra truy cập ngày **29/10/2026**.
+
+<a id="pptr-ref-1"></a>
+[1] Puppeteer, “Installation.”  
+https://pptr.dev/guides/installation
+
+<a id="pptr-ref-2"></a>
+[2] Chrome for Developers, “New in Chrome 59.”  
+https://developer.chrome.com/blog/new-in-chrome-59/
+
+<a id="pptr-ref-3"></a>
+[3] Puppeteer, “What is Puppeteer?”  
+https://pptr.dev/guides/what-is-puppeteer
+
+<a id="pptr-ref-4"></a>
+[4] Puppeteer, “Frequently Asked Questions.”  
+https://pptr.dev/faq
+
+<a id="pptr-ref-5"></a>
+[5] Puppeteer GitHub, “Release puppeteer v25.16.0.”  
+https://github.com/puppeteer/puppeteer/releases/tag/puppeteer-v25.16.0
+
+<a id="pptr-ref-6"></a>
+[6] Puppeteer, “Supported browsers.”  
+https://pptr.dev/chromium-support
+
+<a id="pptr-ref-7"></a>
+[7] npm, “puppeteer package.”  
+https://www.npmjs.com/package/puppeteer
+
+<a id="pptr-ref-8"></a>
+[8] Puppeteer, “Page interactions.”  
+https://pptr.dev/guides/page-interactions
+
+<a id="pptr-ref-9"></a>
+[9] Puppeteer, “Request Interception.”  
+https://pptr.dev/guides/network-interception
+
+<a id="pptr-ref-10"></a>
+[10] Puppeteer, “Browser management.”  
+https://pptr.dev/guides/browser-management
+
+<a id="pptr-ref-11"></a>
+[11] Puppeteer API, “Page events.”  
+https://pptr.dev/api/puppeteer.pageevents
+
+<a id="pptr-ref-12"></a>
+[12] Puppeteer API, “Frame class.”  
+https://pptr.dev/api/puppeteer.frame
+
+<a id="pptr-ref-13"></a>
+[13] Puppeteer API, “Accessibility.snapshot().”  
+https://pptr.dev/api/puppeteer.accessibility.snapshot
+
+<a id="pptr-ref-14"></a>
+[14] Puppeteer, “Screenshots.”  
+https://pptr.dev/guides/screenshots
+
+<a id="pptr-ref-15"></a>
+[15] Puppeteer API, “TracingOptions.”  
+https://pptr.dev/api/puppeteer.tracingoptions
+
+<a id="pptr-ref-16"></a>
+[16] Puppeteer, “Debugging.”  
+https://pptr.dev/guides/debugging
+
+<a id="pptr-ref-17"></a>
+[17] Puppeteer, “Chrome Extensions.”  
+https://pptr.dev/guides/chrome-extensions
+
+<a id="pptr-ref-18"></a>
+[18] Puppeteer, “System requirements.”  
+https://pptr.dev/guides/system-requirements
+
+<a id="pptr-ref-19"></a>
+[19] Deque Labs, “@axe-core/puppeteer.”  
+https://github.com/dequelabs/axe-core-npm/tree/develop/packages/puppeteer
+
+## Selenium & Browser Use
+
+<a id="sel-ref-1"></a>
+[1] Selenium Project, “The Selenium Browser Automation Project,” *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/. [Accessed: Oct. 28, 2026].
+
+<a id="sel-ref-2"></a>
+[2] Selenium Project, “Selenium History,” *Selenium*. [Online]. Available: https://www.selenium.dev/history/. [Accessed: Oct. 28, 2026].
+
+<a id="sel-ref-3"></a>
+[3] Stack Exchange Inc., “Code Testing tools,” *Stack Overflow Developer Survey 2026*, 2026. [Online]. Available: https://survey.stackoverflow.co/2026/technology/data/code-test. [Accessed: Oct. 28, 2026].
+
+<a id="sel-ref-4"></a>
+[4] SeleniumHQ, “Selenium: A browser automation framework and ecosystem,” *GitHub*. [Online]. Available: https://github.com/SeleniumHQ/selenium. [Accessed: Oct. 28, 2026].
+
+<a id="sel-ref-5"></a>
+[5] Browser Use, “browser-use/browser-use,” *GitHub*. [Online]. Available: https://github.com/browser-use/browser-use. [Accessed: Oct. 28, 2026].
+
+<a id="sel-ref-6"></a>
+[6] Y Combinator, “Browser Use,” *Y Combinator*. [Online]. Available: https://www.ycombinator.com/companies/browser-use. [Accessed: Oct. 28, 2026].
+
+<a id="sel-ref-7"></a>
+[7] Browser Use, “Quick start,” *Browser Use Documentation*. [Online]. Available: https://docs.browser-use.com/cloud/quickstart. [Accessed: Oct. 28, 2026].
+
+<a id="sel-ref-8"></a>
+[8] Selenium Project, "Selenium Overview," *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/overview/
+
+<a id="sel-ref-9"></a>
+[9] Selenium Project, "Selenium IDE," *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/ide/
+
+<a id="sel-ref-10"></a>
+[10] Selenium Project, "Grid," *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/grid/
+
+<a id="sel-ref-11"></a>
+[11] Selenium Project, "Organizing and Executing Selenium Code," *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/webdriver/getting_started/using_selenium/
+
+<a id="sel-ref-12"></a>
+[12] Selenium Project, "Selenium Manager," *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/selenium_manager/
+
+<a id="sel-ref-13"></a>
+[13] Selenium Project, "Locator Strategies," *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/webdriver/elements/locators/
+
+<a id="sel-ref-14"></a>
+[14] Selenium Project, "Waiting Strategies," *Selenium Documentation*. [Online]. Available: https://www.selenium.dev/documentation/webdriver/waits/
+
+<a id="sel-ref-15"></a>
+[15] Browser Use, "Human Quickstart," *Browser Use Documentation*. [Online]. Available: https://docs.browser-use.com/open-source/quickstart
+
+<a id="sel-ref-16"></a>
+[16] Browser Use, "Output Format," *Browser Use Documentation*. [Online]. Available: https://docs.browser-use.com/open-source/customize/agent/output-format
+
+<a id="sel-ref-17"></a>
+[17] Browser Use, "Available Tools," *Browser Use Documentation*. [Online]. Available: https://docs.browser-use.com/open-source/customize/tools/available
+
+<a id="sel-ref-18"></a>
+[18] Browser Use, "Quick Start," *Browser Use Cloud Documentation*. [Online]. Available: https://docs.browser-use.com/cloud/quickstart
+
+<a id="sel-ref-19"></a>
+[19] Browser Use, "Agent System Prompt," *GitHub*. [Online]. Available: https://github.com/browser-use/browser-use/blob/main/browser_use/agent/system_prompts/system_prompt.md
+
+<a id="sel-ref-20"></a>
+[20] Browser Use, "Add Tools," *Browser Use Documentation*. [Online]. Available: https://docs.browser-use.com/open-source/customize/tools/add
+
+## Katalon Studio
+
+[1] Katalon, “Katalon Studio – Low-code Test Automation Platform.” https://katalon.com/katalon-studio
+
+[2] Wikipedia, “Katalon Studio.” https://en.wikipedia.org/wiki/Katalon_Studio
+
+[3] Katalon, “About Katalon & Industry Recognition.” https://katalon.com/about-us
+
+[4] Katalon Documentation, “Self-healing Tests in Katalon Studio.” https://docs.katalon.com/katalon-studio/Maintain-tests/self-healing-tests
+
+[5] Katalon Documentation, “View and customize execution log in Katalon Studio.” https://docs.katalon.com/katalon-studio/test-reports/view-test-reports/view-and-customize-execution-log-in-katalon-studio
+
+[6] Katalon Documentation, “Katalon AI Assistant Overview.” https://docs.katalon.com/katalon-studio/studioassist/studioassist-overview
+
+[7] Katalon Documentation, “Katalon built-in MCP servers.” https://docs.katalon.com/katalon-studio/studioassist/mcp-servers/katalons-built-in-mcp-servers
+
+[8] Katalon Documentation, “Install Katalon Studio.” https://docs.katalon.com/katalon-studio/get-started/install-katalon-studio
+
+[9] Katalon Documentation, “Activate Licenses.” https://docs.katalon.com/katalon-studio/get-started/activate-licenses
+
+[10] Katalon Documentation, “Quick guide for testers.” https://docs.katalon.com/katalon-studio/get-started/quick-guide-for-testers
+
+## mabl
+
+[1] mabl, “Agentic Low-Code Test Automation Platform.” https://www.mabl.com/product
+
+[2] Forbes, “Stackdriver Founders Launch mabl For Machine Learning Test Automation.” https://www.forbes.com
+
+[3] mabl, “Low-Code Test Automation.” https://www.mabl.com/low-code-test-automation
+
+[4] mabl, “Adaptive Auto-Healing Tests.” https://www.mabl.com/ai-test-automation
+
+[5] mabl, “AI-Powered Test Automation & GenAI Assertions.” https://www.mabl.com/ai-test-automation
+
+[6] mabl, “Agentic Testing & Model Context Protocol (MCP) Integration.” https://www.mabl.com
+
+[7] npm, “@mablhq/mabl-cli – Official Command Line Interface for mabl.” https://www.npmjs.com/package/@mablhq/mabl-cli

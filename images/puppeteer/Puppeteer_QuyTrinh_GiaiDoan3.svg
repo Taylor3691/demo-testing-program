@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker><style>.title{font:700 26px Arial,sans-serif;fill:#0f172a}.label{font:600 17px Arial,sans-serif;fill:#0f172a}.small{font:15px Arial,sans-serif;fill:#334155}.box{fill:#f8fafc;stroke:#475569;stroke-width:2}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:2}.pass{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.fail{fill:#fee2e2;stroke:#dc2626;stroke-width:2}.line{stroke:#334155;stroke-width:2.2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <text x="600" y="40" text-anchor="middle" class="title">Giai đoạn 3 — Đánh giá và quyết định sau khi thực thi</text>
+  <rect x="60" y="100" rx="14" ry="14" width="210" height="105" class="box"/><text x="165" y="137" text-anchor="middle" class="label">Expected result</text><text x="165" y="170" text-anchor="middle" class="small">Tiêu chí chấp nhận</text>
+  <rect x="60" y="300" rx="14" ry="14" width="210" height="105" class="box"/><text x="165" y="337" text-anchor="middle" class="label">Actual result</text><text x="165" y="370" text-anchor="middle" class="small">Kết quả quan sát được</text>
+  <path d="M270 152 H415" class="line"/><path d="M270 352 H415" class="line"/>
+  <polygon points="520,115 625,252 520,389 415,252" class="decision"/><text x="520" y="232" text-anchor="middle" class="label">Actual có khớp</text><text x="520" y="258" text-anchor="middle" class="label">Expected?</text><text x="520" y="288" text-anchor="middle" class="small">Assertion</text>
+  <path d="M625 205 H735 V145" class="line"/><text x="670" y="190" class="small">Có</text>
+  <path d="M625 300 H735 V360" class="line"/><text x="670" y="320" class="small">Không</text>
+  <rect x="735" y="90" rx="14" ry="14" width="180" height="100" class="pass"/><text x="825" y="132" text-anchor="middle" class="label">PASS</text><text x="825" y="162" text-anchor="middle" class="small">Ghi nhận kết quả</text>
+  <rect x="735" y="315" rx="14" ry="14" width="180" height="100" class="fail"/><text x="825" y="357" text-anchor="middle" class="label">FAIL</text><text x="825" y="387" text-anchor="middle" class="small">Đính kèm bằng chứng</text>
+  <rect x="980" y="90" rx="14" ry="14" width="180" height="100" class="box"/><text x="1070" y="128" text-anchor="middle" class="label">Đóng tài nguyên</text><text x="1070" y="157" text-anchor="middle" class="small">page / context / browser</text>
+  <rect x="980" y="315" rx="14" ry="14" width="180" height="100" class="box"/><text x="1070" y="347" text-anchor="middle" class="label">Phân tích lỗi</text><text x="1070" y="374" text-anchor="middle" class="small">Bug hay lỗi test?</text><text x="1070" y="397" text-anchor="middle" class="small">Sửa và chạy lại</text>
+  <path d="M915 140 H980" class="line"/><path d="M915 365 H980" class="line"/>
+  <path d="M1070 315 V235 H1070 V190" class="line"/>
+  <text x="600" y="500" text-anchor="middle" class="small">Kết quả cuối: PASS/FAIL, bằng chứng đi kèm và dữ liệu để tạo báo cáo hoặc phản hồi cho CI/CD.</text>
+</svg>
