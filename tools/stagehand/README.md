@@ -1,5 +1,7 @@
 # Demo kiểm thử chức năng với Stagehand
 
+**Kịch bản video EShop:** xem [VIDEO-DEMO-SCRIPT.md](./VIDEO-DEMO-SCRIPT.md). Demo mới dùng `eshop.ts` cho luồng mua hàng, kiểm tra PASS/FAIL và dữ liệu đăng nhập; cách chạy ở mục 9. Các mục 1–8 bên dưới mô tả demo TodoMVC cũ trong `index.ts`.
+
 ## 1. Giới thiệu
 
 Demo sử dụng **Stagehand**, **TypeScript** và **Zod** để tự động thao tác và kiểm tra giao diện quản lý công việc trên TodoMVC React:
@@ -122,3 +124,22 @@ Demo hiện xuất kết quả qua terminal, chưa cấu hình xuất báo cáo 
 **Link video demo:**
 
 <!-- Điền link video demo tại dòng trên. -->
+
+## 9. Demo EShop cho video
+
+Khởi động backend `http://localhost:3000` và frontend `http://localhost:5173` của `eshop-sut`. Dùng dependencies và cấu hình model như mục 3–4. Các lệnh dưới đây chạy từ `tools/stagehand`:
+
+| Lệnh | Nội dung |
+| --- | --- |
+| `node eshop.ts flow` | Tự đăng nhập, thêm ba sản phẩm, mở giỏ, đăng xuất; chưa đối chiếu tổng tiền |
+| `node eshop.ts pass` | Cùng luồng, kiểm tra đúng ba sản phẩm và tổng 103.000.000 đ |
+| `node eshop.ts fail` | Cố tình yêu cầu tổng 999.000.000 đ để assertion thất bại; exit code 1 là mong đợi |
+| `node eshop.ts data` | Đọc `data/login-data.json`, chạy bốn trường hợp đăng nhập và tổng hợp từng kết quả |
+
+Demo dùng `stagehand.act()` để thao tác, `stagehand.extract()` với schema Zod để đọc giao diện, và `node:assert/strict` để so sánh kết quả. Các kiểm tra URL, trạng thái nút và trường bắt buộc đọc trực tiếp qua API page của Stagehand. Đây là luồng TypeScript viết sẵn, không phải bản ghi Chrome Recorder.
+
+Mỗi lần chạy lưu `report.html`, `summary.json` và ảnh vào `stagehand_run/<thời-điểm>-<chế-độ>/`. Báo cáo HTML do script demo tạo; mở đường dẫn `Report:` cuối terminal. Chế độ `flow` hiển thị `COMPLETED` khi hoàn tất, các chế độ kiểm thử dùng `PASS`/`FAIL`. Khi assertion lỗi, luồng hiện tại dừng; chế độ `data` tiếp tục trường hợp kế tiếp. Có FAIL thì lệnh trả exit code 1.
+
+Mỗi dòng dữ liệu mở trình duyệt riêng để cô lập cookie và localStorage. Điều đó không đặt lại bộ đếm đăng nhập sai trên backend: tránh lặp mật khẩu sai nhiều lần trước khi quay; nếu tài khoản đang bị khóa thì chờ hết thời gian khóa 180 giây. PASS của trường hợp mật khẩu sai nghĩa là ứng dụng từ chối đúng mong đợi.
+
+`index.ts` cung cấp hàm kết nối model cho demo mới; khi chạy trực tiếp `node index.ts`, demo TodoMVC cũ vẫn hoạt động như trước. Không đưa `.env` hoặc thư mục kết quả lên Git.
