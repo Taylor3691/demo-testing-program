@@ -1,42 +1,29 @@
-import { localBrowser, Stagehand } from "@browserbasehq/stagehand";
+import { localBrowser, Stagehand, type ClientLLM } from "@browserbasehq/stagehand";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { z } from "zod/v4";
 
-type DeepSeekContentBlock =
-  | { type: "text"; text: string }
-  | { type: "image"; data: string; mimeType: string };
-
-type DeepSeekGenerateParams = {
-  messages: Array<{
-    role: "user" | "assistant";
-    content: DeepSeekContentBlock | DeepSeekContentBlock[];
-  }>;
-  systemPrompt?: string;
-  temperature?: number;
-  responseFormat?:
-    | { type: "text" }
-    | { type: "json_schema"; name: string; schema: unknown };
-};
+type DeepSeekGenerateParams = Parameters<ClientLLM["generate"]>[0];
+type DeepSeekContent = DeepSeekGenerateParams["messages"][number]["content"];
 
 function toInputParts(
-  content: DeepSeekContentBlock | DeepSeekContentBlock[],
+  content: DeepSeekContent,
 ) {
-  const blocks = Array.isArray(content) ? content : [content];
-  return blocks.map((block) =>
-    block.type === "text"
-      ? { type: "input_text", text: block.text }
-      : {
-          type: "input_image",
-          image_url: `data:${block.mimeType};base64,${block.data}`,
-          detail: "auto",
-        },
-  );
+  const blocks = content == null ? [] : Array.isArray(content) ? content : [content];
+  return blocks.map((block) => {
+    if (block.type === "text") return { type: "input_text", text: block.text };
+    if (block.type === "image") return {
+      type: "input_image",
+      image_url: `data:${block.mimeType};base64,${block.data}`,
+      detail: "auto",
+    };
+    throw new Error(`DeepSeek adapter của demo chưa hỗ trợ content ${block.type}`);
+  });
 }
 
-async function generateWithDeepSeek(params: DeepSeekGenerateParams) {
+export async function generateWithDeepSeek(params: DeepSeekGenerateParams) {
   const apiKey = process.env.DEEPSEEK_API_KEY ?? process.env.MIDSCENE_MODEL_API_KEY;
   if (!apiKey) {
     throw new Error("Thiếu biến môi trường DEEPSEEK_API_KEY");
@@ -223,4 +210,7 @@ async function main() {
   }
 }
 
-main();
+// Reuse the model adapter from other demos without starting TodoMVC on import.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
