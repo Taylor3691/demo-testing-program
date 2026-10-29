@@ -1,3 +1,6 @@
 allowBuilds:
+  '@ffmpeg-installer/darwin-arm64': false
   esbuild: true
+  node-mac-permissions: false
+  puppeteer: true
   sharp: true
