@@ -1,0 +1,10 @@
+{
+  "name": "eshop-puppeteer-basic-test",
+  "private": true,
+  "scripts": {
+    "test": "node TC-REG-001.js"
+  },
+  "devDependencies": {
+    "puppeteer": "latest"
+  }
+}

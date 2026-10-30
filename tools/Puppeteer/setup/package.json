@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "test:basic": "set \"NODE_PATH=%CD%\\node_modules\" && node ..\\test-cases\\basic-test\\TC-REG-001.js",
+    "test:record-and-playback": "node --input-type=module < ..\\test-cases\\record-and-playback\\Login_AddCart_Logout.js",
+    "test:checkpoint:pass": "set \"NODE_PATH=%CD%\\node_modules\" && node ..\\test-cases\\checkpoint-assertions\\Test_Pass.js",
+    "test:checkpoint:fail": "set \"NODE_PATH=%CD%\\node_modules\" && node ..\\test-cases\\checkpoint-assertions\\Test_Fail.js",
+    "test:data-driven": "set \"NODE_PATH=%CD%\\node_modules\" && node ..\\test-cases\\data-driven\\DataDriven.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.13.0"
+  }
+}

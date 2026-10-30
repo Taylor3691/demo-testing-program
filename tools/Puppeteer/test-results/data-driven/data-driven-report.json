@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-10-29T10:20:05.726Z",
+  "total": 4,
+  "passed": 3,
+  "failed": 1,
+  "results": [
+    {
+      "row": 1,
+      "testName": "TC01 - Đăng nhập đúng thông tin",
+      "email": "test@eshop.com",
+      "password": "*********",
+      "expectedResult": "PASS",
+      "expectedUrl": "/",
+      "actualUrl": "http://localhost:5173/login",
+      "status": "FAILED",
+      "durationMs": 47525,
+      "error": "Timed out after waiting 20000ms",
+      "screenshot": "D:\\HK7\\Tester\\demo-testing-program\\tools\\Puppeteer\\test-results\\data-driven\\screenshots\\01-TC01-ng-nh-p-ng-th-ng-tin.png"
+    },
+    {
+      "row": 2,
+      "testName": "TC02 - Sai mật khẩu",
+      "email": "test@eshop.com",
+      "password": "****************",
+      "expectedResult": "FAIL",
+      "expectedUrl": "/login",
+      "actualUrl": "/login",
+      "status": "PASSED",
+      "durationMs": 17594,
+      "error": "",
+      "screenshot": ""
+    },
+    {
+      "row": 3,
+      "testName": "TC03 - Để trống Email",
+      "email": "(rỗng)",
+      "password": "*********",
+      "expectedResult": "FAIL_EMPTY",
+      "expectedUrl": "/login",
+      "actualUrl": "/login",
+      "status": "PASSED",
+      "durationMs": 11015,
+      "error": "",
+      "screenshot": ""
+    },
+    {
+      "row": 4,
+      "testName": "TC04 - Để trống Password",
+      "email": "test@eshop.com",
+      "password": "(rỗng)",
+      "expectedResult": "FAIL_EMPTY",
+      "expectedUrl": "/login",
+      "actualUrl": "/login",
+      "status": "PASSED",
+      "durationMs": 12062,
+      "error": "",
+      "screenshot": ""
+    }
+  ]
+}
