@@ -1,0 +1,6 @@
+case_id,email,password,expected_outcome,expected_path,expected_text
+valid_login,{demo_email},Test1234!,authenticated,/,"Chào, Selenium DDT User"
+wrong_password,{demo_email},Wrong123!,authenticated,/login,Đăng nhập thất bại. Vui lòng kiểm tra lại.
+unknown_user,missing-{run_id}@example.com,Test1234!,rejected,/login,Đăng nhập thất bại. Vui lòng kiểm tra lại.
+empty_username,,Test1234!,email_required,/login,
+empty_password,{demo_email},,password_required,/login,
