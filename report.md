@@ -23,6 +23,189 @@
 
 ---
 
+# MỤC LỤC
+
+- [**1. Tổng quan**](#1-tổng-quan)
+  - [1.1 Bối cảnh chung](#11-bối-cảnh-chung)
+  - [1.2 Động lực và Ý nghĩa đề tài](#12-động-lực-và-ý-nghĩa-đề-tài)
+- [**2. Giới thiệu các công cụ kiểm thử**](#2-giới-thiệu-các-công-cụ-kiểm-thử)
+  - [2.1 Cypress](#21-cypress)
+    - [2.1.1 Giới thiệu](#211-giới-thiệu)
+    - [2.1.2 Nguyên lý](#212-nguyên-lý)
+    - [2.1.3 Kiến trúc](#213-kiến-trúc)
+    - [2.1.4 Cài đặt](#214-cài-đặt)
+  - [2.2 Puppeteer](#22-puppeteer)
+    - [2.2.1 Giới thiệu](#221-giới-thiệu)
+    - [2.2.2 Nguyên lý](#222-nguyên-lý)
+    - [2.2.3 Kiến trúc](#223-kiến-trúc)
+    - [2.2.4 Cài đặt](#224-cài-đặt)
+  - [2.3 Playwright](#23-playwright)
+    - [2.3.1 Giới thiệu](#231-giới-thiệu)
+    - [2.3.2 Nguyên lý](#232-nguyên-lý)
+    - [2.3.3 Kiến trúc](#233-kiến-trúc)
+    - [2.3.4 Cài đặt](#234-cài-đặt)
+  - [2.4 TestRigor](#24-testrigor)
+    - [2.4.1 Giới thiệu](#241-giới-thiệu)
+    - [2.4.2 Nguyên lý](#242-nguyên-lý)
+    - [2.4.3 Kiến trúc](#243-kiến-trúc)
+    - [2.4.4 Cài đặt](#244-cài-đặt)
+  - [2.5 Stagehand](#25-stagehand)
+    - [2.5.1 Giới thiệu](#251-giới-thiệu)
+    - [2.5.2 Nguyên lý](#252-nguyên-lý)
+    - [2.5.3 Kiến trúc](#253-kiến-trúc)
+    - [2.5.4 Cài đặt](#254-cài-đặt)
+  - [2.6 Midscene](#26-midscene)
+    - [2.6.1 Giới thiệu](#261-giới-thiệu)
+    - [2.6.2 Nguyên lý](#262-nguyên-lý)
+    - [2.6.3 Kiến trúc](#263-kiến-trúc)
+    - [2.6.4 Cài đặt](#264-cài-đặt)
+  - [2.7 Selenium](#27-selenium)
+    - [2.7.1 Giới thiệu](#271-giới-thiệu)
+    - [2.7.2 Nguyên lý](#272-nguyên-lý)
+    - [2.7.3 Kiến trúc](#273-kiến-trúc)
+    - [2.7.4 Cài đặt](#274-cài-đặt)
+  - [2.8 Browser Use](#28-browser-use)
+    - [2.8.1 Giới thiệu](#281-giới-thiệu)
+    - [2.8.2 Nguyên lý](#282-nguyên-lý)
+    - [2.8.3 Kiến trúc](#283-kiến-trúc)
+    - [2.8.4 Cài đặt](#284-cài-đặt)
+  - [2.9 Katalon Studio](#29-katalon-studio)
+    - [2.9.1 Giới thiệu](#291-giới-thiệu)
+    - [2.9.2 Nguyên lý](#292-nguyên-lý)
+    - [2.9.3 Kiến trúc](#293-kiến-trúc)
+    - [2.9.4 Cài đặt](#294-cài-đặt)
+  - [2.10 mabl](#210-mabl)
+    - [2.10.1 Giới thiệu](#2101-giới-thiệu)
+    - [2.10.2 Nguyên lý](#2102-nguyên-lý)
+    - [2.10.3 Kiến trúc](#2103-kiến-trúc)
+    - [2.10.4 Cài đặt](#2104-cài-đặt)
+- [**3. So sánh**](#3-so-sánh)
+  - [3.1 So sánh các chức năng chính](#31-so-sánh-các-chức-năng-chính)
+  - [3.2 So sánh số lượng và khả năng kiểm thử các thành phần](#32-so-sánh-số-lượng-và-khả-năng-kiểm-thử-các-thành-phần)
+  - [3.3 So sánh khả năng hỗ trợ báo cáo](#33-so-sánh-khả-năng-hỗ-trợ-báo-cáo)
+  - [3.4 So sánh các tiêu chí khác](#34-so-sánh-các-tiêu-chí-khác)
+  - [3.5 So sánh chi phí và mô hình bản quyền](#35-so-sánh-chi-phí-và-mô-hình-bản-quyền)
+- [**4. Các quy trình kiểm thử**](#4-các-quy-trình-kiểm-thử)
+  - [4.1 Record and Playback](#41-record-and-playback)
+  - [4.2 Checkpoint / Assertions](#42-checkpoint--assertions)
+  - [4.3 Data-driven Testing](#43-data-driven-testing)
+  - [4.4 Tổng kết và ma trận đánh giá quy trình](#44-tổng-kết-và-ma-trận-đánh-giá-quy-trình)
+- [**5. AI supporting**](#5-ai-supporting)
+  - [5.1 Cypress](#51-cypress)
+  - [5.2 Puppeteer](#52-puppeteer)
+  - [5.3 Playwright](#53-playwright)
+  - [5.4 TestRigor](#54-testrigor)
+  - [5.5 Stagehand](#55-stagehand)
+  - [5.6 Midscene](#56-midscene)
+  - [5.7 Selenium](#57-selenium)
+  - [5.8 Browser Use](#58-browser-use)
+  - [5.9 Katalon Studio](#59-katalon-studio)
+  - [5.10 mabl](#510-mabl)
+  - [5.11 Tổng hợp & nhận xét chung](#511-tổng-hợp--nhận-xét-chung)
+- [**6. Video Demo**](#6-video-demo)
+  - [6.1 Demo cài đặt](#61-demo-cài-đặt)
+  - [6.2 Demo luồng chức năng cơ bản](#62-demo-luồng-chức-năng-cơ-bản)
+  - [6.3 Demo luồng phức tạp (Complex Flow)](#63-demo-luồng-phức-tạp-complex-flow)
+- [**7. Tài liệu tham khảo**](#7-tài-liệu-tham-khảo)
+
+---
+
+# DANH MỤC HÌNH ẢNH
+
+- **Hình 2.1.1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Cypress.**
+- **Hình 2.1.2. Kiểm tra phiên bản Node.js và npm trước khi cài Cypress.**
+- **Hình 2.1.3. Di chuyển terminal đến thư mục dự án cần cài Cypress.**
+- **Hình 2.1.4. Cài Cypress dưới dạng development dependency.**
+- **Hình 2.1.5. Cypress xuất hiện trong devDependencies của dự án.**
+- **Hình 2.1.6. Kiểm tra package version và binary version của Cypress.**
+- **Hình 2.1.7. Xác minh Cypress binary hoạt động thành công.**
+- **Hình 2.2.1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Puppeteer.**
+- **Hình 2.2.2. Kiểm tra Node.js và npm trước khi cài đặt Puppeteer.**
+- **Hình 2.2.3. Mở terminal tại thư mục dự án cần cài Puppeteer.**
+- **Hình 2.2.4. Cài đặt Puppeteer và browser tương thích trong dự án.**
+- **Hình 2.2.5. Xác nhận Puppeteer đã được npm cài đặt trong dự án.**
+- **Hình 2.3.1. Sơ đồ kiến trúc đa tiến trình của Playwright.**
+- **Hình 2.3.2. Cơ chế truyền thông trực tiếp qua WebSocket của Playwright.**
+- **Hình 2.3.3. Mô hình giao tiếp HTTP WebDriver nhiều tầng của Selenium (đối chiếu).**
+- **Hình 2.3.4. Giao diện lựa chọn cấu hình khi khởi tạo dự án Playwright.**
+- **Hình 2.3.5. Màn hình thông báo hoàn tất cài đặt Playwright.**
+- **Hình 2.4.1. Sơ đồ quy trình xử lý tuần tự tích hợp AI của testRigor.**
+- **Hình 2.4.2. Giao diện cấu hình tạo mới Test Suite với AI trong testRigor.**
+- **Hình 2.4.3. Các test case AI đang được thực thi trên Cloud của testRigor.**
+- **Hình 2.4.4. Trạng thái bài test thực thi thành công trong testRigor.**
+- **Hình 2.4.5. Nút chức năng Add Custom Test Case trong testRigor.**
+- **Hình 2.4.6. Soạn thảo kịch bản kiểm thử bằng tiếng Anh tự nhiên trong testRigor.**
+- **Hình 2.4.7. Danh sách test case tùy chỉnh thực thi thành công trong testRigor.**
+- **Hình 2.5.1. Các lớp điều khiển của Stagehand v4. Nhánh lệnh trực tiếp không cần suy luận AI cho từng thao tác.**
+- **Hình 2.5.2. Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.**
+- **Hình 2.5.3. Nhật ký thật của demo Stagehand trên EShop: 5 PASS, 2 FAIL, chưa gọi AI.**
+- **Hình 2.5.4. EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.**
+- **Hình 2.5.5. Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.**
+- **Hình 2.5.6. Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.**
+- **Hình 2.6.1. Luồng tương tác của Midscene trong bài kiểm thử web; sơ đồ tổng hợp từ tài liệu chính thức.**
+- **Hình 2.6.2. Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.**
+- **Hình 2.6.3. HTML report thật của demo EShop tại checkpoint SAVE10; ảnh cho thấy UI báo áp dụng mã thành công nhưng thành tiền sai.**
+- **Hình 2.6.4. EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.**
+- **Hình 2.6.5. Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.**
+- **Hình 2.6.6. Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.**
+- **Hình 2.7.1. Kiến trúc và nguyên lý hoạt động của Selenium.**
+- **Hình 2.7.2. Cài đặt thư viện Selenium trong môi trường dự án.**
+- **Hình 2.7.3. Kiểm tra gói cài đặt Selenium.**
+- **Hình 2.7.4. Kết quả thực thi kịch bản kiểm thử với Selenium WebDriver.**
+- **Hình 2.8.1. Kiến trúc và nguyên lý hoạt động của Browser Use.**
+- **Hình 2.8.2. Cài đặt môi trường ảo cho Browser Use.**
+- **Hình 2.8.3. Kích hoạt môi trường thực thi cho Browser Use.**
+- **Hình 2.8.4. Cài đặt gói thư viện Browser Use.**
+- **Hình 2.8.5. Cấu hình API key cho Browser Use Agent.**
+- **Hình 2.8.6. Kết quả thực thi kịch bản tự hành với Browser Use.**
+- **Hình 2.9.1. Sơ đồ kiến trúc phân tầng của Katalon Studio.**
+- **Hình 2.9.2. Hộp thoại đăng nhập và kích hoạt giấy phép Katalon Studio.**
+- **Hình 2.9.3. Cấu hình khởi tạo dự án Web UI Testing mới trong Katalon Studio.**
+- **Hình 2.9.4. Công cụ Web Recorder ghi nhận thao tác trên trình duyệt trong Katalon.**
+- **Hình 2.9.5. Trình soạn thảo Test Case (Manual View và Script View) trong Katalon.**
+- **Hình 2.9.6. Katalon Studio thực thi kiểm thử tự động trên Chrome.**
+- **Hình 2.9.7. Công cụ Command Builder sinh lệnh thực thi KRE trong Katalon.**
+- **Hình 2.10.1. Sơ đồ kiến trúc tổng quan và luồng tương tác của mabl.**
+- **Hình 2.10.2. Giao diện trang chủ Workspace trên nền tảng mabl.**
+- **Hình 2.10.3. Tạo mới Browser Test bằng GenAI hoặc mabl Trainer.**
+- **Hình 2.10.4. Theo dõi trạng thái thực thi song song trên mabl Cloud.**
+- **Hình 5.1. Tác nhân AI của mabl tự động giải thích nguyên nhân lỗi và đề xuất khắc phục.**
+- **Hình 5.2. Bốn hướng chuyển dịch chính khi AI được tích hợp vào công cụ kiểm thử web.**
+- **Hình 6.1. Khung thời gian khuyến nghị cho video demo luồng kiểm thử nâng cao.**
+
+---
+
+# DANH MỤC BẢNG BIỂU
+
+- **Bảng 2.1. Yêu cầu cấu hình phần cứng và phần mềm của Katalon Studio.**
+- **Bảng 3.1. So sánh các nhóm chức năng chính của 10 công cụ kiểm thử.**
+- **Bảng 3.2. So sánh khả năng kiểm thử các thành phần và loại ứng dụng.**
+- **Bảng 3.3. So sánh khả năng hỗ trợ báo cáo và thu thập bằng chứng.**
+- **Bảng 3.4. So sánh thiết lập, ngôn ngữ, môi trường, chi phí và mức độ tích hợp AI.**
+- **Bảng 5.1. Tổng quan mức độ tích hợp AI của 10 công cụ theo các nhóm tác vụ.**
+- **Bảng 5.2. Sự thay đổi công đoạn kiểm thử khi dùng AI của Cypress.**
+- **Bảng 5.3. Sự thay đổi công đoạn kiểm thử khi kết hợp Puppeteer với AI bên ngoài.**
+- **Bảng 5.4. Sự thay đổi công đoạn kiểm thử khi dùng AI của Playwright.**
+- **Bảng 5.5. Sự thay đổi công đoạn kiểm thử khi dùng AI của testRigor.**
+- **Bảng 5.6. Phần việc AI hỗ trợ và phần việc chương trình kiểm thử giữ lại (Stagehand).**
+- **Bảng 5.7. Phần việc chuyển từ quy tắc tường minh sang suy luận thị giác (Midscene).**
+- **Bảng 5.8. Sự thay đổi công đoạn kiểm thử khi kết hợp Selenium với AI bên ngoài.**
+- **Bảng 5.9. Sự thay đổi công đoạn kiểm thử khi chuyển từ Script-based sang Agent-based (Browser Use).**
+- **Bảng 5.10. Sự thay đổi công đoạn kiểm thử khi dùng AI của Katalon Studio.**
+- **Bảng 5.11. Sự thay đổi công đoạn kiểm thử khi dùng AI của mabl.**
+- **Bảng 5.12. Tổng hợp đánh giá tác động của AI và mức độ đáp ứng kỳ vọng của 10 công cụ.**
+- **Bảng 6.1. Bảng tổng hợp liên kết video demo cài đặt của các công cụ kiểm thử.**
+- **Bảng 6.2. So sánh đặc điểm triển khai luồng cơ bản 4 bước trên 10 công cụ kiểm thử.**
+- **Bảng 6.3. Bảng tổng hợp liên kết video demo các luồng chức năng cơ bản.**
+- **Bảng 6.4. Bảng dữ liệu sản phẩm mẫu sau khi seed trong ứng dụng EShop.**
+- **Bảng 6.5. Tập dữ liệu kiểm thử xác thực đăng nhập.**
+- **Bảng 6.6. Tập dữ liệu kiểm thử mã giảm giá tại trang Checkout.**
+- **Bảng 6.7. Tập dữ liệu kiểm thử trạng thái và tính nhất quán của giỏ hàng.**
+- **Bảng 6.8. Quy chuẩn kỹ thuật sản xuất video demo luồng phức tạp.**
+- **Bảng 6.9. Bảng tổng hợp liên kết video demo luồng kiểm thử phức tạp của 10 công cụ kiểm thử.**
+
+---
+
 # 1. Tổng quan
 
 ## 1.1 Bối cảnh chung
@@ -84,7 +267,7 @@ flowchart LR
 ```
 
 <p align="center" style="text-align: center; margin: 8px 0 16px 0;">
-<em>Hình 1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Cypress.</em>
+<em>Hình 2.1.1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Cypress.</em>
 </p>
 
 Các thành phần trong kiến trúc có những chức năng sau:
@@ -126,7 +309,7 @@ npm -v
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/cypress/Cypress_step1.png" alt="Kết quả kiểm tra phiên bản Node.js và npm" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8. Kiểm tra phiên bản Node.js và npm trước khi cài Cypress.</em>
+<em>Hình 2.1.2. Kiểm tra phiên bản Node.js và npm trước khi cài Cypress.</em>
 </p>
 
 Nếu hiện phiên bản, bạn có thể tiếp tục. Nếu báo không nhận diện lệnh, hãy cài Node.js trước.
@@ -139,7 +322,7 @@ cd D:\duong-dan\du-an
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/cypress/Cypress_step2.png" alt="Di chuyển đến thư mục dự án" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 9. Di chuyển terminal đến thư mục dự án cần cài Cypress.</em>
+<em>Hình 2.1.3. Di chuyển terminal đến thư mục dự án cần cài Cypress.</em>
 </p>
 
 Nếu dự án chưa có `package.json`:
@@ -156,14 +339,14 @@ npm install --save-dev cypress
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/cypress/Cypress_step3_1.png" alt="Cài Cypress bằng npm" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 10. Cài Cypress dưới dạng development dependency.</em>
+<em>Hình 2.1.4. Cài Cypress dưới dạng development dependency.</em>
 </p>
 
 Sau khi cài, Cypress sẽ xuất hiện trong `devDependencies` của `package.json`.
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/cypress/Cypress_step3_2.png" alt="Cypress trong devDependencies" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 11. Cypress xuất hiện trong <code>devDependencies</code> của dự án.</em>
+<em>Hình 2.1.5. Cypress xuất hiện trong devDependencies của dự án.</em>
 </p>
 
 #### Bước 4: Kiểm tra cài đặt
@@ -185,7 +368,7 @@ Số phiên bản thực tế có thể khác. Cần kiểm tra có cả Cypress
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/cypress/Cypress_step4_1.png" alt="Kiểm tra phiên bản Cypress" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 12. Kiểm tra package version và binary version của Cypress.</em>
+<em>Hình 2.1.6. Kiểm tra package version và binary version của Cypress.</em>
 </p>
 
 Để kiểm tra binary có hoạt động:
@@ -202,7 +385,7 @@ Cypress verification passed.
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/cypress/Cypress_step4_2.png" alt="Xác minh Cypress binary" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 13. Xác minh Cypress binary hoạt động thành công.</em>
+<em>Hình 2.1.7. Xác minh Cypress binary hoạt động thành công.</em>
 </p>
 
 Nếu thấy `Cypress binary version: not installed`, chạy:
@@ -254,7 +437,7 @@ flowchart LR
 ```
 
 <p align="center" style="text-align: center; margin: 8px 0 16px 0;">
-<em>Hình 1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Puppeteer.</em>
+<em>Hình 2.2.1. Kiến trúc tổng quan và luồng tương tác giữa các thành phần của Puppeteer.</em>
 </p>
 
 Các thành phần trong kiến trúc có những chức năng sau:
@@ -301,7 +484,7 @@ npm -v
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/puppeteer/Puppeteer_step1.png" alt="Kết quả kiểm tra phiên bản Node.js và npm" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 10. Kiểm tra Node.js và npm trước khi cài đặt Puppeteer.</em>
+<em>Hình 2.2.2. Kiểm tra Node.js và npm trước khi cài đặt Puppeteer.</em>
 </p>
 
 Nếu cả hai lệnh hiển thị phiên bản, có thể tiếp tục. Nếu terminal báo không nhận diện lệnh, cần cài Node.js trước. Phiên bản Puppeteer hiện tại yêu cầu Node.js theo phiên bản maintenance LTS được nêu trong tài liệu hệ thống [[18]](#pptr-ref-18).
@@ -314,7 +497,7 @@ cd D:\duong-dan\du-an
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/puppeteer/Puppeteer_step2.png" alt="Di chuyển tới thư mục dự án" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 11. Mở terminal tại thư mục dự án cần cài Puppeteer.</em>
+<em>Hình 2.2.3. Mở terminal tại thư mục dự án cần cài Puppeteer.</em>
 </p>
 
 Nếu dự án chưa có `package.json`, chạy:
@@ -337,7 +520,7 @@ npx puppeteer browsers install
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/puppeteer/Puppeteer_step3.png" alt="Cài đặt package Puppeteer bằng npm" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 12. Cài đặt Puppeteer và browser tương thích trong dự án.</em>
+<em>Hình 2.2.4. Cài đặt Puppeteer và browser tương thích trong dự án.</em>
 </p>
 
 #### Bước 4: Kiểm tra package đã được cài đặt
@@ -355,7 +538,7 @@ your-project
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/puppeteer/Puppeteer_step4.png" alt="Kết quả kiểm tra package Puppeteer" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 13. Xác nhận Puppeteer đã được npm cài đặt trong dự án.</em>
+<em>Hình 2.2.5. Xác nhận Puppeteer đã được npm cài đặt trong dự án.</em>
 </p>
 
 ---
@@ -384,22 +567,19 @@ Cấu trúc kiến trúc của Playwright bao gồm các thành phần tương t
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/playwright/playwright_architecture.png" alt="Kiến trúc đa tiến trình của Playwright" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.1: Sơ đồ kiến trúc đa tiến trình (Multi-process Architecture) của Playwright</em>
+<em>Hình 2.3.1. Sơ đồ kiến trúc đa tiến trình của Playwright.</em>
 </p>
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/playwright/image_5.png" alt="Mô hình kết nối WebSocket đơn nhất của Playwright" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.2: Cơ chế truyền thông trực tiếp qua một kết nối WebSocket duy nhất của Playwright</em>
+<em>Hình 2.3.2. Cơ chế truyền thông trực tiếp qua WebSocket của Playwright.</em>
 </p>
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/playwright/selenium_http_model.png" alt="Mô hình kết nối HTTP WebDriver của Selenium" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.3: Mô hình giao tiếp HTTP WebDriver nhiều tầng của Selenium (dùng để đối chiếu kiến trúc)</em>
+<em>Hình 2.3.3. Mô hình giao tiếp HTTP WebDriver nhiều tầng của Selenium (đối chiếu).</em>
 </p>
 
-> [!NOTE]
-> **Đối chiếu kiến trúc giữa Hình 2.2 và Hình 2.3:**  
-> Trong khi **Selenium (Hình 2.3)** gửi từng thao tác thông qua các HTTP request riêng lẻ đến WebDriver Server trung gian rồi mới chuyển tiếp đến trình duyệt (tạo độ trễ lớn và dễ lỗi thời gian chờ), **Playwright (Hình 2.2)** duy trì kết nối WebSocket hai chiều liên tục, bắn lệnh trực tiếp xuống nhân trình duyệt và nhận sự kiện DOM đẩy ngược lên ngay tức khắc.
 
 Quy trình hoạt động khi thực thi một bài test:
 1. Khởi tạo một phiên bản trình duyệt mới (*browser instance*).
@@ -431,14 +611,14 @@ Quy trình hoạt động khi thực thi một bài test:
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/playwright/image_1.png" alt="Minh họa lựa chọn cấu hình khi khởi tạo Playwright" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.1: Giao diện dòng lệnh lựa chọn cấu hình khi khởi tạo dự án Playwright</em>
+<em>Hình 2.3.4. Giao diện lựa chọn cấu hình khi khởi tạo dự án Playwright.</em>
 </p>
 
 **Bước 5**: Sau khi quá trình hoàn tất, Playwright và các trình duyệt liên quan sẽ được cài đặt. Cấu trúc thư mục cơ bản và file test mẫu (`tests/example.spec.ts`) sẽ tự động được tạo.
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/playwright/image_2.png" alt="Thông báo cài đặt hoàn tất Playwright" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.2: Màn hình thông báo hoàn tất cài đặt Playwright và các lệnh vận hành cơ bản</em>
+<em>Hình 2.3.5. Màn hình thông báo hoàn tất cài đặt Playwright.</em>
 </p>
 
 **Bước 6**: Nếu bạn bỏ qua bước cài đặt trình duyệt ở trên, hoặc muốn cài đặt lại/thêm trình duyệt, bạn có thể chạy:
@@ -499,7 +679,7 @@ Hệ thống vận hành theo quy trình tuần tự 5 giai đoạn khép kín:
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/testrigor/testrigor_architecture.png" alt="Sơ đồ nguyên lý hoạt động 5 giai đoạn của testRigor" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.1: Sơ đồ chi tiết quy trình xử lý tuần tự tích hợp AI của testRigor</em>
+<em>Hình 2.4.1. Sơ đồ quy trình xử lý tuần tự tích hợp AI của testRigor.</em>
 </p>
 
 ### 2.4.4 Cài đặt
@@ -518,7 +698,7 @@ Quy trình thiết lập và cài đặt một bộ kiểm thử trên nền t�
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/testrigor/image_7.png" alt="Giao diện tạo mới Test Suite trên testRigor" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.1: Giao diện cấu hình tạo mới Test Suite và chỉ định số lượng test case sinh bằng AI</em>
+<em>Hình 2.4.2. Giao diện cấu hình tạo mới Test Suite với AI trong testRigor.</em>
 </p>
 
 **d. Bước 4**: Màn hình tiếp theo sẽ hiển thị 3 test case do AI tạo ra. Bạn có thể chỉnh sửa, tạo lại hoặc xóa các test case này. Bấm **Add and Build**.
@@ -526,35 +706,35 @@ Quy trình thiết lập và cài đặt một bộ kiểm thử trên nền t�
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/testrigor/image_8.png" alt="Các test case đang trong tiến trình chạy với trạng thái màu hổ phách" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.2: Các test case do AI khởi tạo đang được thực thi trên môi trường Cloud</em>
+<em>Hình 2.4.3. Các test case AI đang được thực thi trên Cloud của testRigor.</em>
 </p>
 
 **f. Bước 6**: Khi hoàn tất, trạng thái chuyển sang màu **xanh (green)** nếu Pass, hoặc màu **đỏ (red)** nếu Fail. Bạn có thể bấm vào để xem log chi tiết.
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/testrigor/image_9.png" alt="Các test case hoàn thành với trạng thái màu xanh Pass" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.3: Trạng thái bài test chuyển sang màu xanh lá sau khi thực thi thành công</em>
+<em>Hình 2.4.4. Trạng thái bài test thực thi thành công trong testRigor.</em>
 </p>
 
 **g. Bước 7**: Để tạo test case mới, bấm **Add Custom Test Case** ở góc trên bên trái màn hình.
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/testrigor/image_10.png" alt="Nút chức năng Add Custom Test Case" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.4: Vị trí nút chức năng Add Custom Test Case trên giao diện quản trị</em>
+<em>Hình 2.4.5. Nút chức năng Add Custom Test Case trong testRigor.</em>
 </p>
 
 **h. Bước 8**: Cửa sổ popup xuất hiện, nhập mô tả (*Description*) và các bước kiểm thử (*Test steps*) bằng ngôn ngữ tự nhiên (Plain English). Sau đó bấm **Add and Run**.
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/testrigor/image_11.png" alt="Cửa sổ nhập liệu kịch bản kiểm thử bằng Plain English" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.5: Cửa sổ popup soạn thảo kịch bản kiểm thử bằng tiếng Anh tự nhiên</em>
+<em>Hình 2.4.6. Soạn thảo kịch bản kiểm thử bằng tiếng Anh tự nhiên trong testRigor.</em>
 </p>
 
 **i. Bước 9**: Cửa sổ đóng lại, test case vừa tạo sẽ lập tức được thực thi trên giao diện danh sách test cases.
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/testrigor/image_13.png" alt="Kịch bản kiểm thử tùy chỉnh hoàn thành thành công" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 8.6: Test case tùy chỉnh vừa tạo đã thực thi thành công và hiển thị trên danh sách</em>
+<em>Hình 2.4.7. Danh sách test case tùy chỉnh thực thi thành công trong testRigor.</em>
 </p>
 
 ---
@@ -577,7 +757,7 @@ Kiến trúc của Stagehand v4 được phân chia thành các lớp điều kh
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/stagehand/figure-2-color.png" alt="Các lớp điều khiển của Stagehand v4" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.5.1: Các lớp điều khiển của Stagehand v4. Nhánh lệnh trực tiếp không cần suy luận AI cho từng thao tác.</em>
+<em>Hình 2.5.1. Các lớp điều khiển của Stagehand v4. Nhánh lệnh trực tiếp không cần suy luận AI cho từng thao tác.</em>
 </p>
 
 Trong kiến trúc này, việc đọc và thao tác UI vẫn khác với kiểm tra dữ liệu backend. Chẳng hạn, dòng chữ “Đặt hàng thành công” trên trang chỉ là một bằng chứng giao diện. Muốn xác nhận đơn hàng thật sự được lưu với đúng số tiền, bài kiểm thử phải đối chiếu thêm dữ liệu từ API hoặc nguồn kiểm chứng của hệ thống.
@@ -605,7 +785,7 @@ npm install @browserbasehq/stagehand zod dotenv
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/stagehand/eshop-setup-stagehand.png" alt="Môi trường demo EShop Stagehand" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.5.2: Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.</em>
+<em>Hình 2.5.2. Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.</em>
 </p>
 
 #### Bước 2: Khởi động ứng dụng kiểm thử
@@ -628,7 +808,7 @@ Script tự động tạo tài khoản người dùng mới, đăng nhập qua U
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/stagehand/eshop-stagehand-run.png" alt="Nhật ký Stagehand chạy EShop" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.5.3: Nhật ký thật của demo Stagehand trên EShop: 5 PASS, 2 FAIL, chưa gọi AI.</em>
+<em>Hình 2.5.3. Nhật ký thật của demo Stagehand trên EShop: 5 PASS, 2 FAIL, chưa gọi AI.</em>
 </p>
 
 #### Bước 4: Cấu hình và kích hoạt nhánh kiểm thử tích hợp AI
@@ -720,17 +900,17 @@ Trong quá trình thực thi kịch bản, hệ thống đối chiếu kết qu�
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/stagehand/eshop-stagehand-save10.png" alt="EShop SAVE10 thực tế" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.5.4: EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.</em>
+<em>Hình 2.5.4. EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.</em>
 </p>
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/stagehand/eshop-stagehand-bigbuy.png" alt="EShop BIGBUY thực tế" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.5.5: Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.</em>
+<em>Hình 2.5.5. Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.</em>
 </p>
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/stagehand/eshop-stagehand-cart-after.png" alt="Giỏ EShop sau checkout" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.5.6: Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.</em>
+<em>Hình 2.5.6. Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.</em>
 </p>
 
 ---
@@ -753,7 +933,7 @@ Kiến trúc của Midscene.js được tổ chức xoay quanh mô hình thị g
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/midscene/figure-1-color.png" alt="Sơ đồ luồng tương tác của Midscene trong kiểm thử web" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.6.1: Luồng tương tác của Midscene trong bài kiểm thử web; sơ đồ tổng hợp từ tài liệu chính thức.</em>
+<em>Hình 2.6.1. Luồng tương tác của Midscene trong bài kiểm thử web; sơ đồ tổng hợp từ tài liệu chính thức.</em>
 </p>
 
 Một assertion AI đánh giá điều kiện trên giao diện vẫn cần kết quả mong đợi rõ ràng. Ví dụ, việc nhấn đúng nút “Đặt hàng” chưa chứng minh hệ thống đã lưu đúng số tiền; bài kiểm thử cần đối chiếu thêm dữ liệu đơn hàng qua API nếu kiểm tra cả backend.
@@ -780,7 +960,7 @@ npm install @midscene/web @playwright/test dotenv
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/midscene/eshop-setup-midscene.png" alt="Môi trường demo EShop Midscene" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.6.2: Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.</em>
+<em>Hình 2.6.2. Runtime, package, API và repo EShop thực tế dùng trong lần chạy; đường dẫn database là bản riêng của demo.</em>
 </p>
 
 #### Bước 2: Khởi động ứng dụng kiểm thử
@@ -805,7 +985,7 @@ Script thực hiện tuần tự việc tạo tài khoản, đăng nhập, đặ
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/midscene/eshop-midscene-report.png" alt="HTML report Midscene trên EShop" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.6.3: HTML report thật của demo EShop tại checkpoint SAVE10; ảnh cho thấy UI báo áp dụng mã thành công nhưng thành tiền sai.</em>
+<em>Hình 2.6.3. HTML report thật của demo EShop tại checkpoint SAVE10; ảnh cho thấy UI báo áp dụng mã thành công nhưng thành tiền sai.</em>
 </p>
 
 #### Bước 4: Thiết lập cấu hình và kích hoạt nhánh AI
@@ -871,17 +1051,17 @@ Bằng chứng đối chiếu cho thấy kịch bản đã phát hiện chính x
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/midscene/eshop-midscene-save10.png" alt="EShop SAVE10 thực tế" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.6.4: EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.</em>
+<em>Hình 2.6.4. EShop áp dụng SAVE10 cho đơn 6.000.000 đồng nhưng hiển thị thành tiền 60.000.000; oracle FR-09 là 5.400.000 đồng.</em>
 </p>
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/midscene/eshop-midscene-bigbuy.png" alt="EShop BIGBUY thực tế" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.6.5: Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.</em>
+<em>Hình 2.6.5. Nhánh BIGBUY hiển thị đúng 5.950.000 đồng; sau checkout, API xác nhận đơn mới ở trạng thái pending với cùng số tiền.</em>
 </p>
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/midscene/eshop-midscene-cart-after.png" alt="Giỏ EShop sau checkout" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.6.6: Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.</em>
+<em>Hình 2.6.6. Quay lại giỏ sau thông báo checkout thành công: sản phẩm vẫn còn, sai yêu cầu xóa giỏ của FR-08.</em>
 </p>
 
 ---
@@ -908,7 +1088,7 @@ Sau khi thực hiện lệnh, trình duyệt gửi kết quả hoặc thông tin
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/selenium/selenium_architecture.png" alt="Selenium architecture" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 1: Kiến trúc và nguyên lý hoạt động của Selenium</em>
+<em>Hình 2.7.1. Kiến trúc và nguyên lý hoạt động của Selenium.</em>
 </p>
 
 ### 2.7.4 Cài đặt
@@ -929,7 +1109,7 @@ pip install -U selenium
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/selenium/selenium_installation_2.png" alt="Selenium íntstallation" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 5: Cài đặt Selenium</em>
+<em>Hình 2.7.2. Cài đặt thư viện Selenium trong môi trường dự án.</em>
 </p>
 
 2. Kiểm tra **Selenium** đã được cài đặt bằng lệnh:
@@ -939,7 +1119,7 @@ pip list
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/selenium/selenium_installation_3.png" alt="Selenium íntstallation check" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 6: Kiểm tra cài đặt Selenium</em>
+<em>Hình 2.7.3. Kiểm tra gói cài đặt Selenium.</em>
 </p>
 
 > Cách cài đặt Selenium là như nhau trên mọi hệ điều hành (Windows, MacOS, Linux).
@@ -974,7 +1154,7 @@ python selenium_test.py
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/selenium/selenium_installation_4.png" alt="Selenium verify" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 7: Kết quả khi chạy script đơn giản với Selenium</em>
+<em>Hình 2.7.4. Kết quả thực thi kịch bản kiểm thử với Selenium WebDriver.</em>
 </p>
 
 ---
@@ -1003,7 +1183,7 @@ Toàn bộ quá trình vận hành theo **vòng lặp quan sát – suy luận �
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/browser-use/browser_use_architecture.png" alt="Browser Use architecture" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 2: Kiến trúc và nguyên lý hoạt động của Browser Use</em>
+<em>Hình 2.8.1. Kiến trúc và nguyên lý hoạt động của Browser Use.</em>
 </p>
 
 ### 2.8.4 Cài đặt
@@ -1024,7 +1204,7 @@ uv venv --python 3.12
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/browser-use/browser_use_installation_1.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 8: Cài đặt môi trường cho Browser Use</em>
+<em>Hình 2.8.2. Cài đặt môi trường ảo cho Browser Use.</em>
 </p>
 
 2. Kích hoạt môi trường với lệnh:
@@ -1038,7 +1218,7 @@ source .venv/bin/activate
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/browser-use/browser_use_installation_2.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 9: Kích hoạt môi trường cho Browser Use</em>
+<em>Hình 2.8.3. Kích hoạt môi trường thực thi cho Browser Use.</em>
 </p>
 
 3. Cài đặt Browser Use:
@@ -1049,7 +1229,7 @@ uvx browser-use install
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/browser-use/browser_use_installation_3.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 10: Cài đặt Browser Use</em>
+<em>Hình 2.8.4. Cài đặt gói thư viện Browser Use.</em>
 </p>
 
 #### Chọn LLM để thiết lập Agent:
@@ -1067,7 +1247,7 @@ BROWSER_USE_API_KEY=YOUR_KEY
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/browser-use/browser_use_installation_4.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 11: Tạo API key cho Browser Use agent</em>
+<em>Hình 2.8.5. Cấu hình API key cho Browser Use Agent.</em>
 </p>
 
 #### Chạy chương trình để kiểm tra Browser Use
@@ -1098,7 +1278,7 @@ python browser_use_test.py
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/browser-use/browser_use_installation_6.png" alt="Browser use installation" style="max-width: 100%; height: auto;" /><br/>
-<em>Ảnh 12: Kết quả khi chạy script đơn giản với Browser Use</em>
+<em>Hình 2.8.6. Kết quả thực thi kịch bản tự hành với Browser Use.</em>
 </p>
 
 > Ngoài cách sử dụng python framework, Browser Use còn có thể được cài đặt fully hosted cloud hoặc Browser Use CLI. Có thể xem thêm tại [đây](https://github.com/browser-use/browser-use#which-browser-use-do-i-need).
@@ -1123,7 +1303,7 @@ Kiến trúc của Katalon Studio được tổ chức thành các tầng xếp 
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/katalon/katalon_architecture.png" alt="Kiến trúc tổng quan của Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.9.1: Sơ đồ kiến trúc phân tầng và luồng tương tác giữa các thành phần của Katalon Studio</em>
+<em>Hình 2.9.1. Sơ đồ kiến trúc phân tầng của Katalon Studio.</em>
 </p>
 
 Các thành phần trong kiến trúc thực hiện các chức năng sau:
@@ -1155,6 +1335,8 @@ Quy trình cài đặt, kích hoạt và xác minh hoạt động của Katalon 
 
 #### Bước 1: Kiểm tra yêu cầu hệ thống
 
+<p align="center" style="text-align: center;"><em>Bảng 2.1. Yêu cầu cấu hình phần cứng và phần mềm của Katalon Studio.</em></p>
+
 | Thành phần | Yêu cầu cấu hình |
 | :--- | :--- |
 | **Hệ điều hành** | Windows 10/11 (64-bit), macOS (Sonoma/Sequoia trở lên) hoặc Linux (Ubuntu 22.04/24.04 LTS có môi trường desktop) |
@@ -1185,7 +1367,7 @@ Lựa chọn phiên bản **Katalon Studio** phù hợp với hệ điều hành
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/katalon/katalon_login_activate.png" alt="Hộp thoại đăng nhập và kích hoạt bản quyền Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.9.3: Hộp thoại đăng nhập tài khoản từ trình duyệt để kích hoạt giấy phép Katalon Studio [9]</em>
+<em>Hình 2.9.2. Hộp thoại đăng nhập và kích hoạt giấy phép Katalon Studio.</em>
 </p>
 
 #### Bước 5: Khởi tạo dự án kiểm thử Web đầu tiên
@@ -1200,7 +1382,7 @@ Katalon Studio sẽ tự động khởi tạo cây thư mục chuẩn gồm `Tes
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/katalon/katalon_new_project.png" alt="Giao diện hộp thoại khởi tạo dự án mới trong Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.9.4: Cấu hình thông tin khởi tạo dự án Web UI Testing mới trong Katalon Studio [10]</em>
+<em>Hình 2.9.3. Cấu hình khởi tạo dự án Web UI Testing mới trong Katalon Studio.</em>
 </p>
 
 #### Bước 6: Cập nhật WebDriver và tạo kịch bản kiểm thử xác minh
@@ -1210,7 +1392,7 @@ Người dùng có thể ghi nhanh thao tác bằng cách nhấn nút **Web Reco
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/katalon/katalon_web_recorder.png" alt="Hộp thoại Web Recorder ghi nhận thao tác trên trình duyệt" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.9.5: Công cụ Web Recorder cho phép nhập URL và ghi lại trực tiếp thao tác trên trình duyệt [10]</em>
+<em>Hình 2.9.4. Công cụ Web Recorder ghi nhận thao tác trên trình duyệt trong Katalon.</em>
 </p>
 
 Hoặc tạo Test Case mới bằng chuột phải vào **Test Cases → New → Test Case**, kiểm tra giao diện bảng từ khóa ở tab **Manual** hoặc chuyển sang tab **Script** để nhập mã Groovy kiểm thử trang mẫu CURA Healthcare:
@@ -1226,7 +1408,7 @@ Hoặc tạo Test Case mới bằng chuột phải vào **Test Cases → New →
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/katalon/katalon_test_case_editor.png" alt="Giao diện soạn thảo Test Case ở chế độ Manual View và tab chuyển đổi Script" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.9.6: Trình soạn thảo Test Case trong Katalon Studio với chế độ bảng từ khóa (Manual) và tab mã nguồn (Script) [10]</em>
+<em>Hình 2.9.5. Trình soạn thảo Test Case (Manual View và Script View) trong Katalon.</em>
 </p>
 
 #### Bước 7: Thực thi bài kiểm thử và kiểm tra trạng thái hoàn tất
@@ -1236,7 +1418,7 @@ Katalon tự động mở trình duyệt điều khiển trang mục tiêu; khi 
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/katalon/katalon_run_test.png" alt="Katalon Studio thực thi kịch bản trên Chrome và trả về kết quả Passed" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.9.7: Katalon Studio điều khiển trình duyệt Chrome chạy kiểm thử trang CURA Healthcare Service và báo trạng thái Passed [10]</em>
+<em>Hình 2.9.6. Katalon Studio thực thi kiểm thử tự động trên Chrome.</em>
 </p>
 
 #### Bước 8 (Tùy chọn): Sinh lệnh thực thi Console Mode cho Katalon Runtime Engine (CI/CD)
@@ -1249,7 +1431,7 @@ katalonc -noSplash -runMode=console -projectPath="D:\KatalonProjects\DemoKatalon
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/katalon/katalon_kre_cmd.png" alt="Hộp thoại Generate Command for Console Mode trong Katalon Studio" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.9.8: Công cụ Command Builder tự động sinh lệnh dòng lệnh thực thi qua Katalon Runtime Engine [10]</em>
+<em>Hình 2.9.7. Công cụ Command Builder sinh lệnh thực thi KRE trong Katalon.</em>
 </p>
 
 ---
@@ -1272,7 +1454,7 @@ Kiến trúc của mabl xoay quanh nền tảng đám mây trung tâm, kết n�
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/mabl/mabl_architecture.png" alt="Kiến trúc Cloud-native và AI-native của nền tảng mabl" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.10.1: Sơ đồ kiến trúc tổng quan và luồng tương tác giữa các thành phần của mabl</em>
+<em>Hình 2.10.1. Sơ đồ kiến trúc tổng quan và luồng tương tác của mabl.</em>
 </p>
 
 Các thành phần trong kiến trúc thực hiện các chức năng sau:
@@ -1311,7 +1493,7 @@ Ngay sau khi kích hoạt tài khoản, hệ thống tự động cấp phát m�
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/mabl/mabl_workspace_dashboard.png" alt="Giao diện tổng quan Workspace của mabl sau khi khởi tạo tài khoản" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.10.4: Giao diện trang chủ Workspace trên mabl hiển thị tổng quan bài test, Flows, kết quả chạy theo môi trường và thanh điều hướng chức năng [1]</em>
+<em>Hình 2.10.2. Giao diện trang chủ Workspace trên nền tảng mabl.</em>
 </p>
 
 #### Bước 2: Tải và cài đặt mabl Desktop App
@@ -1334,7 +1516,7 @@ Tại màn hình khởi tạo, người dùng có thể nhập trực tiếp mô
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/mabl/mabl_genai_test_creation.png" alt="Màn hình khởi tạo bài kiểm thử mới bằng mô tả GenAI hoặc tạo thủ công qua mabl Trainer" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.10.5: Màn hình tạo mới Browser Test trong mabl hỗ trợ cả sinh kịch bản bằng GenAI hoặc chuyển sang ghi thao tác trực tiếp với mabl Trainer [5]</em>
+<em>Hình 2.10.3. Tạo mới Browser Test bằng GenAI hoặc mabl Trainer.</em>
 </p>
 
 #### Bước 5: Thực thi bài kiểm thử và theo dõi kết quả trên Results
@@ -1344,7 +1526,7 @@ Chuyển sang mục **Results** để theo dõi trạng thái thực thi thời 
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/mabl/mabl_cloud_parallel_runs.png" alt="Trang Results theo dõi các phiên chạy kiểm thử song song trên trình duyệt của mabl" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 2.10.6: Giao diện Results theo dõi trạng thái thực thi song song của các bài kiểm thử trình duyệt trên nền tảng mabl [5]</em>
+<em>Hình 2.10.4. Theo dõi trạng thái thực thi song song trên mabl Cloud.</em>
 </p>
 
 #### Bước 6: Cài đặt và chạy kiểm thử qua mabl CLI
@@ -1550,6 +1732,8 @@ flowchart LR
     CLOUD --> OBS["Chẩn đoán tập trung"]
 ```
 
+<p align="center" style="text-align: center;"><em>Bảng 3.1. So sánh các nhóm chức năng chính của 10 công cụ kiểm thử.</em></p>
+
 | Công cụ | E2E web | Component | API | Dữ liệu | Tạo test / ghi thao tác | Network / mock | AI tích hợp |
 |---|---|---|---|---|---|---|---|
 | Cypress | ✓ | **Tốt nhất** | ✓ | ✓ |  AI gợi ý, vẫn cần review mã | **Tốt nhất** | ✓ |
@@ -1642,6 +1826,8 @@ flowchart LR
   - Nhờ có dữ liệu DOM, HAR và ảnh theo từng bước, nó có thể nối hành trình người dùng với chẩn đoán trợ năng hoặc tốc độ tải.
   - mabl không phải công cụ mount component riêng lẻ và ứng dụng desktop của mabl dùng để quản lý test, không phải target Windows Desktop.
 
+<p align="center" style="text-align: center;"><em>Bảng 3.2. So sánh khả năng kiểm thử các thành phần và loại ứng dụng.</em></p>
+
 | Công cụ | UI / E2E | Component độc lập | API / backend | Mobile / desktop native | Visual, a11y, hiệu năng |
 |---|---|---|---|---|---|
 | Cypress | ✓ | **Tốt nhất** | ✓ | Web responsive; không native |  WCAG qua axe/Cloud |
@@ -1724,6 +1910,8 @@ flowchart LR
   - AI hỗ trợ tóm tắt nguyên nhân lỗi và liên kết kết quả với quy trình DevOps.
   - Trong nhóm này, mabl có phạm vi chẩn đoán cloud rộng nhất.
   - Playwright nổi bật ở trace kỹ thuật, còn Katalon ở khả năng xuất nhiều định dạng cục bộ.
+
+<p align="center" style="text-align: center;"><em>Bảng 3.3. So sánh khả năng hỗ trợ báo cáo và thu thập bằng chứng.</em></p>
 
 | Công cụ | Báo cáo và bằng chứng | Nhận xét |
 |---|---|---|
@@ -1822,6 +2010,8 @@ flowchart LR
   - Đây là dịch vụ SaaS thương mại.
   - cần tính đến thuê bao và mức phụ thuộc nền tảng.
   - AI-native bao gồm sinh test, assertion ngữ nghĩa, self-healing và phân tích lỗi.
+
+<p align="center" style="text-align: center;"><em>Bảng 3.4. So sánh thiết lập, ngôn ngữ, môi trường, chi phí và mức độ tích hợp AI.</em></p>
 
 | Công cụ | Thiết lập, tài liệu và hệ sinh thái | Ngôn ngữ / cách viết | Môi trường chính | Mô hình chi phí theo tài liệu | AI |
 |---|---|---|---|---|---|
@@ -2943,7 +3133,7 @@ Là nền tảng định hướng AI-native ngay từ kiến trúc gốc, mabl �
 
 <p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
 <img src="images/mabl/mabl_auto_healing.png" alt="Giao diện Agent analysis tự động giải thích nguyên nhân lỗi và gợi ý hướng sửa trên mabl" style="max-width: 100%; height: auto;" /><br/>
-<em>Hình 5.1: Tác nhân AI của mabl tự động đối chiếu bằng chứng, giải thích nguyên nhân bài test thất bại và đề xuất bước khắc phục cụ thể [5]</em>
+<em>Hình 5.1. Tác nhân AI của mabl tự động giải thích nguyên nhân lỗi và đề xuất khắc phục.</em>
 </p>
 
 ### 5.10.2 AI thay đổi quy trình kiểm thử từ A sang B
@@ -3074,8 +3264,8 @@ Dưới đây là bảng tổng hợp liên kết video demo cài đặt của c
 | 5 | **Stagehand & Midscene** | Google Drive | [Xem Video Demo](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | Đã hoàn thành |
 | 6 | **Selenium** | YouTube (Unlisted) | [Xem Video Demo](https://www.youtube.com/watch?v=nB9v7bolzTw) | Đã hoàn thành |
 | 7 | **Browser Use** | YouTube (Unlisted) | [Xem Video Demo](https://www.youtube.com/watch?v=5zfyfkAiPEw) | Đã hoàn thành |
-| 8 | **Katalon Studio** | YouTube (Unlisted) | *Đang cập nhật liên kết* | Đang tiến hành |
-| 9 | **mabl** | YouTube (Unlisted) | *Đang cập nhật liên kết* | Đang tiến hành |
+| 8 | **Katalon Studio** | Google Drive | [Xem Video Demo](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | Đã hoàn thành |
+| 9 | **mabl** | Google Drive | [Xem Video Demo](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) | Đã hoàn thành |
 
 <p align="center" style="text-align: center;"><em>Bảng 6.1. Bảng tổng hợp liên kết video demo cài đặt của các công cụ kiểm thử.</em></p>
 

@@ -45,7 +45,7 @@ tools/katalon/
 
 ## 3. Link Video Demo (YouTube Unlisted / Drive)
 
-* **Demo Cài đặt & Khởi tạo dự án (3 - 5 phút):** `[Điền link YouTube unlisted tại đây]`
+* **Demo Cài đặt & Khởi tạo dự án (3 - 5 phút):** https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link
 * **Demo Record & Playback (Web Recorder):** `[Điền link YouTube unlisted tại đây]`
 * **Demo Checkpoints & Assertions:** `[Điền link YouTube unlisted tại đây]`
 * **Demo Data-Driven Testing (Excel / CSV):** `[Điền link YouTube unlisted tại đây]`
