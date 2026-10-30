@@ -35,10 +35,10 @@
    Link: https://www.youtube.com/watch?v=5zfyfkAiPEw
 
 8. Katalon Studio:
-   Link: https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3 # [Cập nhật link video demo cài đặt Katalon tại đây]
+   Link: https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link
 
 9. mabl:
-   Link: https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3 # [Cập nhật link video demo cài đặt mabl tại đây]
+   Link: https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link
 
 
 # II. DEMO CÁC LUỒNG CHỨC NĂNG CƠ BẢN (CORE TESTING FLOWS)
@@ -99,6 +99,8 @@ Quy cách & Kịch bản thực hiện:
 
 
 # III. DEMO CÁC LUỒNG PHỨC TẠP (COMPLEX FLOWS - ESHOP APPLICATION)
+
+Phần này sau giữa kì sẽ bổ sung
 --------------------------------------------------------------------------------
 Quy cách:
   - Thời lượng: 6 - 10 phút/kịch bản.

@@ -27,7 +27,27 @@
 
 ## 1.1 Bối cảnh chung
 
-## 1.2 Động lực 
+Trong kỷ nguyên chuyển đổi số và phát triển phần mềm theo mô hình Agile/DevOps, các ứng dụng Web ngày càng trở nên phức tạp với kiến trúc hiện đại (Single Page Application - SPA, Micro-frontends, API-first). Tốc độ phát hành sản phẩm (Time-to-Market) được rút ngắn tối đa thông qua các đường ống tích hợp và triển khai liên tục (CI/CD), đòi hỏi quy trình đảm bảo chất lượng phần mềm (QA/QC) phải diễn ra nhanh chóng, liên tục và chính xác.
+
+Trước áp lực đó, phương pháp **kiểm thử thủ công (Manual Testing)** bộc lộ rõ những giới hạn cố hữu: tốn kém thời gian, chi phí nhân lực tăng tuyến tính theo quy mô dự án, dễ xảy ra sai sót do yếu tố con người và gần như không thể bao phủ toàn diện các bài kiểm thử hồi quy (Regression Testing) lặp lại sau mỗi chu kỳ release. Vì vậy, **kiểm thử tự động (Automation Testing)** đã trở thành giải pháp cốt lõi mang tính tất yếu, giúp rút ngắn vòng lặp phản hồi (Feedback Loop), nâng cao độ bao phủ kiểm thử và giải phóng nguồn lực con người để tập trung vào các bài kiểm thử khám phá (Exploratory Testing) chuyên sâu hơn.
+
+Bên cạnh đó, sự bùng nổ của Trí tuệ nhân tạo (AI) và các mô hình ngôn ngữ lớn (LLM) gần đây đang tạo nên bước ngoặt chuyển dịch mạnh mẽ cho lĩnh vực kiểm thử: từ các framework dựa trên mã lệnh cứng (Code-based / Locator-based) sang các giải pháp kiểm thử thông minh có khả năng tự phục hồi (Self-healing), tương tác bằng ngôn ngữ tự nhiên và kiểm thử tự hành (Autonomous Testing).
+
+## 1.2 Động lực và Ý nghĩa đề tài
+
+Thị trường công cụ kiểm thử tự động hiện nay vô cùng phong phú và phân hóa đa dạng với nhiều triết lý tiếp cận khác nhau:
+- **Nhóm framework mã nguồn mở chuyên sâu:** Selenium (chuẩn công nghiệp kỳ cựu), Cypress, Playwright, Puppeteer (kiến trúc chạy gần browser, hỗ trợ xử lý bất đồng bộ và tốc độ cao).
+- **Nhóm nền tảng All-in-One và Low-code/No-code:** Katalon Studio, mabl, testRigor (tích hợp môi trường quản lý tập trung, hỗ trợ Record & Playback và kiểm thử bằng ngôn ngữ tự nhiên).
+- **Nhóm công cụ AI-Native thế hệ mới:** Stagehand, Midscene, Browser Use (ứng dụng Computer Vision và AI Agents để tự động hóa tương tác người dùng không cần phụ thuộc cây DOM cố định).
+
+Sự phong phú này đặt ra bài toán lớn cho các tổ chức và kỹ sư phần mềm: *Làm thế nào để đánh giá và lựa chọn công cụ kiểm thử phù hợp nhất với kiến trúc ứng dụng, năng lực đội ngũ và ngân sách của dự án?*
+
+Xuất phát từ thực tế đó, đề tài **"Automation Testing for Web Applications"** được thực hiện nhằm các mục tiêu trọng tâm:
+1. **Khảo sát và đối sánh toàn diện:** Phân tích nguyên lý, kiến trúc, ưu – nhược điểm của 10 công cụ kiểm thử tiêu biểu đại diện cho các thế hệ công nghệ từ truyền thống đến AI-Native.
+2. **Thực nghiệm trên bài toán thực tế:** Xây dựng bộ kịch bản kiểm thử đa tầng (từ luồng cơ bản đến luồng phức tạp End-to-End) trên hệ thống thương mại điện tử **EShop (AUT)** để đánh giá hiệu năng, tính ổn định và khả năng xử lý lỗi thực tế của từng công cụ.
+3. **Đánh giá tác động của AI:** Khảo sát và phân tích cụ thể cách AI đang thay đổi diện mạo kiểm thử phần mềm ở các tác vụ sinh kịch bản, giải thích lỗi, tự phục hồi và tương tác tự hành.
+
+Báo cáo này đóng vai trò như một tài liệu tham khảo thực nghiệm cô đọng, cung cấp cái nhìn đa chiều và thực tiễn giúp các kỹ sư kiểm thử, nhà phát triển và nhà quản trị công nghệ đưa ra quyết định lựa chọn giải pháp kiểm thử tự động tối ưu cho dự án của mình.
 
 # 2. Giới thiệu các công cụ kiểm thử
 
