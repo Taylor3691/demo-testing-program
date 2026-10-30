@@ -5,7 +5,7 @@ WebDriver controls Chrome, pytest creates a separate test for each row, and
 pytest-html produces the report. This is a Python demo, separate from the
 Selenium IDE recording. The saved `.side` project is not required here.
 
-Video link: pending your own recording and upload.
+Video: [Selenium data-driven testing](https://youtu.be/GKmPMkZSmpM).
 
 ## Dataset and binding
 

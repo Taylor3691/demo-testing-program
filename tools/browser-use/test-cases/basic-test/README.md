@@ -16,7 +16,7 @@ assertions; a small helper renders their observed results. This demonstrates
 code-based checking by an agent, not a native Browser Use checkpoint feature.
 Manual record/playback remains skipped.
 
-Video link: pending your own recording and upload.
+Video: [Browser Use checkpoints/assertions](https://youtu.be/pb858hoK9Q8).
 
 ## Prepare once
 

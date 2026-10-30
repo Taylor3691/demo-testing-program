@@ -80,6 +80,12 @@ cases, with per-row HTML/JUnit results and screenshots when a test fails.
 See the [application requirements](../../eshop-sut/README.md) and
 [application setup guide](../../eshop-sut/setup_guide.md) when preparing demos.
 
-## Demonstration video
-[Demo Selenium installation](https://youtu.be/nB9v7bolzTw)
+## Demonstration videos
+
+| Topic | Video |
+| --- | --- |
+| Installation | [Demo Selenium installation](https://youtu.be/nB9v7bolzTw) |
+| Record and playback | [Selenium record and playback](https://youtu.be/0GxGxQp4OrY) |
+| Checkpoints/assertions | [Selenium checkpoints/assertions](https://youtu.be/Fvep0A5g69U) |
+| Data-driven | [Selenium data-driven testing](https://youtu.be/GKmPMkZSmpM) |
 

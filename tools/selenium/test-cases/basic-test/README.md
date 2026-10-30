@@ -5,7 +5,7 @@ results. Pytest reports which test failed; pytest-html shows the report and a
 screenshot captured by our shared failure hook. This demo uses the same Python
 environment as the data-driven scenario and does not require Selenium IDE.
 
-Video link: pending your own recording and upload.
+Video: [Selenium checkpoints/assertions](https://youtu.be/Fvep0A5g69U).
 
 ## Checkpoints
 

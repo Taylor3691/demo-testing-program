@@ -1,12 +1,13 @@
 # Browser Use demos
 
 This folder will demonstrate Browser Use against the repository's e-shop
-application using the **Browser Use CLI**. A runnable
+application using the **Browser Use CLI**. The
 [agent-driven checkpoints/assertions demo](test-cases/basic-test/README.md)
-is available. You prompt Codex or Claude; the agent inspects the page, chooses
+and [data-driven login demo](test-cases/data-driven/README.md) are available.
+You prompt Codex or Claude; the agent inspects the page, chooses
 actions, and calls the CLI live. Browser control comes from the CLI; explicit
 comparisons and reports are custom Python helpers. Manual record/playback is
-skipped. The other scenario folders remain scaffolds.
+skipped. The agent-workflows folder remains a scaffold.
 
 ## Structure
 
@@ -60,6 +61,22 @@ Your agent supplies the reasoning model. The local CLI connection needs no
 Browser Use cloud API key. Follow the
 [setup and recording guide](test-cases/basic-test/README.md).
 
+## Run data-driven testing
+
+Prepare the same local browser connection for a data-driven session:
+
+```powershell
+powershell -NoProfile -File tools/browser-use/setup/start-session.ps1 -Demo data-driven
+```
+
+Paste [the data-driven prompt](prompts/data-driven.md) into the agent. It reads
+[the CSV](test-data/login-cases.csv), binds each row to browser inputs and
+expectations, and reports one observed result per row. The original dataset
+should give five passes; the optional
+[failure prompt](prompts/data-driven-fail.md) demonstrates a copied dataset
+with one deliberately wrong expectation. See the
+[data-driven guide](test-cases/data-driven/README.md) for setup and recording.
+
 ## Suggested learning sequence
 
 1. Define the example using the shared [demo scenarios](../demo-scenarios.md).
@@ -74,7 +91,13 @@ See the [application requirements](../../eshop-sut/README.md) and
 [application setup guide](../../eshop-sut/setup_guide.md) when preparing demos.
 
 
-## Demonstration video
-[Demo Browser Use installation](https://youtu.be/5zfyfkAiPEw)
+## Demonstration videos
+
+| Topic | Video |
+| --- | --- |
+| Installation | [Demo Browser Use installation](https://youtu.be/5zfyfkAiPEw) |
+| Record and playback | None |
+| Checkpoints/assertions | [Browser Use checkpoints/assertions](https://youtu.be/pb858hoK9Q8) |
+| Data-driven | [Browser Use data-driven testing](https://youtu.be/YqiCXjU28Lw) |
 
 &nbsp;
