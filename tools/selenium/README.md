@@ -2,7 +2,8 @@
 
 This folder will demonstrate Selenium against the repository's e-shop application.
 It follows the existing `tools/playwrite/` layout, with dedicated folders for page
-objects and test data. This is a scaffold; runnable examples will be added later.
+objects and test data. A runnable [CSV data-driven login demo](test-cases/data-driven/README.md)
+is available; the other scenario folders are scaffolds.
 
 ## Structure
 
@@ -37,6 +38,19 @@ selenium/
 | `test-summary/` | Recorded results, reports, screenshots, and observations from demo runs. |
 
 Empty directories contain `.gitkeep` files so Git preserves the structure.
+
+## Run the data-driven demo
+
+Keep the EShop backend and frontend running, then follow the
+[data-driven setup and recording guide](test-cases/data-driven/README.md).
+On a prepared Windows machine, run from the repository root:
+
+```powershell
+powershell -NoProfile -File tools/selenium/test-run/data-driven.ps1
+```
+
+This uses Selenium WebDriver, pytest, and an external CSV to test five login
+cases, with per-row HTML/JUnit results and screenshots when a test fails.
 
 ## Suggested learning sequence
 
