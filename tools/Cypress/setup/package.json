@@ -1,0 +1,12 @@
+{
+  "name": "eshop-cypress-basic-test",
+  "private": true,
+  "scripts": {
+    "test": "cypress run --config-file cypress.config.js",
+    "test:checkpoint:pass": "cypress run --config-file cypress.config.js --spec ../test-cases/Checkpoint-Assertions/Test.cy.js",
+    "test:checkpoint:fail": "cypress run --config-file cypress.config.js --spec ../test-cases/Checkpoint-Assertions/Test.cy.js --env runIntentionalFailure=true"
+  },
+  "dependencies": {
+    "cypress": "^16.2.0"
+  }
+}

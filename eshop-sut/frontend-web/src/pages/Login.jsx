@@ -27,6 +27,9 @@ export default function Login() {
         <div>
           <label className="block text-gray-700 mb-2">Username</label>
           <input
+            id="email"
+            name="email"
+            data-cy="email"
             type="text"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -37,6 +40,9 @@ export default function Login() {
         <div>
           <label className="block text-gray-700 mb-2">Mật khẩu</label>
           <input
+            id="password"
+            name="password"
+            data-cy="password"
             type="text"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -45,7 +51,7 @@ export default function Login() {
           />
         </div>
 
-            
+
         <div className="text-right text-sm -mt-2">
           <a href="/forgot-password" className="text-blue-500 hover:underline">Quên mật khẩu?</a>
         </div>
