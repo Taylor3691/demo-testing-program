@@ -1,0 +1,6 @@
+caseId,email,password,expectedResult,note
+L01,test@eshop.com,Test1234!,PASS,Đăng nhập hợp lệ chuyển về /
+L02,test@eshop.com,SaiPassword999!,FAIL,Sai mật khẩu lần 1 ở lại /login
+L03,,Test1234!,FAIL_EMPTY,Để trống email chặn bởi HTML5 form validation
+L04,notfound@eshop.com,Test1234!,FAIL,Tài khoản không tồn tại hiển thị lỗi
+

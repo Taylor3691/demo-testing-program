@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "workspaceId": "ws-eshop-testing-demo",
+  "applicationId": "app-eshop-web",
+  "defaultEnvironmentId": "env-local-sut",
+  "apiBaseUrl": "https://api.mabl.com",
+  "cli": {
+    "defaultBrowser": "chrome",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  }
+}
+

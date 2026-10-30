@@ -1,0 +1,16 @@
+{
+  "environments": [
+    {
+      "id": "env-local-sut",
+      "name": "Local EShop Environment",
+      "webUrl": "http://localhost:5173",
+      "apiUrl": "http://localhost:3000",
+      "variables": {
+        "user_email": "test@eshop.com",
+        "user_password": "Test1234!",
+        "standard_timeout": 10000
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,15 @@
+{
+  "id": "tc-mabl-complex-validation",
+  "name": "Task 2: Data-Driven Negative Validation & Account Lockout",
+  "description": "Kiểm thử đầu vào tiêu cực (L01-L04), cơ chế khóa tài khoản FR-02 và mã giảm giá FR-09",
+  "data_binding": {
+    "login_dataset": "login-validation.csv",
+    "coupon_dataset": "coupon-validation.csv"
+  },
+  "assertions": [
+    { "target": "login_negative", "expected": "Form validation blocks empty email or displays error message" },
+    { "target": "account_lockout_fr02", "expected": "Lock after 3 failures for 30 seconds", "actual_bug": "Locks after 2 failures for 180 seconds" },
+    { "target": "coupon_save10_fr09", "expected": "Discount 10%", "actual_bug": "Calculation formula bug spikes total to 60,000,000 VND" }
+  ]
+}
+

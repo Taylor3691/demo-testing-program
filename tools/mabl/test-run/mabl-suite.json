@@ -1,0 +1,15 @@
+{
+  "id": "suite-eshop-automation",
+  "name": "EShop Complete Automation Suite",
+  "description": "Gom nhóm toàn bộ test case cơ bản (Task 1) và phức tạp (Task 2) của mabl",
+  "test_case_ids": [
+    "tc-mabl-verify-pass",
+    "tc-mabl-trainer-record",
+    "tc-mabl-datadriven-login",
+    "tc-mabl-genai-test",
+    "tc-mabl-complex-e2e-checkout",
+    "tc-mabl-complex-validation",
+    "tc-mabl-complex-cart-integrity"
+  ]
+}
+

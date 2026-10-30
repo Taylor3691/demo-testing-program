@@ -1,0 +1,53 @@
+{
+  "id": "tc-mabl-datadriven-login",
+  "name": "Data-Driven Login Testing (mabl DataTable)",
+  "description": "Kịch bản kiểm thử điều khiển bằng dữ liệu lặp lại qua các hàng của DataTable 'login-datatable.csv'",
+  "datatable_id": "dt-login-cases",
+  "parameters": ["email", "password", "expected_result", "expected_message"],
+  "steps": [
+    {
+      "step_number": 1,
+      "action": "navigate",
+      "target": "http://localhost:5173/login"
+    },
+    {
+      "step_number": 2,
+      "action": "fill",
+      "locator": "input[type='email'], input[placeholder='Username']",
+      "value": "{{email}}"
+    },
+    {
+      "step_number": 3,
+      "action": "fill",
+      "locator": "input[type='password']",
+      "value": "{{password}}"
+    },
+    {
+      "step_number": 4,
+      "action": "click",
+      "locator": "button:has-text('Sign In')"
+    },
+    {
+      "step_number": 5,
+      "action": "conditional_assertion",
+      "condition": "{{expected_result}} == 'PASS'",
+      "then": [
+        {
+          "action": "assert_element_visible",
+          "locator": "header a[href='/profile']"
+        },
+        {
+          "action": "click",
+          "locator": "header button:has-text('Thoát')"
+        }
+      ],
+      "else": [
+        {
+          "action": "assert_url_contains",
+          "value": "/login"
+        }
+      ]
+    }
+  ]
+}
+

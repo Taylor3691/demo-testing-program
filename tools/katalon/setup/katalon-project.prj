@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+   <description>Katalon Studio Automation Project for EShop Testing</description>
+   <name>katalon-eshop-testing</name>
+   <tag></tag>
+   <UUID>d4e891b2-1111-49fa-9cb2-9876543210ab</UUID>
+   <migratedVersion>5.9.0</migratedVersion>
+   <pageLoadTimeout>15</pageLoadTimeout>
+   <projectFileLocation>d:\Projects\demo-testing-program\tools\katalon\setup\katalon-project.prj</projectFileLocation>
+   <sourceContent>
+      <sourceFolderList>
+         <sourceFolderUrl>Include/scripts/groovy</sourceFolderUrl>
+      </sourceFolderList>
+      <systemFolderList>
+         <systemFolderUrl>Include/scripts/groovy</systemFolderUrl>
+         <systemFolderUrl>Include/features</systemFolderUrl>
+         <systemFolderUrl>Include/config</systemFolderUrl>
+      </systemFolderList>
+   </sourceContent>
+   <type>WEB</type>
+</Project>
+

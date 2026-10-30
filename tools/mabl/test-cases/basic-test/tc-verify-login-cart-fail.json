@@ -1,0 +1,61 @@
+{
+  "id": "tc-mabl-verify-fail",
+  "name": "TC02 - Verify URL Mismatch (Deliberate Assertions Fail)",
+  "description": "Kịch bản cố tình kiểm tra Expected URL sai (/inventory.html thay vì /cart) để chứng minh mabl Diagnostics, DOM Snapshot và Screenshot",
+  "app_id": "app-eshop-web",
+  "steps": [
+    {
+      "step_number": 1,
+      "action": "navigate",
+      "target": "http://localhost:5173"
+    },
+    {
+      "step_number": 2,
+      "action": "click",
+      "locator": "header a[href='/login']"
+    },
+    {
+      "step_number": 3,
+      "action": "fill",
+      "locator": "input[type='email'], input[placeholder='Username']",
+      "value": "test@eshop.com"
+    },
+    {
+      "step_number": 4,
+      "action": "fill",
+      "locator": "input[type='password']",
+      "value": "Test1234!"
+    },
+    {
+      "step_number": 5,
+      "action": "click",
+      "locator": "button:has-text('Sign In')"
+    },
+    {
+      "step_number": 6,
+      "action": "click",
+      "locator": "button:has-text('Thêm vào giỏ')"
+    },
+    {
+      "step_number": 7,
+      "action": "click",
+      "locator": "header a[href='/cart']"
+    },
+    {
+      "step_number": 8,
+      "action": "assert",
+      "assertion": {
+        "type": "url_equals",
+        "expected_value": "http://localhost:5173/inventory.html",
+        "description": "CỐ TÌNH ASSERTION SAI: URL thực tế là /cart nhưng mong muốn /inventory.html"
+      },
+      "failure_handling": {
+        "action": "capture_diagnostics",
+        "capture_screenshot": true,
+        "capture_dom_snapshot": true,
+        "capture_network_har": true
+      }
+    }
+  ]
+}
+

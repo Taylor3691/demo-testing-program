@@ -1,0 +1,12 @@
+{
+  "id": "tc-mabl-genai-test",
+  "name": "mabl GenAI Test Creation & Auto-healing Demo",
+  "natural_language_prompt": "Go to http://localhost:5173, navigate to login, sign in with email 'test@eshop.com' and password 'Test1234!', add the first product to cart, check the cart and logout.",
+  "ai_features": {
+    "gen_ai_prompt_translation": true,
+    "adaptive_auto_healing": true,
+    "visual_change_detection": true
+  },
+  "generated_flow_summary": "mabl GenAI tự động phân tích prompt, sinh ra chuỗi các action steps, tự động trích xuất các thuộc tính nhận diện đa chiều (multi-attribute locator model) cho từng phần tử trên trang EShop."
+}
+
