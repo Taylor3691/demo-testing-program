@@ -3182,8 +3182,8 @@ Mỗi công cụ kiểm thử được giao nhiệm vụ tự động hóa chu�
 | 3 | **Playwright** | [Xem Video](https://youtu.be/u15L_yxzcv8) | [Xem Video](https://youtu.be/EjBuXzOAlBI) | [Xem Video](https://youtu.be/yXdRM9kgGsU) | Đầy đủ 3 luồng |
 | 4 | **testRigor** | [Xem Video](https://youtu.be/_msyN7INYHQ) | [Xem Video](https://youtu.be/5sYYpmk_lOk) | [Xem Video](https://youtu.be/wi1Q09FtmWw) | Đầy đủ 3 luồng |
 | 5 | **Stagehand & Midscene** | — | — | — | [Xem Video EShop Flow](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) |
-| 6 | **Selenium** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | Triển khai với Selenium IDE & WebDriver |
-| 7 | **Browser Use** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | Triển khai theo kịch bản Agent Task |
+| 6 | **Selenium** | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | Đầy đủ 3 luồng (IDE & WebDriver) |
+| 7 | **Browser Use** | — | [Xem Video](https://youtu.be/pb858hoK9Q8) | [Xem Video](https://youtu.be/YqiCXjU28Lw) | Kịch bản Agent Task (Không có Record) |
 | 8 | **Katalon Studio** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | Web Recorder, Manual View & Data Files |
 | 9 | **mabl** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | mabl Trainer & DataTables |
 

@@ -76,14 +76,14 @@ Quy cách & Kịch bản thực hiện:
    - Tổng hợp luồng EShop (Record, Checkpoints, Data, AI): https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
 
 6. Selenium:
-   - Record & Playback (Selenium IDE): [Điền link tại đây]
-   - Checkpoints & Assertions: [Điền link tại đây]
-   - Data-Driven Testing: [Điền link tại đây]
+   - Record & Playback (Selenium IDE): https://youtu.be/0GxGxQp4OrY
+   - Checkpoints & Assertions: https://youtu.be/Fvep0A5g69U
+   - Data-Driven Testing: https://youtu.be/GKmPMkZSmpM
 
 7. Browser Use:
-   - Record & Playback (Agent Navigation & Execution): [Điền link tại đây]
-   - Checkpoints & Assertions: [Điền link tại đây]
-   - Data-Driven Testing / Batch Prompting: [Điền link tại đây]
+   - Record & Playback: Không hỗ trợ (None - Agent-based Execution)
+   - Checkpoints & Assertions: https://youtu.be/pb858hoK9Q8
+   - Data-Driven Testing / Batch Prompting: https://youtu.be/YqiCXjU28Lw
 
 8. Katalon Studio:
    - Record & Playback (Web Recorder): [Điền link tại đây]
