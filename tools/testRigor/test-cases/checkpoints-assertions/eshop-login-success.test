@@ -1,0 +1,9 @@
+# Test case: login thành công và xác minh UI/state, URL, title.
+open url "https://umbrella-dusk-poncho.ngrok-free.dev/login"
+click "Visit Site" if page contains "Visit Site"
+enter "test@eshop.com" into "Username"
+enter "Test1234!" into "Mật khẩu"
+click "Sign In"
+check that url is "https://umbrella-dusk-poncho.ngrok-free.dev/"
+check that page title contains "frontend-web"
+check that page contains "Chào, Test User" and stop test if fails

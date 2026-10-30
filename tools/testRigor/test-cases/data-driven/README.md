@@ -1,8 +1,7 @@
-# Kiểm thử theo dữ liệu
+# EShop login — Data-Driven Testing
 
-- `product-search.csv`: dataset CSV có cột `searchTerm`, `expectedProduct` và hai dòng sản phẩm.
-- `product-search.test`: một luồng tìm kiếm dùng các stored value từ dataset.
+- `eshop-login.csv`: năm bộ đăng nhập cho EShop SUT; header là `caseName`, `email`, `password`, `expectedText`. Có row biên username rỗng.
+- `eshop-login-data-driven.test`: steps dùng stored values. Liên kết data set với test case trong testRigor trước khi chạy.
+- Kịch bản quay: [`../../video-scripts/03-data-driven-testing.md`](../../video-scripts/03-data-driven-testing.md).
 
-Trong workspace testRigor, vào **Test Data → Data Sets**, tạo dataset, chọn **Rows → Add → Upload CSV**, tải `product-search.csv` lên, xác nhận hai cột trở thành biến, rồi liên kết dataset với test case. Mỗi dòng dữ liệu tạo một lượt chạy cho test case. Chạy test case và xem kết quả từng dòng trong workspace.
-
-Tài liệu testRigor: https://support.testrigor.com/support/solutions/articles/154000203957-how-to-do-data-driven-testing-in-testrigor-using-testrigor-ui-
+Tài khoản seed lấy từ `eshop-sut/backend/database.js`. EShop có thể khóa tài khoản sau nhiều lần đăng nhập sai; tránh chạy lặp nhiều row sai trên cùng user. Với cloud runner, đảm bảo frontend và API đều truy cập được từ runner.
