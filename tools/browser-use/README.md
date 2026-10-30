@@ -1,9 +1,12 @@
 # Browser Use demos
 
 This folder will demonstrate Browser Use against the repository's e-shop
-application. It follows the existing `tools/playwrite/` layout, with dedicated
-folders for prompts, test data, and agent workflows. This is a scaffold; runnable
-examples will be added later.
+application using the **Browser Use CLI**. A runnable
+[agent-driven checkpoints/assertions demo](test-cases/basic-test/README.md)
+is available. You prompt Codex or Claude; the agent inspects the page, chooses
+actions, and calls the CLI live. Browser control comes from the CLI; explicit
+comparisons and reports are custom Python helpers. Manual record/playback is
+skipped. The other scenario folders remain scaffolds.
 
 ## Structure
 
@@ -12,6 +15,7 @@ browser-use/
 |-- README.md
 |-- troubleshooting.md
 |-- setup/
+|-- agent-workspace/          # Observation/assertion helpers, no test flow
 |-- prompts/
 |-- test-data/
 |-- test-cases/
@@ -39,6 +43,23 @@ browser-use/
 
 Empty directories contain `.gitkeep` files so Git preserves the structure.
 
+## Run checkpoints/assertions
+
+Keep the EShop backend and frontend running. Prepare a dedicated local Chrome
+connection from the repository root:
+
+```powershell
+powershell -NoProfile -File tools/browser-use/setup/start-session.ps1
+```
+
+Then paste [the passing prompt](prompts/assertions-pass.md) into your coding
+agent, followed by [the intentional-failure prompt](prompts/assertions-fail.md).
+The setup command only prepares a connection. The agent chooses the browser
+actions after reading the current page; there is no fixed test-flow runner.
+Your agent supplies the reasoning model. The local CLI connection needs no
+Browser Use cloud API key. Follow the
+[setup and recording guide](test-cases/basic-test/README.md).
+
 ## Suggested learning sequence
 
 1. Define the example using the shared [demo scenarios](../demo-scenarios.md).
@@ -46,8 +67,8 @@ Empty directories contain `.gitkeep` files so Git preserves the structure.
 3. Start with `basic-test/`, then explore data-driven examples and agent workflows.
 4. Reuse instructions from `prompts/` and check outcomes against the scenario's
    expected results.
-5. Run examples through `test-run/`, capture findings in `test-summary/`, and add
-   measured observations to the shared [tool comparison](../comparison.md).
+5. Run the prompts with your coding agent and capture observed results and
+   evidence in `test-summary/`.
 
 See the [application requirements](../../eshop-sut/README.md) and
 [application setup guide](../../eshop-sut/setup_guide.md) when preparing demos.
