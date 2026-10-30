@@ -1,0 +1,6 @@
+[
+  { "id": "D01-valid", "email": "test@eshop.com", "password": "Test1234!", "expected": "success" },
+  { "id": "D02-wrong-password", "email": "test@eshop.com", "password": "Wrong123!", "expected": "error" },
+  { "id": "D03-empty-email", "email": "", "password": "Test1234!", "expected": "required-email" },
+  { "id": "D04-unknown-account", "email": "unknown-demo@eshop.com", "password": "Test1234!", "expected": "error" }
+]

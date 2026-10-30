@@ -8,3 +8,8 @@ blob-report/
 /tools/playwright/test-summary/html-report/
 /tools/playwright/video-demo-playwright.md
 /tools/testRigor/video-demo-testRigor.md
+
+.DS_Store
+
+.venv
+
