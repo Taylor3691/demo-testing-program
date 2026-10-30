@@ -1,0 +1,7 @@
+{
+  "baseUrl": "http://localhost:5173",
+  "apiUrl": "http://localhost:3000",
+  "dataSetCsv": "test-cases/data-driven/product-search.csv",
+  "columns": ["searchTerm", "expectedProduct"],
+  "rows": 2
+}

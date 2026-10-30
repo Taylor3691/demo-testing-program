@@ -1,0 +1,7 @@
+# EShop: thêm sản phẩm đầu tiên vào giỏ hàng
+# Trong testRigor, đặt Application URL thành URL frontend rồi nhập các bước sau.
+
+click "Thêm vào giỏ"
+click "Giỏ hàng"
+check that page contains "Giỏ hàng"
+check that page contains "Tổng tạm tính"

@@ -1,0 +1,12 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/playwright/tests/
+/playwright/package-lock.json
+/playwright/package.json
+/playwright/playwright.config.js
