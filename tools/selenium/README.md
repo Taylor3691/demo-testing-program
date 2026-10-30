@@ -2,8 +2,9 @@
 
 This folder will demonstrate Selenium against the repository's e-shop application.
 It follows the existing `tools/playwrite/` layout, with dedicated folders for page
-objects and test data. A runnable [CSV data-driven login demo](test-cases/data-driven/README.md)
-is available; the other scenario folders are scaffolds.
+objects and test data. Runnable [checkpoints/assertions](test-cases/basic-test/README.md)
+and [CSV data-driven login](test-cases/data-driven/README.md) demos are available.
+The record-and-playback folder is reserved for your Selenium IDE project.
 
 ## Structure
 
@@ -38,6 +39,22 @@ selenium/
 | `test-summary/` | Recorded results, reports, screenshots, and observations from demo runs. |
 
 Empty directories contain `.gitkeep` files so Git preserves the structure.
+
+## Run the checkpoints/assertions demo
+
+Use the same Python environment and running EShop servers as the data-driven
+demo. From the repository root, run:
+
+```powershell
+powershell -NoProfile -File tools/selenium/test-run/assertions.ps1
+powershell -NoProfile -File tools/selenium/test-run/assertions.ps1 -DemoFail
+```
+
+The first run should report three passes; the second should report two passes
+and one deliberate error-text assertion failure. See the
+[assertions guide](test-cases/basic-test/README.md) for checkpoints, recording
+steps, reports, and screenshots. Both Python demos share browser and evidence
+fixtures in `test-cases/conftest.py`.
 
 ## Run the data-driven demo
 
