@@ -2542,8 +2542,484 @@ flowchart LR
 
 # 5. AI supporting
 
+Trí tuệ nhân tạo đang được đưa vào công cụ kiểm thử web theo bốn hướng chính: **(1) đề xuất và sinh kịch bản** (Studio AI, lệnh ngôn ngữ tự nhiên, agent sinh test), **(2) giải thích nguyên nhân lỗi**, **(3) tóm tắt kết quả và ý định của test**, và **(4) kết nối ngữ cảnh kiểm thử với AI coding agent qua Model Context Protocol (MCP)**. Bên cạnh đó, cơ chế **self-healing** (tự phục hồi bộ định vị khi giao diện thay đổi) là tính năng AI xuất hiện ở hầu hết các nền tảng thương mại. Mức độ tích hợp giữa 10 công cụ rất khác nhau: có công cụ được thiết kế AI-native ngay từ kiến trúc gốc, có công cụ bổ sung AI lên trên framework truyền thống, và có công cụ hoàn toàn không có AI trong lõi.
 
-# 6. Tài liệu tham khảo
+Với mỗi công cụ, phần này trình bày theo cùng một cấu trúc gồm ba ý: (1) các tính năng AI hiện có, (2) AI đã thay đổi quy trình kiểm thử **từ A (trước khi có AI) sang B (khi có AI)** như thế nào, và (3) đánh giá tác động tích cực, tiêu cực cùng mức độ đáp ứng kỳ vọng. Mục 5.11 tổng hợp và so sánh chung cho cả 10 công cụ.
+
+| Công cụ | Mức tích hợp AI | Đề xuất / sinh test | Giải thích nguyên nhân lỗi | Tóm tắt | MCP | Self-healing |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cypress | Tích hợp sẵn (cần Cypress Cloud) | Có: `cy.prompt()`, Studio AI, UI Coverage Test Generation | Có: AI Error Summaries | Có: Test Intent Summaries | Có: Cloud MCP | Có: `cy.prompt()` suy luận lại khi phần tử thay đổi |
+| Puppeteer | Không có trong lõi | Không (dùng AI bên ngoài) | Không | Không | Không native; hệ sinh thái có Chrome DevTools MCP xây trên Puppeteer | Không |
+| Playwright | Tích hợp theo hướng agent | Có: Codegen, Test Agents (planner, generator) | Một phần: nút "Copy prompt" + trợ lý AI | Một phần (qua LLM bên ngoài) | Có: Playwright MCP | Có: Healer agent đề xuất bản vá |
+| TestRigor | AI-native | Có: sinh test case từ URL và mô tả | Một phần: bằng chứng ảnh/video từng bước | Không ghi nhận | Có | Có |
+| Stagehand | AI-native SDK | Có: `act()`, `observe()`, `extract()` | Không (log, metrics để người phân tích) | Không | Một phần: cung cấp công cụ cho agent, WebMCP | Có: self-heal, replay Action/cache |
+| Midscene | AI-native (thị giác) | Có: `aiAct()`, `aiTap()`, Playground | Không (HTML report để người xem) | Không | Không (đã ngừng MCP, chuyển sang Skills/CLI) | Có: định vị lại bằng ảnh, cache |
+| Selenium | Không có trong lõi | Không (Selenium IDE ghi thao tác, không dùng AI) | Không | Không | Chỉ có MCP server cộng đồng | Chỉ qua thư viện bên thứ ba (Healenium) |
+| Browser Use | AI-native agent | Có: giao task bằng ngôn ngữ tự nhiên | Một phần: agent ghi đánh giá từng bước | Một phần: kết quả cuối do agent tổng hợp | Có: chạy như MCP server | Gián tiếp: agent quan sát lại và đổi hướng |
+| Katalon Studio | Tích hợp sẵn (một phần trả phí) | Có: StudioAssist (Ask/Agent mode) | Có | Có: giải thích mã | Có: Built-in MCP Servers | Có |
+| mabl | AI-native | Có: Agentic / GenAI Test Creation | Có: Agent analysis | Có: AI Failure Summary | Có: mabl MCP Server | Có: Adaptive Auto-healing |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.1. Tổng quan mức độ tích hợp AI của 10 công cụ theo các nhóm tác vụ.</em></p>
+
+## 5.1 Cypress
+
+### 5.1.1 Các tính năng AI hiện có
+
+Cypress tích hợp AI vào ba giai đoạn chính: tạo test, hiểu test và phân tích lỗi [[23]](#cy-ref-23). `cy.prompt()` chuyển các bước ngôn ngữ tự nhiên thành Cypress command, hiển thị code đã sinh và có thể export thành test thông thường [[24]](#cy-ref-24). Studio AI hỗ trợ đề xuất selector hoặc assertion trong lúc xây dựng test. Error Summaries giải thích nguyên nhân có thể của test failure, còn Test Intent Summaries tóm tắt test đang xác minh điều gì. UI Coverage Test Generation hỗ trợ đề xuất test cho khoảng trống coverage. Cloud MCP cung cấp ngữ cảnh Cypress Cloud cho AI coding agent để phân tích sức khỏe và độ ổn định của test suite.
+
+Ngoài ra, `cy.prompt()` lưu lại ánh xạ giữa bước mô tả và phần tử đã tìm được; khi phần tử không còn khớp, lệnh gọi lại AI để suy luận lại theo ý định ban đầu của bước, tạo ra cơ chế tự phục hồi ở thời điểm chạy. Nhóm phát triển có thể chọn giữ `cy.prompt()` trong bộ test để tận dụng cơ chế này, hoặc export thành code Cypress tĩnh để chạy xác định trên CI [[25]](#cy-ref-25).
+
+### 5.1.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+| Trước khi có AI | Khi dùng AI của Cypress | Tác động và giới hạn |
+|---|---|---|
+| Tự tìm selector và viết từng command | `cy.prompt()` sinh query/action từ mô tả tự nhiên | Giảm thời gian viết bước UI nhưng vẫn phải review code |
+| Tự nghĩ assertion trong quá trình khám phá UI | Studio AI đề xuất assertion | Tăng tốc tạo test; đề xuất có thể chưa phản ánh đầy đủ nghiệp vụ |
+| Đọc stack trace và log thủ công | AI Error Summaries tóm tắt failure | Rút ngắn thời gian triage nhưng không thay thế điều tra kỹ thuật |
+| Đọc toàn bộ test để hiểu mục tiêu | Test Intent Summaries mô tả ý định | Hỗ trợ onboarding và review test |
+| Tự dò vùng UI chưa được test | UI Coverage Test Generation đề xuất test | Hỗ trợ lấp khoảng trống nhưng vẫn cần ưu tiên theo rủi ro |
+| Sao chép dữ liệu Cloud cho agent | Cloud MCP đưa ngữ cảnh trực tiếp cho agent | Phân tích thuận tiện hơn nhưng phụ thuộc Cloud và quyền truy cập |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.2. Sự thay đổi công đoạn kiểm thử khi dùng AI của Cypress.</em></p>
+
+### 5.1.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+Sự thay đổi quan trọng là cách tiếp cận từ **viết selector và command hoàn toàn thủ công** sang **mô tả ý định rồi kiểm tra code AI sinh ra**. AI tác động mạnh nhất đến UI/DOM, form, component và luồng E2E vì đây là những nơi cần tìm element và tạo assertion. Tuy nhiên, `cy.prompt()` hiện chỉ hỗ trợ E2E trên browser Chromium, tối ưu cho prompt tiếng Anh, yêu cầu Cypress Cloud và chưa hỗ trợ các bước API như `cy.request()` [[25]](#cy-ref-25). Vì vậy, AI đã giảm đáng kể công việc lặp lại nhưng chưa thay thế kiến thức về Cypress, nghiệp vụ và chiến lược kiểm thử.
+
+**Nhận định:**
+- **Tích cực:** Cypress là framework mã nguồn mở có bộ AI đầy đủ nhất trong nhóm khảo sát, phủ cả bốn tác vụ đề xuất, giải thích lỗi, tóm tắt và MCP; code do AI sinh vẫn minh bạch trong Command Log và có thể export.
+- **Tiêu cực:** Toàn bộ tính năng AI gắn với Cypress Cloud, làm tăng phụ thuộc vào dịch vụ trả phí; self-healing khi để `cy.prompt()` chạy ở runtime khiến test kém xác định hơn code tĩnh.
+- **Mức đáp ứng kỳ vọng:** Đạt tốt ở mục tiêu tăng tốc viết test và triage lỗi; chưa đạt ở phạm vi (chỉ E2E, Chromium, chưa hỗ trợ API testing).
+
+---
+
+## 5.2 Puppeteer
+
+### 5.2.1 Các tính năng AI hiện có
+
+Puppeteer hiện không có Studio AI, AI failure explanation, AI summary hoặc Cloud MCP native trong core; tài liệu chính thức không liệt kê AI như một tính năng tích hợp [[3]](#pptr-ref-3) [[4]](#pptr-ref-4). Vì vậy, AI chỉ tham gia khi nhóm dự án chủ động kết nối mô hình hoặc dịch vụ bên ngoài với test code và artifact của Puppeteer.
+
+AI bên ngoài có thể đề xuất selector, Page Object, test data và trường hợp biên hoặc tóm tắt console/network log. Puppeteer vẫn chịu trách nhiệm thực thi các thao tác xác định trên browser; kết quả do AI đề xuất cần được kiểm tra về độ ổn định, hallucination và nguy cơ lộ dữ liệu nhạy cảm.
+
+Đáng chú ý, dù lõi Puppeteer không có AI, Puppeteer lại đang trở thành **lớp thực thi bên dưới cho các công cụ AI**. Điển hình là Chrome DevTools MCP do đội ngũ Chrome của Google phát triển: máy chủ MCP này dùng Puppeteer và Chrome DevTools Protocol để cho AI coding agent mở trình duyệt, đọc console, phân tích network và ghi performance trace [[AI-4]](#ai-ref-4). Nói cách khác, vai trò của Puppeteer dịch chuyển từ "thư viện cho người viết script" sang "công cụ để agent điều khiển trình duyệt".
+
+### 5.2.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+| Công việc | Trước khi dùng AI | Khi kết hợp AI bên ngoài | Giới hạn |
+|---|---|---|---|
+| Sinh test | Viết kịch bản và code thủ công | Gợi ý test case hoặc skeleton Puppeteer từ requirement | Có thể sinh API/selector không tồn tại; cần review và chạy xác minh. |
+| Tìm selector | Đọc DOM và chọn CSS/XPath thủ công | Đề xuất `data-testid`, ARIA hoặc Locator từ HTML | Selector có thể không ổn định khi UI thay đổi. |
+| Sinh dữ liệu | Tự liệt kê happy path và boundary case | Mở rộng dữ liệu biên, negative case và tổ hợp đầu vào | Không tự biết ràng buộc nghiệp vụ nếu thiếu context. |
+| Phân tích lỗi | Đọc log, screenshot, network và trace riêng lẻ | Tóm tắt artifact và gợi ý nguyên nhân khả dĩ | Có nguy cơ hallucination và lộ dữ liệu nhạy cảm. |
+| Browser agent | Viết trước mọi bước điều khiển | AI lập kế hoạch, Puppeteer thực thi action cụ thể | Hành vi khó dự đoán hơn test xác định; cần giới hạn quyền và assertion. |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.3. Sự thay đổi công đoạn kiểm thử khi kết hợp Puppeteer với AI bên ngoài.</em></p>
+
+### 5.2.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+Sự thay đổi tích cực là AI giảm thời gian khởi tạo test, mở rộng ý tưởng test case và hỗ trợ triage lượng log lớn. Sự thay đổi tiêu cực là test dễ chứa selector yếu, assertion hời hợt hoặc kết luận không có bằng chứng nếu nhóm tin hoàn toàn vào mô hình. AI đạt kỳ vọng tốt nhất ở vai trò trợ lý đề xuất và tóm tắt; quyết định PASS/FAIL vẫn phải dựa trên assertion xác định và dữ liệu thực do Puppeteer thu thập.
+
+**Nhận định:**
+- **Tích cực:** Không bị khóa vào nhà cung cấp AI nào; nhóm tự chọn mô hình và mức độ can thiệp. API CDP cấp thấp giúp Puppeteer trở thành nền tảng tốt cho các agent và MCP server.
+- **Tiêu cực:** Mọi tích hợp AI đều phải tự xây dựng, tự bảo trì và tự kiểm soát rủi ro bảo mật dữ liệu; không có trải nghiệm AI "dùng ngay".
+- **Mức đáp ứng kỳ vọng:** Chưa đạt nếu kỳ vọng là AI tích hợp sẵn trong công cụ; đạt ở vai trò hạ tầng thực thi cho hệ sinh thái AI bên ngoài.
+
+---
+
+## 5.3 Playwright
+
+### 5.3.1 Các tính năng AI hiện có
+
+Hiện nay Playwright đang tích hợp và mở rộng khả năng hỗ trợ của AI cho các tác vụ:
+- **Studio AI / Codegen thông minh**: Công cụ ghi nhận thao tác của Playwright ứng dụng thuật toán suy luận để tự động lựa chọn các bộ định vị mang tính bền vững (ưu tiên role, label và test-id thay vì xpath cứng).
+- **Giải thích nguyên nhân lỗi từ Trace Log**: Khi kết hợp với các trợ lý AI lập trình (như GitHub Copilot qua VS Code Extension), hệ thống có khả năng đọc tệp Trace và console log để phân tích nguyên nhân gây lỗi bài test và gợi ý đoạn code khắc phục.
+- **Tích hợp thư viện AI bên thứ ba (ZeroStep AI, Playwright-AI)**: Cho phép viết kịch bản kết hợp ngôn ngữ tự nhiên, ví dụ `await ai('Click on the checkout button')`, trong đó mô hình LLM tự phân tích cây DOM để thực thi thao tác.
+
+Bổ sung các tính năng AI chính thức được Playwright phát hành gần đây:
+- **Nút "Copy prompt" (từ phiên bản 1.51)**: Trong HTML report, Trace Viewer và UI mode, mỗi lỗi có nút sao chép một prompt dựng sẵn gồm thông báo lỗi, đoạn code test và trạng thái trang, giúp dán ngay vào LLM để được giải thích nguyên nhân và gợi ý cách sửa. Tính năng có thể tắt bằng tùy chọn `noCopyPrompt` khi cần bảo vệ dữ liệu [[AI-1]](#ai-ref-1).
+- **Playwright MCP (`@playwright/mcp`)**: Máy chủ MCP chính thức của Microsoft, cho phép AI coding agent điều khiển trình duyệt dựa trên **accessibility snapshot** (cây ngữ nghĩa có mã tham chiếu cho từng phần tử) thay vì ảnh chụp màn hình, nên không bắt buộc dùng mô hình thị giác và tốn ít token hơn [[AI-3]](#ai-ref-3).
+- **Playwright Test Agents (từ phiên bản 1.56)**: Bộ ba agent gồm **planner** (khám phá ứng dụng và viết kế hoạch test dạng Markdown), **generator** (chuyển kế hoạch thành file `.spec.ts` chạy được) và **healer** (chạy test, phát hiện lỗi do locator hỏng và đề xuất bản vá). Các agent được khởi tạo bằng lệnh `npx playwright init-agents --loop=vscode|claude|opencode` [[AI-2]](#ai-ref-2).
+
+### 5.3.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+**Đánh giá sự chuyển dịch nhờ AI:**
+- *Từ A (Mô hình thủ công)*: Kỹ sư phải tự viết toàn bộ selector, liên tục bảo trì khi DOM thay đổi, tốn nhiều thời gian đọc log để tìm nguyên nhân test fail.
+- *Sang B (Mô hình AI hỗ trợ)*: AI hỗ trợ sinh mã khung, gợi ý locator tối ưu và giải thích nhanh lỗi thực thi.
+
+| Công đoạn | Trước khi có AI (A) | Khi có AI (B) | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Lập kế hoạch test | QA tự khám phá ứng dụng và viết test plan | Planner agent khám phá ứng dụng, sinh test plan Markdown | Tăng tốc giai đoạn đầu; kế hoạch cần QA duyệt theo rủi ro nghiệp vụ |
+| Viết script | Viết tay hoặc dùng Codegen ghi thao tác | Generator agent sinh `.spec.ts` từ kế hoạch, dùng locator ổn định | Code vẫn là Playwright chuẩn, dễ review; assertion có thể còn nông |
+| Phân tích lỗi | Mở trace, đọc stack trace và log thủ công | "Copy prompt" đóng gói ngữ cảnh lỗi cho LLM | Rút ngắn triage; prompt có thể chứa dữ liệu nhạy cảm của trang |
+| Bảo trì khi UI đổi | Sửa từng locator bị hỏng | Healer agent chạy lại, chẩn đoán và đề xuất patch | Giảm công bảo trì; bản vá là thay đổi code nên cần review như PR |
+| Kết nối với agent | Agent không có cách chuẩn để điều khiển trình duyệt | Playwright MCP cung cấp công cụ điều khiển qua accessibility snapshot | Xác định hơn so với định vị bằng ảnh; kém hiệu quả với Canvas/WebGL |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.4. Sự thay đổi công đoạn kiểm thử khi dùng AI của Playwright.</em></p>
+
+### 5.3.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+- *Kỳ vọng và giới hạn*: AI đã giúp giảm đáng kể thời gian viết test ban đầu, tuy nhiên ở cấp độ kiểm thử chuyên sâu cho doanh nghiệp, việc kiểm soát trực tiếp bằng mã nguồn TypeScript/Python vẫn là yếu tố quyết định để đảm bảo tính xác định và ổn định của hệ thống CI/CD.
+
+Điểm đặc biệt trong cách Playwright tích hợp AI là **AI chỉ tham gia ở giai đoạn tạo và bảo trì test, còn giai đoạn chạy test vẫn hoàn toàn xác định**. Kết quả đầu ra của planner, generator và healer đều là file Markdown hoặc code Playwright thông thường được commit vào repository, nên mỗi lần chạy CI không gọi mô hình, không phát sinh chi phí suy luận và không có yếu tố ngẫu nhiên. Đây là khác biệt lớn so với các công cụ self-healing ở runtime như testRigor hay mabl. Đổi lại, Playwright không tự giải thích lỗi trong báo cáo mà dựa vào trợ lý AI bên ngoài, và các Test Agents phụ thuộc vào môi trường coding agent mà nhóm đang dùng.
+
+**Nhận định:**
+- **Tích cực:** Mô hình "AI sinh code, code chạy xác định" giữ được độ ổn định của CI/CD; Playwright MCP đã trở thành một chuẩn phổ biến để agent điều khiển trình duyệt.
+- **Tiêu cực:** Phải có kỹ năng lập trình để review code AI sinh ra; tính năng giải thích lỗi và tóm tắt không có sẵn trong report mà phải qua LLM bên ngoài.
+- **Mức đáp ứng kỳ vọng:** Đạt tốt với đội ngũ kỹ sư muốn tăng tốc mà vẫn kiểm soát code; chưa phù hợp với QA không lập trình muốn tạo test hoàn toàn bằng ngôn ngữ tự nhiên.
+
+---
+
+## 5.4 TestRigor
+
+### 5.4.1 Các tính năng AI hiện có
+
+Là một nền tảng "AI-Native", testRigor tích hợp trí tuệ nhân tạo vào cốt lõi vận hành của toàn bộ hệ thống:
+- **Studio AI sinh kịch bản tự động**: Chỉ cần cung cấp URL trang web và mô tả tổng quan, AI sẽ tự động phân tích cấu trúc ứng dụng và tạo ra các test case mẫu hoàn chỉnh mà không cần con người viết tay.
+- **AI Computer Vision & OCR**: Phân tích và tương tác với các phần tử giao diện dựa trên hình ảnh thị giác thay vì bám vào mã nguồn HTML, giúp việc định vị không bị ảnh hưởng bởi thay đổi kỹ thuật bên dưới.
+- **Tự động phục hồi kịch bản (Self-Healing)**: Khi ứng dụng thay đổi layout, đổi màu sắc, nhãn nút bấm hoặc cấu trúc thẻ, AI tự động thích ứng và sửa đổi bộ định vị để bài test tiếp tục vượt qua thành công, giảm thiểu tối đa các cảnh báo lỗi giả.
+- **Hỗ trợ Cloud MCP (Model Context Protocol)**: testRigor là công cụ tiên phong hỗ trợ chuẩn giao thức MCP, cho phép các AI Coding Agents (như Claude Code, Antigravity) trực tiếp điều khiển, kích hoạt và quản lý các bài test trong quy trình phát triển phần mềm tự trị.
+
+### 5.4.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+**Đánh giá sự chuyển dịch nhờ AI:**
+- *Từ A (Kiểm thử bám vào DOM truyền thống)*: Phụ thuộc vào kỹ sư code, kịch bản liên tục đứt gãy khi dev sửa giao diện, mất 70% thời gian cho việc bảo trì kịch bản cũ.
+- *Sang B (Kiểm thử AI-driven bằng ngôn ngữ tự nhiên)*: Kịch bản được viết bằng tiếng Anh tự nhiên, AI tự suy luận và tự sửa chữa, mở rộng kiểm thử cho toàn bộ thành viên trong nhóm dự án.
+
+| Công đoạn | Trước khi có AI (A) | Khi có AI (B) | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Tạo test case | Kỹ sư automation viết code theo test case thủ công | AI sinh bộ test mẫu từ URL và mô tả ứng dụng | Tạo nhanh bộ test ban đầu; test sinh tự động thường chỉ phủ luồng phổ biến |
+| Người viết test | Chỉ người biết lập trình | BA, PM, manual QA viết bằng Plain English | Mở rộng người tham gia; câu lệnh mơ hồ có thể bị diễn giải sai |
+| Định vị phần tử | XPath/CSS gắn với cấu trúc DOM | Vision & OCR theo nội dung hiển thị và vị trí tương đối | Bền với refactor DOM; có thể nhầm khi nhiều phần tử giống nhau |
+| Bảo trì | Sửa script mỗi khi giao diện đổi | Self-healing tự điều chỉnh khi nhãn, layout thay đổi | Giảm lỗi giả; có nguy cơ che đi thay đổi UI mà test đáng lẽ phải báo |
+| Tích hợp quy trình | Chạy test qua CI và đọc kết quả thủ công | AI coding agent kích hoạt và quản lý test qua MCP | Gắn kiểm thử vào vòng lặp phát triển của agent; phụ thuộc nền tảng Cloud |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.5. Sự thay đổi công đoạn kiểm thử khi dùng AI của testRigor.</em></p>
+
+### 5.4.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+- *Kỳ vọng và giới hạn*: AI của testRigor đã giải quyết xuất sắc bài toán bảo trì và đơn giản hóa kịch bản, tuy nhiên độ trễ từng bước trên Cloud sẽ cao hơn so với mã nguồn chạy trực tiếp trên máy trạm, và chi phí bản quyền SaaS là yếu tố doanh nghiệp cần cân nhắc.
+
+Ngoài các giới hạn trên, cần lưu ý rằng khi AI đảm nhận cả việc định vị lẫn tự sửa kịch bản, người kiểm thử khó biết chính xác bài test đã thao tác trên phần tử nào nếu không xem lại ảnh chụp từng bước. Self-healing giúp giảm lỗi giả, nhưng nếu một nút quan trọng bị đổi nhãn sai do lỗi của lập trình viên, việc test vẫn PASS có thể bỏ sót lỗi thật. Ngoài ra, testRigor tập trung mạnh vào khâu tạo và duy trì test, còn khâu giải thích nguyên nhân lỗi chủ yếu dựa vào bằng chứng ảnh, video để con người tự phân tích, chưa có bản tóm tắt nguyên nhân bằng AI rõ ràng như Cypress hay mabl.
+
+**Nhận định:**
+- **Tích cực:** Thay đổi lớn nhất là ai cũng có thể viết test; chi phí bảo trì giảm rõ rệt nhờ định vị theo thị giác và self-healing.
+- **Tiêu cực:** Mất một phần khả năng kiểm soát chi tiết, phụ thuộc Cloud và chi phí SaaS, tốc độ thực thi chậm hơn script cục bộ.
+- **Mức đáp ứng kỳ vọng:** Đạt tốt ở mục tiêu giảm bảo trì và hạ rào cản kỹ thuật; còn hạn chế ở giải thích nguyên nhân lỗi và minh bạch quyết định của AI.
+
+---
+
+## 5.5 Stagehand
+
+### 5.5.1 Các tính năng AI hiện có
+
+Stagehand được thiết kế xoay quanh AI ngay từ đầu, nhưng tách bạch rõ phần việc của AI và phần việc của chương trình kiểm thử:
+- **Thực thi bằng ngôn ngữ tự nhiên (`act()`)**: Diễn giải một chỉ dẫn như "Click Áp dụng beside the coupon input" thành thao tác trên trang.
+- **Tìm kiếm và đề xuất hành động (`observe()`)**: Trả về danh sách Action kèm selector để chương trình kiểm tra trước khi thực hiện; đây là điểm giúp người viết test giữ quyền quyết định.
+- **Trích xuất dữ liệu theo schema (`extract()`)**: Đọc nội dung trang và ánh xạ vào cấu trúc Zod có kiểu dữ liệu rõ ràng.
+- **Self-heal, replay Action và cache**: Tái sử dụng Action đã lưu và suy luận lại khi selector không còn giải quyết được, giúp giảm số lần gọi mô hình.
+- **Kết nối agent qua MCP và WebMCP**: Cung cấp công cụ cho agent framework hoặc coding agent bên ngoài.
+
+Stagehand v4 bỏ `agent()` tích hợp. Người phát triển có thể viết script để gọi từng API hoặc kết nối công cụ với agent framework/coding agent qua tích hợp được tài liệu hỗ trợ. MCP trong trường hợp này là cách cung cấp công cụ cho agent bên ngoài; nó không tự bổ sung test oracle hoặc biến một phiên automation thành bài kiểm thử hoàn chỉnh.
+
+WebMCP là giao diện để website cung cấp công cụ cho chương trình gọi. Nó có thể giúp thực hiện một tác vụ theo cấu trúc, nhưng việc gọi công cụ của trang không xác nhận các nút và biểu mẫu của UI hoạt động đúng. Khả năng xem phiên, log và metrics hỗ trợ phân tích; không nên mô tả thành hệ thống tự tìm nguyên nhân gốc hoặc tự kết luận chất lượng ứng dụng.
+
+### 5.5.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+| Công đoạn | Automation truyền thống | Khi dùng AI của Stagehand | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Tìm mục tiêu | Người viết định nghĩa locator | `observe()` trả Action và selector theo mô tả | Giảm công tìm locator; chương trình phải chọn đúng kết quả. |
+| Thực thi thao tác | Click/fill trên mục tiêu đã biết | `act()` diễn giải chỉ dẫn hoặc chạy Action | Dễ viết bước tự nhiên; thành công thao tác chưa phải pass nghiệp vụ. |
+| Đọc dữ liệu | Chọn DOM và parse | `extract()` ánh xạ nội dung vào schema | Cấu trúc đầu ra rõ; nội dung vẫn cần đối chiếu. |
+| UI thay đổi | Sửa selector khi cần | Self-heal suy luận lại trong điều kiện hỗ trợ | Có thể giảm gián đoạn nhưng che một số thay đổi UI cần báo. |
+| Chạy lặp | Lặp lệnh xác định | Replay Action/cache có thể giảm suy luận | Cần theo dõi cache hit và tính phù hợp của Action đã lưu. |
+| Kiểm chứng kết quả | Assertion đã lập trình | AI thu thập dữ liệu, assertion xác định so với kỳ vọng | Quy tắc nghiệp vụ vẫn phải được người viết test định nghĩa. |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.6. Phần việc AI hỗ trợ và phần việc chương trình kiểm thử giữ lại (Stagehand).</em></p>
+
+`observe()` hữu ích khi muốn xem AI đã tìm gì trước khi thực hiện. Chẳng hạn, chương trình yêu cầu tìm ô mã giảm giá, kiểm tra tập Action, rồi dùng selector đã chọn để điền dữ liệu. Các bước ổn định như mở URL và so sánh tổng tiền tiếp tục dùng lệnh trực tiếp. Cách này làm rõ bước nào cần suy luận và bước nào có hành vi xác định.
+
+Replay Action và cache có thể giảm số lần gọi mô hình. Khi self-heal hoạt động, người kiểm thử cần xem lý do: nếu nút “Thanh toán” bắt buộc phải có nhưng AI tìm một đường khác để hoàn tất đơn, test có thể bỏ qua lỗi trải nghiệm.
+
+### 5.5.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+Stagehand cung cấp cách phối hợp AI với mã điều khiển browser, thuận lợi khi cần nhận diện trang có cấu trúc biến đổi. Mức tiết kiệm công sức cần đo trên cùng bộ test và cùng biến thể UI. Một lệnh ngắn vẫn có thể cần suy luận, phát sinh chi phí và trả kết quả không ổn định; số dòng script không phản ánh đầy đủ hiệu quả kiểm thử. Lần chạy EShop xác định đã kiểm tra cả UI và đơn hàng qua API, ghi nhận 5 assertion PASS và 2 FAIL. Chưa gọi mô hình nên chưa kết luận độ chính xác định vị hay chi phí AI thực tế.
+
+**Nhận định:**
+- **Tích cực:** Mô hình "AI tìm – chương trình quyết định" (`observe()` rồi mới thao tác) là cách kiểm soát rủi ro AI rõ ràng nhất trong nhóm SDK; cache và replay giúp hạn chế chi phí suy luận khi chạy lặp.
+- **Tiêu cực:** Không có giải thích lỗi hay tóm tắt kết quả bằng AI; Stagehand không phải test runner nên nhóm phải tự bổ sung assertion và tổ chức test; self-heal có thể che lỗi trải nghiệm.
+- **Mức đáp ứng kỳ vọng:** Đạt ở mục tiêu giảm công viết locator cho trang biến động; chưa có số liệu thực nghiệm về độ chính xác và chi phí AI trong phạm vi demo của nhóm.
+
+---
+
+## 5.6 Midscene
+
+### 5.6.1 Các tính năng AI hiện có
+
+Midscene đưa AI thị giác vào toàn bộ chu trình thao tác và kiểm tra giao diện:
+- **Lập kế hoạch nhiều bước (`aiAct()`)**: Agent quan sát ảnh chụp màn hình, lập kế hoạch và thực hiện chuỗi thao tác theo một mục tiêu mô tả bằng ngôn ngữ tự nhiên.
+- **Thao tác tức thời (`aiTap()`, `aiInput()`, `aiHover()`, `aiScroll()`...)**: AI chỉ cần định vị mục tiêu trên ảnh cho một hành động đã biết.
+- **Trích xuất và hỏi đáp giao diện (`aiQuery()`, `aiNumber()`, `aiBoolean()`, `aiAsk()`)**: Đọc dữ liệu hiển thị và trả về kết quả có cấu trúc.
+- **Assertion bằng ngôn ngữ tự nhiên (`aiAssert()`, `aiWaitFor()`)**: Kiểm tra điều kiện thị giác khó biểu đạt bằng DOM, ví dụ thông báo có bị modal che hay không.
+- **Quan sát liên tục (`startObserving()`)** và **cache kế hoạch/định vị**: Ghi chuỗi khung hình để truy vấn trạng thái thoáng qua và tái sử dụng kết quả suy luận phù hợp.
+
+Playground giúp thử prompt và xem khả năng tương tác/nhận diện trước khi đưa vào test. Skills và CLI cho phép coding agent bên ngoài điều khiển giao diện bằng Midscene. Custom Node trong Midscene Test giúp đưa thao tác nghiệp vụ do lập trình viên định nghĩa vào YAML. Các chức năng này hỗ trợ viết và thực thi test, không mặc định cung cấp hệ thống tự giải thích nguyên nhân gốc của mọi lỗi.
+
+Midscene hiện đã ngừng cung cấp MCP server; 1.9.8 là phiên bản cuối có MCP. Với phiên bản khảo sát 1.17.2, hướng tích hợp coding agent là Skills/CLI theo tài liệu hiện hành.
+
+### 5.6.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+| Công đoạn | Automation truyền thống | Khi dùng AI của Midscene | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Nhận diện mục tiêu | Người viết chọn locator | Mô hình định vị từ ảnh và mô tả | Giảm công viết bộ định vị; có thể nhận nhầm icon hoặc vùng giống nhau. |
+| Chọn bước tiếp theo | Script quy định chuỗi bước | `aiAct()` quan sát và lập kế hoạch lại | Linh hoạt với UI biến động; cần điều kiện dừng và phạm vi rõ. |
+| Đọc dữ liệu | Selector và quy tắc parse | Nhóm insight diễn giải nội dung UI | Hữu ích khi cấu trúc đổi; có rủi ro sai số, bỏ sót dòng. |
+| Kiểm tra giao diện | Assertion text/thuộc tính/snapshot | `aiAssert()` đánh giá điều kiện thị giác | Biểu đạt được yêu cầu theo cách người dùng thấy; kết luận có thể sai. |
+| Trạng thái thoáng qua | Chờ DOM hoặc bắt sự kiện | Ghi chuỗi khung hình rồi truy vấn | Có thể xem lại toast đã mất, nhưng phụ thuộc nhịp ghi. |
+| UI thay đổi | Sửa locator khi hợp đồng định vị đổi | Định vị lại bằng ảnh, cache phù hợp được tái dùng | Có thể giảm công sửa; cũng có thể bỏ qua thay đổi đáng lẽ test phải báo. |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.7. Phần việc chuyển từ quy tắc tường minh sang suy luận thị giác (Midscene).</em></p>
+
+Ví dụ, thông báo “thành công” có trong DOM nhưng bị modal che. Một assertion chỉ kiểm tra text chưa diễn đạt đủ yêu cầu người dùng phải nhìn thấy thông báo. Midscene có thể bổ sung kiểm tra thị giác về modal và vùng hiển thị. Số tiền vẫn cần phép so sánh chính xác; mô hình đọc đúng thông báo chưa chứng minh phép tính giảm giá đúng.
+
+### 5.6.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+Midscene đã có API thực hiện và kiểm tra UI theo mô tả tự nhiên. Cần chạy cùng bộ test trên UI gốc, UI đổi bố cục và UI cố ý chứa lỗi để xác định lợi ích thực tế. Một lời gọi `aiAct()` có thể gồm nhiều lượt quan sát và suy luận; số dòng code không đại diện cho thời gian hoặc chất lượng phát hiện lỗi. Lần chạy EShop xác định đã kiểm tra cả UI và đơn hàng qua API, ghi nhận 5 assertion PASS và 2 FAIL. Chưa gọi mô hình AI nên chưa kết luận độ chính xác định vị hoặc mức tiết kiệm chi phí AI.
+
+**Nhận định:**
+- **Tích cực:** Là công cụ duy nhất trong nhóm kiểm tra được "những gì người dùng thực sự nhìn thấy", kể cả nội dung Canvas không có phần tử DOM; HTML report trực quan giúp xem lại từng bước AI đã làm.
+- **Tiêu cực:** Kết quả phụ thuộc chất lượng mô hình thị giác và độ rõ của ảnh; `aiAssert()` có thể kết luận sai nên không thể thay thế phép so sánh số liệu chính xác; việc ngừng MCP cho thấy hướng tích hợp agent còn đang thay đổi.
+- **Mức đáp ứng kỳ vọng:** Đạt ở khả năng biểu đạt yêu cầu kiểm thử theo góc nhìn người dùng; chưa đủ độ tin cậy để AI tự quyết định PASS/FAIL với các kiểm tra nghiệp vụ quan trọng.
+
+---
+
+## 5.7 Selenium
+
+### 5.7.1 Các tính năng AI hiện có
+
+Selenium **không tích hợp AI trong lõi**. WebDriver, Selenium Grid và Selenium IDE đều hoạt động theo cơ chế xác định: người kiểm thử viết hoặc ghi lại thao tác, chọn locator và tự viết assertion. Selenium IDE có chức năng ghi thao tác (record & playback) và lưu nhiều locator dự phòng cho một phần tử, nhưng đây là quy tắc cố định, không phải suy luận bằng mô hình AI. Bảng tổng kết trong báo cáo Selenium của nhóm cũng ghi nhận khả năng tích hợp AI của Selenium là "không có sẵn nhưng có thể tích hợp".
+
+Tuy vậy, nhờ hệ sinh thái lớn và lâu đời, AI có thể được bổ sung vào Selenium thông qua các thành phần bên ngoài:
+- **Self-healing qua thư viện bên thứ ba (Healenium)**: Healenium bọc WebDriver thành `SelfHealingDriver`, lưu thông tin phần tử ở các lần chạy thành công; khi locator không còn tìm thấy phần tử, thuật toán so sánh cây DOM chấm điểm các ứng viên trên trang hiện tại, chọn locator thay thế để test tiếp tục và ghi lại báo cáo kèm ảnh chụp [[AI-5]](#ai-ref-5).
+- **Trợ lý AI lập trình (GitHub Copilot, ChatGPT, Gemini...)**: Sinh Page Object, locator, dữ liệu kiểm thử hoặc giải thích stack trace `NoSuchElementException`, `TimeoutException` từ log.
+- **MCP server cộng đồng cho Selenium**: Một số dự án mã nguồn mở bọc WebDriver thành công cụ MCP để AI agent mở trình duyệt, tìm phần tử và thao tác; đây không phải sản phẩm chính thức của dự án Selenium.
+- **WebDriver BiDi**: Giao thức hai chiều của Selenium 4 cho phép nhận sự kiện console, lỗi JavaScript và network theo thời gian thực [[AI-6]](#ai-ref-6). Bản thân BiDi không phải AI, nhưng cung cấp dữ liệu phong phú hơn để các công cụ AI phân tích lỗi.
+- **Browser Use như một hướng thay thế**: Với các tác vụ cần AI tự ra quyết định, nhóm có thể dùng Browser Use (mục 5.8) thay vì cố gắng đưa AI vào Selenium.
+
+### 5.7.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+- *Từ A (Selenium thuần)*: Kỹ sư tự chọn locator, tự viết wait và assertion; mỗi lần giao diện thay đổi, hàng loạt test báo `NoSuchElementException` và phải sửa thủ công; khi test fail, kỹ sư tự đọc log, screenshot để tìm nguyên nhân.
+- *Sang B (Selenium kết hợp AI bên ngoài)*: Trợ lý AI sinh khung Page Object và locator, Healenium tự thay locator hỏng trong lúc chạy, LLM hỗ trợ đọc log và giải thích lỗi; tuy nhiên mọi thành phần AI đều do nhóm tự lắp ghép.
+
+| Công đoạn | Trước khi có AI (A) | Khi kết hợp AI (B) | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Viết script | Viết tay toàn bộ code WebDriver | Trợ lý AI sinh Page Object, locator, test data | Giảm thời gian khởi tạo; code sinh ra có thể dùng API cũ hoặc locator yếu |
+| Bảo trì locator | Sửa thủ công khi DOM thay đổi | Healenium chọn locator thay thế trong lúc chạy | Giảm test đỏ do thay đổi nhỏ; cần thêm backend lưu trữ và review báo cáo healing |
+| Phân tích lỗi | Đọc stack trace, screenshot thủ công | LLM tóm tắt log và gợi ý nguyên nhân | Rút ngắn triage; có thể suy đoán sai nếu thiếu ngữ cảnh ứng dụng |
+| Kết nối agent | Không có | MCP server cộng đồng cho agent điều khiển WebDriver | Mở rộng khả năng; độ trưởng thành và bảo mật phụ thuộc từng dự án |
+| Kiểm thử thăm dò | Phải viết trước mọi bước | Chuyển sang công cụ agent như Browser Use | Linh hoạt hơn nhưng không còn là Selenium thuần |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.8. Sự thay đổi công đoạn kiểm thử khi kết hợp Selenium với AI bên ngoài.</em></p>
+
+### 5.7.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+Với Selenium, AI chưa làm thay đổi bản chất công cụ mà chỉ **bổ sung các lớp hỗ trợ xung quanh**. Đây vừa là điểm yếu vừa là điểm mạnh. Điểm yếu là Selenium tụt lại so với Cypress, Playwright hay Katalon về trải nghiệm AI tích hợp sẵn: không có Studio AI, không có giải thích lỗi trong báo cáo, không có MCP chính thức. Điểm mạnh là cơ chế thực thi hoàn toàn xác định của WebDriver được giữ nguyên, phù hợp với regression và data-driven testing cần kết quả lặp lại chính xác qua hàng nghìn lần chạy. Self-healing kiểu Healenium cũng cần được dùng thận trọng: nếu không review báo cáo healing, test có thể PASS trên một phần tử khác với ý định ban đầu.
+
+**Nhận định:**
+- **Tích cực:** Giữ tính xác định và khả năng kiểm soát tuyệt đối; hệ sinh thái mở cho phép chọn bất kỳ giải pháp AI nào mà không bị khóa vào nhà cung cấp.
+- **Tiêu cực:** Không có AI tích hợp sẵn; mọi lợi ích từ AI đều đòi hỏi công sức tích hợp, bảo trì và đánh giá bảo mật riêng.
+- **Mức đáp ứng kỳ vọng:** Chưa đạt nếu kỳ vọng AI hỗ trợ ngay trong công cụ; đạt ở vai trò nền tảng ổn định để ghép thêm các lớp AI khi cần.
+
+---
+
+## 5.8 Browser Use
+
+### 5.8.1 Các tính năng AI hiện có
+
+Điểm đổi mới nổi bật của **Browser Use** so với các công cụ kiểm thử truyền thống như Selenium nằm ở việc **tích hợp trí tuệ nhân tạo (AI) trực tiếp vào quá trình điều khiển trình duyệt**. Trong khi Selenium hoạt động theo cơ chế *Script-based*, yêu cầu người kiểm thử xây dựng trước các kịch bản với thao tác, bộ định vị phần tử (Locator) và điều kiện kiểm tra cụ thể, Browser Use áp dụng cơ chế *Agent-based*, cho phép người dùng mô tả mục tiêu kiểm thử bằng ngôn ngữ tự nhiên. Thay vì chỉ thực hiện tuần tự các lệnh được lập trình sẵn, AI Agent có thể tự xác định những hành động cần thiết để hoàn thành mục tiêu.
+
+Về mặt kỹ thuật, Browser Use tích hợp **mô hình ngôn ngữ lớn (LLM) làm thành phần xử lý và ra quyết định trung tâm của AI Agent**. Công cụ kết nối LLM với trình duyệt thông qua một lớp điều khiển, cung cấp cho mô hình thông tin về trạng thái trang web, các phần tử có thể tương tác, nội dung trang và ảnh chụp màn hình khi cần thiết. Dựa trên thông tin này cùng với mục tiêu ban đầu, LLM phân tích tình huống và lựa chọn hành động phù hợp như nhấp chuột, nhập dữ liệu hoặc điều hướng trang. Browser Use sau đó thực thi hành động trên trình duyệt, thu thập kết quả và tiếp tục cung cấp trạng thái mới cho LLM. Quá trình **Quan sát – Phân tích – Hành động (Observe – Reason – Act)** được lặp lại cho đến khi Agent hoàn thành tác vụ hoặc đạt giới hạn thực thi. Nhờ kiến trúc này, Browser Use có thể kết hợp với nhiều mô hình AI khác nhau mà không phụ thuộc hoàn toàn vào một nhà cung cấp LLM cụ thể.
+
+Đối chiếu với các nhóm tác vụ AI của phần này, Browser Use hỗ trợ:
+- **Đề xuất và thực thi**: Giao task bằng ngôn ngữ tự nhiên; agent tự lập kế hoạch và thao tác, có thể mở rộng bằng custom tool do lập trình viên định nghĩa.
+- **Giải thích từng bước**: Ở mỗi bước, agent ghi lại đánh giá kết quả bước trước, bộ nhớ ngữ cảnh và mục tiêu kế tiếp trong lịch sử thực thi, giúp người kiểm thử hiểu vì sao agent chọn hành động đó. Đây là giải thích hành vi của agent, không phải phân tích nguyên nhân lỗi của ứng dụng.
+- **Tóm tắt**: Kết quả cuối cùng do agent tổng hợp và có thể ép theo định dạng đầu ra có cấu trúc.
+- **MCP**: Browser Use có thể chạy như một MCP server để các AI client (Claude Desktop, Cursor...) gọi công cụ điều khiển trình duyệt [[AI-7]](#ai-ref-7).
+
+### 5.8.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+Sự đổi mới quan trọng của cách tiếp cận này là **chuyển từ tự động hóa dựa trên kịch bản cố định sang tự động hóa dựa trên mục tiêu**. Khi giao diện ứng dụng thay đổi hoặc xuất hiện tình huống chưa được dự đoán trước, Agent có thể quan sát lại và điều chỉnh phương án thực hiện thay vì nhất thiết phải sửa đổi test script như trong các kịch bản truyền thống. Điều này giúp giảm công sức xây dựng và bảo trì kịch bản đối với một số tác vụ, đồng thời mở rộng khả năng ứng dụng trong **Exploratory Testing và End-to-End Testing**, nơi các bước thực hiện có thể phức tạp hoặc khó xác định hoàn toàn từ đầu.
+
+| Công đoạn | Trước khi có AI (A – Script-based) | Khi có AI (B – Agent-based) | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Đặc tả test | Viết từng bước, locator, wait | Mô tả mục tiêu bằng ngôn ngữ tự nhiên | Viết nhanh, dễ đọc; mục tiêu mơ hồ dẫn đến hành vi khó đoán |
+| Điều hướng | Đường đi cố định trong script | Agent tự chọn đường đi theo trạng thái trang | Thích ứng với UI thay đổi; mỗi lần chạy có thể đi đường khác nhau |
+| Xử lý tình huống bất ngờ | Test fail khi gặp popup, bước lạ | Agent quan sát lại và điều chỉnh | Giảm fail do môi trường; có thể "vượt qua" lỗi thật mà test nên báo |
+| Kiểm thử thăm dò | Phải có người thao tác thủ công | Agent tự khám phá theo mục tiêu | Mở rộng độ phủ thăm dò; kết luận cần con người xác minh |
+| Kiểm chứng | Assertion xác định | Agent tự đánh giá hoàn thành tác vụ | Không đủ tin cậy cho nghiệp vụ quan trọng; vẫn cần assertion độc lập |
+| Chi phí vận hành | Gần như bằng 0 khi chạy lại | Mỗi bước gọi LLM | Phát sinh chi phí token và độ trễ |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.9. Sự thay đổi công đoạn kiểm thử khi chuyển từ Script-based sang Agent-based (Browser Use).</em></p>
+
+### 5.8.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+Tuy nhiên, khả năng tự ra quyết định của AI cũng tạo ra những thách thức mới. Do phụ thuộc vào LLM, **kết quả thực thi có thể thiếu tính nhất quán và khó tái lập**, ngay cả khi sử dụng cùng một yêu cầu kiểm thử. Ngoài ra, việc liên tục trao đổi dữ liệu với mô hình có thể làm tăng thời gian xử lý, phát sinh chi phí và đặt ra yêu cầu bảo vệ dữ liệu khi sử dụng dịch vụ AI bên ngoài. Đặc biệt, Agent hoàn thành một tác vụ không đồng nghĩa với việc ứng dụng đã đáp ứng chính xác tất cả yêu cầu kiểm thử; những trường hợp cần độ tin cậy cao vẫn nên sử dụng các cơ chế xác minh độc lập như Assertions. Vì vậy, **Browser Use không đơn thuần thay thế Selenium mà mở ra một hướng tiếp cận bổ sung**, trong đó AI đảm nhận việc phân tích và điều phối hành động, còn các công cụ kiểm thử truyền thống tiếp tục có lợi thế về tính xác định, khả năng kiểm soát và độ ổn định.
+
+**Nhận định:**
+- **Tích cực:** Thay đổi mạnh nhất về tư duy trong nhóm khảo sát: từ "viết kịch bản" sang "giao mục tiêu"; rất phù hợp cho kiểm thử thăm dò và các luồng khó xác định trước.
+- **Tiêu cực:** Thiếu tính tái lập, phát sinh chi phí LLM, và agent có xu hướng tìm cách hoàn thành tác vụ nên có thể bỏ qua lỗi trải nghiệm; chưa có báo cáo kiểm thử chuyên dụng.
+- **Mức đáp ứng kỳ vọng:** Đạt ở khả năng tự động hóa linh hoạt bằng ngôn ngữ tự nhiên; chưa đạt kỳ vọng làm công cụ regression chính thức vì độ ổn định và khả năng kiểm chứng còn hạn chế.
+
+---
+
+## 5.9 Katalon Studio
+
+### 5.9.1 Các tính năng AI hiện có
+
+Katalon tích hợp sâu trí tuệ nhân tạo xuyên suốt vòng đời từ thiết kế kịch bản, thực thi tự phục hồi đến phân tích kết quả:
+- **Katalon AI Assistant / StudioAssist (Đề xuất & Sinh mã)**: Trợ lý AI tích hợp trực tiếp trong IDE với hai chế độ *Ask mode* và *Agent mode*, hỗ trợ chuyển đổi mô tả ngôn ngữ tự nhiên (comment) thành mã kịch bản Groovy sử dụng đúng các Custom Keyword và Test Object có sẵn trong dự án. Người dùng có thể dùng dịch vụ AI tích hợp của gói Enterprise hoặc kết nối API Key cá nhân (OpenAI, Azure OpenAI, Google Gemini, AWS Bedrock). [6]
+- **Giải thích kịch bản và chẩn đoán nguyên nhân lỗi**: StudioAssist có khả năng đọc đoạn mã Groovy phức tạp để sinh tài liệu tóm tắt cho thành viên mới, đồng thời phân tích stack trace trong Execution Log để giải thích nguyên nhân gốc rễ khiến bước kiểm thử thất bại và đề xuất hướng sửa mã.
+- **Tích hợp máy chủ MCP (Model Context Protocol)**: Các phiên bản Katalon Studio mới tích hợp sẵn **Katalon Built-in MCP Servers** (bao gồm endpoint tài liệu `https://mcp.katalon.com/mcp` và kết nối ngữ cảnh dự án), cho phép trợ lý AI truy vấn chính xác tài liệu chuẩn cũng như cấu trúc project hiện hành thay vì suy đoán hàm không tồn tại. [7]
+- **AI Self-healing & TrueTest**: Ở giai đoạn chạy, Self-healing tự động khôi phục các locator bị hỏng; ở cấp nền tảng doanh nghiệp, *Katalon TrueTest* còn ứng dụng AI phân tích hành vi người dùng thật trên production để tự động phát hiện luồng nghiệp vụ thiếu độ phủ và sinh kịch bản kiểm thử hồi quy.
+
+### 5.9.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+**Đánh giá sự chuyển dịch nhờ AI:**
+- *Từ A (Trước khi có AI)*: Manual QA bị giới hạn trong Manual View với các kịch bản tuyến tính đơn giản; khi cần xử lý điều kiện phức tạp phải nhờ lập trình viên viết Groovy, và mỗi đợt cập nhật giao diện lớn đều tốn hàng giờ rà soát lại hàng chục XPath bị lỗi trong Object Repository.
+- *Sang B (Khi có AI hỗ trợ)*: Tester có thể mô tả ý định kiểm thử bằng lời để StudioAssist sinh khung mã Groovy hoàn chỉnh, hiểu nhanh code cũ nhờ tính năng giải thích mã, và giảm đáng kể công sức sửa vỡ giao diện nhờ Self-healing.
+
+| Công đoạn | Trước khi có AI (A) | Khi có AI (B) | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Viết kịch bản phức tạp | Manual QA nhờ lập trình viên viết Groovy | StudioAssist sinh Groovy từ mô tả, dùng đúng Custom Keyword và Test Object của dự án | Hạ rào cản lập trình; code sinh ra vẫn cần người có kinh nghiệm review |
+| Hiểu kịch bản cũ | Đọc từng dòng Groovy | StudioAssist giải thích và tóm tắt đoạn mã | Rút ngắn thời gian onboarding thành viên mới |
+| Phân tích lỗi | Tự đọc stack trace trong Execution Log | AI giải thích nguyên nhân gốc và đề xuất hướng sửa | Triage nhanh hơn; chất lượng phụ thuộc mô hình LLM được cấu hình |
+| Tra cứu API | Tìm tài liệu thủ công, dễ dùng sai hàm | Built-in MCP cung cấp tài liệu và ngữ cảnh dự án chính xác cho AI | Giảm hiện tượng AI "bịa" hàm không tồn tại |
+| Bảo trì Object Repository | Rà soát XPath hỏng sau mỗi đợt đổi UI | Self-healing tự động dùng locator thay thế | Giảm công bảo trì; cần duyệt đề xuất để tránh khớp nhầm phần tử |
+| Xác định phạm vi test | QA tự suy đoán luồng người dùng quan trọng | TrueTest phân tích hành vi người dùng thật trên production | Độ phủ bám sát thực tế; chỉ có ở gói doanh nghiệp |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.10. Sự thay đổi công đoạn kiểm thử khi dùng AI của Katalon Studio.</em></p>
+
+### 5.9.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+- *Kỳ vọng và giới hạn*: AI trong Katalon đã đáp ứng tốt kỳ vọng tăng tốc viết script và giảm chi phí bảo trì định kỳ. Tuy nhiên, giới hạn hiện tại là các tính năng AI nâng cao (dịch vụ AI tích hợp sẵn, Self-healing không giới hạn, TrueTest) phụ thuộc vào bản quyền thương mại Enterprise hoặc yêu cầu tự cấp API Key LLM bên ngoài; đồng thời người kiểm thử vẫn bắt buộc phải kiểm duyệt lại các đề xuất *Self-healing* để tránh trường hợp hệ thống khớp nhầm sang một nút bấm khác có thuộc tính tương tự.
+
+Điểm đáng chú ý của Katalon là AI được dùng để **thu hẹp khoảng cách giữa hai nhóm người dùng** của công cụ: tester dùng Manual View và kỹ sư dùng Script View. Trước đây, khi kịch bản vượt quá khả năng của bảng từ khóa, tester phải chờ lập trình viên; nay StudioAssist đóng vai trò "người phiên dịch" từ ý định sang Groovy. Việc tích hợp Built-in MCP Servers cũng là một hướng đi hợp lý: thay vì để mô hình tự suy đoán API, AI được cung cấp tài liệu và ngữ cảnh dự án chuẩn, giúp giảm sai sót của code sinh ra. Tuy nhiên, với người dùng bản Free, phần lớn lợi ích AI chỉ có khi tự cấu hình API Key và tự chịu chi phí mô hình.
+
+**Nhận định:**
+- **Tích cực:** AI phủ đủ bốn nhóm tác vụ (đề xuất, giải thích lỗi, tóm tắt mã, MCP) và gắn chặt với ngữ cảnh dự án; self-healing giảm rõ công bảo trì Object Repository.
+- **Tiêu cực:** Tính năng AI mạnh nhất nằm sau bản quyền Enterprise; self-healing vẫn có nguy cơ khớp nhầm phần tử nếu không được duyệt.
+- **Mức đáp ứng kỳ vọng:** Đạt tốt ở mục tiêu giúp tester ít kinh nghiệm lập trình tạo kịch bản phức tạp; còn giới hạn về chi phí và sự phụ thuộc vào nhà cung cấp LLM.
+
+---
+
+## 5.10 mabl
+
+### 5.10.1 Các tính năng AI hiện có
+
+Là nền tảng định hướng AI-native ngay từ kiến trúc gốc, mabl ứng dụng AI xuyên suốt cả bốn giai đoạn tạo mới, kiểm định, tự sửa lỗi và phân tích kết quả:
+- **Agentic / GenAI Test Creation (Đề xuất & Sinh kịch bản từ ý định)**: Người dùng chỉ cần nhập mô tả luồng nghiệp vụ hoặc User Story bằng ngôn ngữ tự nhiên (ví dụ: *"Tạo bài kiểm thử hồi quy cho luồng thanh toán khách vãng lai..."*), tác nhân AI của mabl sẽ tự lập dàn ý kế hoạch, tương tác với ứng dụng để dựng thành chuỗi bước kiểm thử và Flow hoàn chỉnh cho tester tinh chỉnh lại. [5]
+- **GenAI Assertions (Kiểm định ngữ nghĩa & Thị giác)**: Cho phép viết điều kiện kiểm tra bằng câu văn tự nhiên để đánh giá nội dung văn bản động, bản dịch đa ngôn ngữ hoặc bố cục hình ảnh mà không cần viết biểu thức chính quy phức tạp.
+- **AI Failure Summary & Root Cause Agent Analysis (Giải thích và tóm tắt nguyên nhân lỗi)**: Khi một bài test thất bại, tác nhân phân tích của mabl tự động thu thập ảnh chụp các bước liên quan, console log, lịch sử các lần chạy gần nhất và định nghĩa bài test để viết bản tóm tắt **Agent analysis** chỉ rõ sự khác biệt *Expected vs actual*, phân loại lỗi mới phát sinh hay lỗi lặp lại (*New vs recurring*) và gợi ý cụ thể các bước khắc phục (*Next steps*).
+- **mabl MCP Server (Kết nối Cloud MCP)**: mabl cung cấp máy chủ Model Context Protocol cho phép lập trình viên ngay trong các IDE AI (như Cursor, Claude Code, VS Code Copilot) truy vấn trực tiếp kết quả chạy trên mabl Cloud, hỏi nguyên nhân bài test bị đỏ ở bản build mới nhất và kích hoạt chạy kiểm thử mà không cần rời khỏi trình soạn thảo mã. [6]
+
+<p align="center" style="text-align: center; margin: 16px 0; page-break-inside: avoid;">
+<img src="images/mabl/mabl_auto_healing.png" alt="Giao diện Agent analysis tự động giải thích nguyên nhân lỗi và gợi ý hướng sửa trên mabl" style="max-width: 100%; height: auto;" /><br/>
+<em>Hình 5.1: Tác nhân AI của mabl tự động đối chiếu bằng chứng, giải thích nguyên nhân bài test thất bại và đề xuất bước khắc phục cụ thể [5]</em>
+</p>
+
+### 5.10.2 AI thay đổi quy trình kiểm thử từ A sang B
+
+**Đánh giá sự chuyển dịch nhờ AI:**
+- *Từ A (Trước khi có AI / Low-code thế hệ cũ)*: Các công cụ Record & Playback cổ điển ghi lại selector cứng nên cực kỳ giòn, dễ gãy ngay sau vài thay đổi CSS nhỏ; khi bài test trên Cloud báo đỏ, kỹ sư vẫn phải tự mở từng tab screenshot, DOM và network log để đoán xem lỗi do ứng dụng thật hay do kịch bản lỗi thời.
+- *Sang B (Mô hình Agentic AI trên mabl)*: AI tham gia từ khâu dựng khung kịch bản ban đầu, tự động thích ứng khi UI thay đổi nhờ Adaptive Auto-healing và đóng vai trò "chuyên gia trực chiến" đọc toàn bộ log để tóm tắt ngay nguyên nhân gốc rễ kèm hướng xử lý.
+
+| Công đoạn | Trước khi có AI (A) | Khi có AI (B) | Tác động và giới hạn |
+| --- | --- | --- | --- |
+| Tạo test | Ghi thao tác bằng Trainer từng bước | Agent sinh kịch bản và Flow từ User Story | Tạo test nhanh hơn; kịch bản cần tester tinh chỉnh trước khi dùng |
+| Viết assertion | Biểu thức chính quy, so khớp text cứng | GenAI Assertions bằng câu văn tự nhiên | Kiểm tra được nội dung động, đa ngôn ngữ; kết quả mang tính xác suất |
+| Bảo trì | Sửa selector sau mỗi thay đổi CSS | Adaptive Auto-healing dùng nhiều thuộc tính để tìm lại phần tử | Giảm test đỏ giả; cần theo dõi lịch sử healing |
+| Phân tích lỗi | Tự mở screenshot, DOM, network log | Agent analysis tóm tắt Expected vs actual, New vs recurring, Next steps | Triage nhanh hơn đáng kể; vẫn cần người xác nhận trước khi chặn release |
+| Kết nối IDE | Chuyển qua lại giữa IDE và dashboard | mabl MCP Server đưa kết quả Cloud vào IDE AI | Lập trình viên xử lý lỗi ngay trong trình soạn thảo; phụ thuộc kết nối Cloud |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.11. Sự thay đổi công đoạn kiểm thử khi dùng AI của mabl.</em></p>
+
+### 5.10.3 Đánh giá mức độ đáp ứng kỳ vọng và giới hạn
+
+- *Kỳ vọng và giới hạn*: Hệ thống Auto-healing và AI Failure Summary của mabl đã hoạt động rất chín muồi trong môi trường sản xuất thực tế. Tuy vậy, tính năng sinh kịch bản và kiểm định bằng GenAI vẫn có độ trễ suy luận nhất định, phụ thuộc hoàn toàn vào kết nối đám mây (đặt ra yêu cầu đánh giá kỹ chính sách bảo mật dữ liệu với hệ thống ngân hàng/y tế khép kín) và như chính mabl khuyến cáo trên giao diện, kết quả do AI tạo sinh vẫn cần con người rà soát trước khi đưa vào cổng chặn phát hành chính thức.
+
+So với các công cụ khác, mabl là nền tảng mà AI can thiệp vào **nhiều công đoạn nhất**, đặc biệt ở khâu sau khi test thất bại. Trong khi phần lớn công cụ dừng lại ở việc cung cấp bằng chứng (ảnh, video, log) để con người tự phân tích, mabl dùng AI để đọc và tổng hợp chính những bằng chứng đó, phân biệt lỗi mới với lỗi lặp lại và đề xuất bước xử lý. Đây là sự dịch chuyển vai trò của kỹ sư QA từ "người đi tìm nguyên nhân" sang "người xác nhận kết luận của AI". Mặt trái là toàn bộ dữ liệu kiểm thử phải nằm trên mabl Cloud, và GenAI Assertions mang tính xác suất nên không phù hợp làm điều kiện duy nhất cho các kiểm tra số liệu chính xác.
+
+**Nhận định:**
+- **Tích cực:** AI phủ đầy đủ nhất cả bốn nhóm tác vụ; Agent analysis là tính năng giải thích lỗi trưởng thành nhất trong nhóm khảo sát.
+- **Tiêu cực:** Phụ thuộc hoàn toàn vào Cloud và bản quyền thương mại; GenAI Assertions và kịch bản sinh tự động vẫn có thể sai, cần con người rà soát.
+- **Mức đáp ứng kỳ vọng:** Đạt cao ở mục tiêu giảm bảo trì và rút ngắn thời gian phân tích lỗi; còn giới hạn với tổ chức có yêu cầu dữ liệu khép kín.
+
+---
+
+## 5.11 Tổng hợp và nhận xét chung
+
+### 5.11.1 Xu hướng chuyển dịch từ A sang B
+
+Qua khảo sát 10 công cụ, có thể thấy AI đang làm thay đổi kiểm thử web theo bốn hướng chung, tương ứng với bốn nhóm tác vụ đã nêu ở đầu phần:
+
+```mermaid
+flowchart LR
+    subgraph A["A - Trước khi có AI"]
+        A1["Tự tìm selector,<br/>viết từng lệnh"]
+        A2["Sửa locator thủ công<br/>khi UI thay đổi"]
+        A3["Đọc stack trace, log,<br/>screenshot để tìm lỗi"]
+        A4["Công cụ kiểm thử<br/>tách rời IDE và agent"]
+    end
+    subgraph B["B - Khi có AI"]
+        B1["Mô tả ý định,<br/>AI sinh lệnh / test"]
+        B2["Self-healing tự<br/>phục hồi bộ định vị"]
+        B3["AI giải thích và<br/>tóm tắt nguyên nhân lỗi"]
+        B4["MCP kết nối kiểm thử<br/>với AI coding agent"]
+    end
+    A1 --> B1
+    A2 --> B2
+    A3 --> B3
+    A4 --> B4
+    B1 --> R["Con người vẫn định nghĩa<br/>oracle, review và quyết định PASS/FAIL"]
+    B2 --> R
+    B3 --> R
+    B4 --> R
+```
+
+<p align="center" style="text-align: center;"><em>Hình 5.2. Bốn hướng chuyển dịch chính khi AI được tích hợp vào công cụ kiểm thử web.</em></p>
+
+- **Từ viết selector sang mô tả ý định:** Cypress (`cy.prompt()`), testRigor, Stagehand, Midscene, Browser Use, Katalon (StudioAssist) và mabl đều cho phép mô tả bước kiểm thử bằng ngôn ngữ tự nhiên. Khác biệt nằm ở việc AI chỉ sinh code rồi rút lui (Playwright Test Agents, export của `cy.prompt()`, StudioAssist) hay tham gia trực tiếp ở mỗi lần chạy (testRigor, Midscene, Browser Use, mabl).
+- **Từ sửa locator thủ công sang self-healing:** Đây là tính năng có giá trị thực tế rõ nhất, xuất hiện ở hầu hết công cụ thương mại. Tuy nhiên, mọi báo cáo đều chỉ ra cùng một rủi ro: self-healing có thể che đi thay đổi giao diện mà test đáng lẽ phải báo lỗi.
+- **Từ đọc log thủ công sang AI giải thích lỗi:** Chỉ một số công cụ có tính năng này tích hợp sẵn (Cypress, Katalon, mabl); Playwright đi theo hướng chuẩn bị sẵn ngữ cảnh ("Copy prompt") cho LLM bên ngoài; các SDK như Stagehand, Midscene và framework như Selenium, Puppeteer để việc này cho con người.
+- **Từ công cụ đơn lẻ sang hệ sinh thái agent qua MCP:** Cypress, Playwright, testRigor, Katalon, mabl và Browser Use đều có MCP. Điều này cho thấy công cụ kiểm thử đang trở thành "công cụ của agent" chứ không chỉ là công cụ của con người. Ngược lại, Midscene đã ngừng MCP để chuyển sang Skills/CLI, cho thấy chuẩn tích hợp này vẫn đang tiếp tục thay đổi.
+
+### 5.11.2 Bảng tổng hợp đánh giá
+
+| Công cụ | Nhóm tích hợp | Thay đổi chính từ A sang B | Tích cực | Tiêu cực | Mức đáp ứng kỳ vọng |
+| --- | --- | --- | --- | --- | --- |
+| Cypress | AI tích hợp vào framework | Viết command thủ công → mô tả ý định, AI tóm tắt lỗi | Bộ AI đầy đủ, code minh bạch, export được | Phụ thuộc Cypress Cloud; chỉ E2E, Chromium | Đạt phần lớn |
+| Puppeteer | Không có AI trong lõi | Không đổi trong lõi; trở thành nền cho MCP/agent | Không khóa nhà cung cấp; nền tảng cho agent | Phải tự tích hợp toàn bộ | Chưa đạt (trong công cụ) |
+| Playwright | AI tích hợp vào framework | Viết tay → agent lập kế hoạch, sinh và vá test | AI sinh code, CI vẫn xác định; MCP phổ biến | Cần kỹ năng lập trình; giải thích lỗi qua LLM ngoài | Đạt phần lớn |
+| TestRigor | AI-native | Code bám DOM → Plain English, vision, self-healing | Ai cũng viết được test; giảm mạnh bảo trì | Phụ thuộc Cloud, chi phí SaaS, chậm hơn | Đạt phần lớn |
+| Stagehand | AI-native SDK | Locator → `observe()`/`act()`/`extract()` | AI tìm, chương trình quyết định; có cache | Không giải thích lỗi; cần tự dựng test runner | Đạt một phần |
+| Midscene | AI-native (thị giác) | Locator DOM → định vị và kiểm tra bằng ảnh | Kiểm tra đúng góc nhìn người dùng, cả Canvas | Phụ thuộc chất lượng mô hình; đã bỏ MCP | Đạt một phần |
+| Selenium | Không có AI trong lõi | Không đổi trong lõi; AI qua Healenium, Copilot | Xác định, ổn định, hệ sinh thái mở | Không có AI tích hợp sẵn | Chưa đạt (trong công cụ) |
+| Browser Use | AI-native agent | Kịch bản cố định → giao mục tiêu cho agent | Linh hoạt, mạnh cho kiểm thử thăm dò | Khó tái lập, tốn chi phí LLM | Đạt một phần |
+| Katalon Studio | AI tích hợp vào nền tảng | Manual View giới hạn → StudioAssist sinh Groovy, self-healing | Hạ rào cản lập trình; MCP gắn ngữ cảnh dự án | Tính năng mạnh cần Enterprise | Đạt phần lớn |
+| mabl | AI-native | Record & Playback giòn → agent tạo, tự sửa, tự phân tích lỗi | Giải thích lỗi trưởng thành nhất | Phụ thuộc Cloud và bản quyền | Đạt cao |
+
+<p align="center" style="text-align: center;"><em>Bảng 5.12. Tổng hợp đánh giá tác động của AI và mức độ đáp ứng kỳ vọng của 10 công cụ.</em></p>
+
+### 5.11.3 Nhận xét chung
+
+AI đã đạt được kỳ vọng rõ nhất ở hai việc: **giảm thời gian tạo test ban đầu** và **giảm chi phí bảo trì khi giao diện thay đổi**. Ở khâu phân tích lỗi, AI đã bắt đầu thay đổi vai trò của kỹ sư QA từ người tự tìm nguyên nhân sang người kiểm tra lại kết luận của AI, nhưng tính năng này mới trưởng thành ở một số nền tảng thương mại như mabl, Cypress Cloud và Katalon.
+
+Tuy nhiên, AI **chưa thay thế được phần cốt lõi của kiểm thử là test oracle**, tức là định nghĩa thế nào là đúng. Demo EShop của nhóm với Stagehand và Midscene minh họa rõ điều này: thông báo "áp dụng mã thành công" hiển thị đúng, nhưng thành tiền khi áp dụng SAVE10 lại sai, và giỏ hàng không được xóa sau khi checkout. Chỉ có assertion xác định so với đặc tả và đối chiếu dữ liệu qua API mới phát hiện được các lỗi này. Bên cạnh đó, các giới hạn chung vẫn còn: kết quả AI không hoàn toàn xác định, phát sinh chi phí suy luận và độ trễ, rủi ro lộ dữ liệu khi gửi ngữ cảnh lên dịch vụ AI bên ngoài, và self-healing có thể làm test PASS trong khi ứng dụng có lỗi thật.
+
+Vì vậy, cách áp dụng hợp lý hiện nay là để **AI hỗ trợ ở các bước tốn công nhưng ít rủi ro** (tìm phần tử, sinh khung test, đọc log, tóm tắt kết quả), còn **con người và assertion xác định giữ quyền quyết định** ở các bước quan trọng (định nghĩa kỳ vọng nghiệp vụ, kiểm tra số liệu, duyệt self-healing và quyết định PASS/FAIL trước khi phát hành).
+
+
+# 6. Video Demo
+# 7. Tài liệu tham khảo
 
 ## Cypress
 
@@ -2832,3 +3308,37 @@ https://github.com/dequelabs/axe-core-npm/tree/develop/packages/puppeteer
 [6] mabl, “Agentic Testing & Model Context Protocol (MCP) Integration.” https://www.mabl.com
 
 [7] npm, “@mablhq/mabl-cli – Official Command Line Interface for mabl.” https://www.npmjs.com/package/@mablhq/mabl-cli
+
+## Playwright & TestRigor
+
+[1] Microsoft Playwright, "Playwright Documentation," *Playwright*. [Online]. Available: https://playwright.dev/docs/intro. [Accessed: Oct. 28, 2026].
+[2] testRigor, "AI-driven Automated Testing Documentation," *testRigor*. [Online]. Available: https://testrigor.com/docs/. [Accessed: Oct. 28, 2026].
+
+## Stagehand & Midscene
+
+[1] Browserbase, "Stagehand v4 Documentation," *Stagehand*. [Online]. Available: https://docs.stagehand.dev/v4/first-steps/introduction. [Accessed: Oct. 28, 2026].
+[2] Midscene.js Team, "Midscene.js: AI-Powered UI Automation," *Midscene.js*. [Online]. Available: https://midscenejs.com/reference/. [Accessed: Oct. 28, 2026].
+
+## AI Supporting & Công nghệ AI trong kiểm thử
+
+<a id="ai-ref-1"></a>
+[AI-1] Microsoft Playwright, "HTML Reporter & UI Mode: Copy prompt for AI debugging," *Playwright Documentation*, 2026. https://playwright.dev/docs/test-reporters#html-reporter
+
+<a id="ai-ref-2"></a>
+[AI-2] Microsoft Playwright, "Playwright Test Agents (planner, generator, healer)," *Playwright Documentation*, 2026. https://playwright.dev/docs/test-agents
+
+<a id="ai-ref-3"></a>
+[AI-3] Microsoft Playwright, "Playwright Model Context Protocol (MCP) Server (@playwright/mcp)," *GitHub*, 2026. https://github.com/microsoft/playwright-mcp
+
+<a id="ai-ref-4"></a>
+[AI-4] Google Chrome DevTools, "Chrome DevTools MCP Server with Puppeteer integration," *GitHub*, 2026. https://github.com/ChromeDevTools/chrome-devtools-mcp
+
+<a id="ai-ref-5"></a>
+[AI-5] Healenium Project, "Healenium: AI-powered self-healing framework for Selenium and Appium," *Healenium Documentation*, 2026. https://healenium.io
+
+<a id="ai-ref-6"></a>
+[AI-6] W3C & Selenium Project, "WebDriver BiDi: Bidirectional Browser Automation Specification," *W3C Working Draft*, 2026. https://w3c.github.io/webdriver-bidi/
+
+<a id="ai-ref-7"></a>
+[AI-7] Browser Use, "Model Context Protocol (MCP) Server for Browser Use," *Browser Use Documentation*, 2026. https://docs.browser-use.com/open-source/mcp
+
