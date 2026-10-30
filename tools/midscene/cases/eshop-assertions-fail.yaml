@@ -1,0 +1,36 @@
+web:
+  url: "http://localhost:5173/"
+  viewportWidth: 1084
+  viewportHeight: 788
+
+tasks:
+  - name: "Login, add products to cart and logout"
+    flow:
+      - aiTap: "Đăng nhập link in the top navigation bar"
+      - sleep: 1000
+      - aiAssert: "The login page is displayed with Username and Mật khẩu fields"
+      - aiTap: "Username input field"
+      - aiInput: 'test@eshop.com'
+        locate: 'Username input field'
+      - aiTap: "Mật khẩu (password) input field"
+      - aiInput: 'Test1234!'
+        locate: 'Mật khẩu (password) input field'
+      - aiTap: "Sign In button"
+      - sleep: 1500
+      - aiAssert: "The user is logged in and the product list page is shown with a greeting for Test User"
+      - aiTap: "Thêm vào giỏ button on the iPhone 15 Pro Max product card"
+      - sleep: 500
+      - aiTap: "Thêm vào giỏ button on the Samsung Galaxy S24 Ultra product card"
+      - sleep: 500
+      - aiTap: "Thêm vào giỏ button on the MacBook Pro M3 product card"
+      - sleep: 500
+      - aiTap: "Giỏ hàng link in the top navigation bar"
+      - sleep: 1000
+      - aiAssert: "The cart page shows iPhone 15 Pro Max, Samsung Galaxy S24 Ultra and MacBook Pro M3 with a total of 999,000,000 đ"
+      - aiTap: "Thoát (logout) button in the top navigation bar"
+      - aiWaitFor: "The user is logged out and the Đăng nhập link is visible in the top navigation bar"
+        timeout: 15000
+      - aiTap: "Đăng nhập link in the top navigation bar"
+      - aiWaitFor: "The login page is displayed with Username and Mật khẩu fields"
+        timeout: 15000
+      - aiAssert: "The login page is displayed with Username and Mật khẩu fields, and the top navigation shows the Đăng nhập link"
