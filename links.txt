@@ -1,0 +1,7 @@
+stagehand+midscene: https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3
+testRigor: https://www.youtube.com/watch?v=fIPrAvGE5W4
+playwright: https://www.youtube.com/watch?v=oaj5BZe5qu4
+browuser: https://www.youtube.com/watch?v=5zfyfkAiPEw
+selenium: https://www.youtube.com/watch?v=nB9v7bolzTw
+Crypress: https://youtu.be/aCL3zg8R6J8
+Puppeter: https://youtu.be/mUjdHkKioJo
