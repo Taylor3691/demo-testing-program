@@ -1,0 +1,12 @@
+# Steps tham khảo để nhập thủ công nếu Recorder bỏ sót thao tác.
+# Trong video, hãy ghi trực tiếp bằng testRigor Recorder trước.
+open url "https://umbrella-dusk-poncho.ngrok-free.dev/login"
+click "Visit Site" if page contains "Visit Site"
+enter "test@eshop.com" into "Username"
+enter "Test1234!" into "Mật khẩu"
+click "Sign In"
+click "Thêm vào giỏ" below "iPhone 15 Pro Max"
+click "Giỏ hàng"
+check that page contains "iPhone 15 Pro Max"
+click "Thoát"
+check that page contains "Đăng nhập"

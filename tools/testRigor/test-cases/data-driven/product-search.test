@@ -1,0 +1,6 @@
+# Liên kết dataset CSV product-search.csv với test case này trong workspace.
+# Dataset có hai dòng dữ liệu; testRigor chạy một lượt cho mỗi dòng.
+
+enter stored value "searchTerm" into "Tìm kiếm..."
+click "Tìm"
+check that page contains stored value "expectedProduct"
