@@ -1,6 +1,6 @@
 # Demo kiểm thử chức năng với Stagehand
 
-**Kịch bản video EShop:** xem [VIDEO-DEMO-SCRIPT.md](./VIDEO-DEMO-SCRIPT.md). Demo mới dùng `eshop.ts` cho luồng mua hàng, kiểm tra PASS/FAIL và dữ liệu đăng nhập; cách chạy ở mục 9. Các mục 1–8 bên dưới mô tả demo TodoMVC cũ trong `index.ts`.
+**Kịch bản video EShop:** xem [VIDEO-DEMO-SCRIPT.md](./VIDEO-DEMO-SCRIPT.md). Video chỉ gồm Checkpoints & Assertions và Data-Driven Testing, dùng `eshop.ts` để kiểm tra giỏ hàng PASS/FAIL và bốn bộ dữ liệu đăng nhập; cách chạy ở mục 9. Các mục 1–8 bên dưới mô tả demo TodoMVC cũ trong `index.ts`.
 
 ## 1. Giới thiệu
 
