@@ -1,0 +1,1089 @@
+{
+  "tool": "Midscene",
+  "mode": "ai",
+  "started": "2026-12-08T14:51:41.869Z",
+  "cases": [
+    {
+      "id": "bigbuy",
+      "steps": [
+        {
+          "id": "CP01",
+          "title": "Phiên mới, giỏ trống",
+          "requirement": "FR-07",
+          "status": "PASS",
+          "expected": {
+            "path": "/cart",
+            "rows": 0,
+            "token": false
+          },
+          "actual": {
+            "path": "/cart",
+            "rows": 0,
+            "token": false
+          },
+          "image": "CP01.png"
+        },
+        {
+          "id": "CP02",
+          "title": "Mở form đăng nhập",
+          "requirement": "FR-02",
+          "status": "PASS",
+          "expected": {
+            "labels": [
+              "Username",
+              "Mật khẩu"
+            ],
+            "submit": true
+          },
+          "actual": {
+            "labels": [
+              "Username",
+              "Mật khẩu"
+            ],
+            "submit": true
+          },
+          "image": "CP02.png"
+        },
+        {
+          "id": "CP03",
+          "title": "API đăng nhập chấp nhận tài khoản seed",
+          "requirement": "FR-02",
+          "status": "PASS",
+          "expected": 200,
+          "actual": 200,
+          "image": "CP03.png"
+        },
+        {
+          "id": "CP04",
+          "title": "Về trang chủ và hiện lời chào",
+          "requirement": "FR-02",
+          "status": "PASS",
+          "expected": {
+            "path": "/",
+            "greeting": "Chào, Test User",
+            "logout": true
+          },
+          "actual": {
+            "path": "/",
+            "greeting": "Chào, Test User",
+            "logout": true
+          },
+          "image": "CP04.png"
+        },
+        {
+          "id": "CP05",
+          "title": "Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính",
+          "requirement": "FR-07",
+          "status": "PASS",
+          "expected": {
+            "lines": 2,
+            "units": 2,
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "unitPrice": 6000000,
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "unitPrice": 4000000,
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "subtotal": 10000000
+          },
+          "actual": {
+            "lines": 2,
+            "units": 2,
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "unitPrice": 6000000,
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "unitPrice": 4000000,
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "subtotal": 10000000
+          },
+          "image": "CP05.png"
+        },
+        {
+          "id": "CP06",
+          "title": "Checkout khớp giỏ hàng và tổng tiền",
+          "requirement": "FR-08",
+          "status": "PASS",
+          "expected": {
+            "path": "/checkout",
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "inputTotal": 10000000,
+            "payable": 10000000
+          },
+          "actual": {
+            "path": "/checkout",
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "inputTotal": 10000000,
+            "payable": 10000000
+          },
+          "image": "CP06.png"
+        },
+        {
+          "id": "CP07",
+          "title": "Ô tổng tiền phải khóa chỉnh sửa",
+          "requirement": "FR-08",
+          "status": "FAIL",
+          "expected": {
+            "editable": false,
+            "total": 10000000
+          },
+          "actual": {
+            "editable": true,
+            "total": 10000000
+          },
+          "category": "AUT",
+          "image": "CP07.png"
+        },
+        {
+          "id": "CP08",
+          "title": "Backend áp dụng BIGBUY",
+          "requirement": "FR-09",
+          "status": "PASS",
+          "expected": 200,
+          "actual": 200,
+          "image": "CP08.png"
+        },
+        {
+          "id": "CP09",
+          "title": "Giảm 50.000 và cập nhật số tiền thanh toán",
+          "requirement": "FR-09",
+          "status": "PASS",
+          "expected": {
+            "discount": 50000,
+            "payable": 9950000
+          },
+          "actual": {
+            "discount": 50000,
+            "payable": 9950000
+          },
+          "image": "CP09.png"
+        },
+        {
+          "id": "CP10",
+          "title": "Checkout trả mã đơn đang kiểm thử",
+          "requirement": "FR-08",
+          "status": "PASS",
+          "expected": {
+            "ok": true,
+            "validOrderId": true
+          },
+          "actual": {
+            "ok": true,
+            "validOrderId": true
+          },
+          "image": "CP10.png"
+        },
+        {
+          "id": "CP11",
+          "title": "Thông báo thanh toán thành công",
+          "requirement": "FR-08",
+          "status": "PASS",
+          "expected": true,
+          "actual": true,
+          "image": "CP11.png"
+        },
+        {
+          "id": "CP12",
+          "title": "Đơn vừa tạo trong Profile",
+          "requirement": "FR-08 / FR-10",
+          "status": "PASS",
+          "expected": {
+            "path": "/profile",
+            "orderId": 1,
+            "uiTotal": 9950000,
+            "uiStatus": "Chờ xác nhận",
+            "apiTotal": 9950000,
+            "apiStatus": "pending"
+          },
+          "actual": {
+            "path": "/profile",
+            "orderId": 1,
+            "uiTotal": 9950000,
+            "uiStatus": "Chờ xác nhận",
+            "apiTotal": 9950000,
+            "apiStatus": "pending"
+          },
+          "image": "CP12.png"
+        },
+        {
+          "id": "CP13",
+          "title": "Giỏ phải trống sau thanh toán qua điều hướng SPA",
+          "requirement": "FR-08",
+          "status": "FAIL",
+          "expected": {
+            "empty": true,
+            "rows": 0,
+            "units": 0
+          },
+          "actual": {
+            "empty": false,
+            "rows": 2,
+            "units": 2
+          },
+          "category": "AUT",
+          "image": "CP13.png"
+        }
+      ],
+      "events": [
+        {
+          "time": "2026-12-08T14:51:42.125Z",
+          "kind": "setup",
+          "data": "Backend đã seed. Browser profile mới."
+        },
+        {
+          "time": "2026-12-08T14:51:42.631Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP01",
+            "title": "Phiên mới, giỏ trống",
+            "requirement": "FR-07",
+            "status": "PASS",
+            "expected": {
+              "path": "/cart",
+              "rows": 0,
+              "token": false
+            },
+            "actual": {
+              "path": "/cart",
+              "rows": 0,
+              "token": false
+            },
+            "image": "CP01.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:42.765Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP02",
+            "title": "Mở form đăng nhập",
+            "requirement": "FR-02",
+            "status": "PASS",
+            "expected": {
+              "labels": [
+                "Username",
+                "Mật khẩu"
+              ],
+              "submit": true
+            },
+            "actual": {
+              "labels": [
+                "Username",
+                "Mật khẩu"
+              ],
+              "submit": true
+            },
+            "image": "CP02.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:42.957Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP03",
+            "title": "API đăng nhập chấp nhận tài khoản seed",
+            "requirement": "FR-02",
+            "status": "PASS",
+            "expected": 200,
+            "actual": 200,
+            "image": "CP03.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:43.087Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP04",
+            "title": "Về trang chủ và hiện lời chào",
+            "requirement": "FR-02",
+            "status": "PASS",
+            "expected": {
+              "path": "/",
+              "greeting": "Chào, Test User",
+              "logout": true
+            },
+            "actual": {
+              "path": "/",
+              "greeting": "Chào, Test User",
+              "logout": true
+            },
+            "image": "CP04.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:43.206Z",
+          "kind": "action",
+          "data": "Thêm một Tai nghe AirPods Pro 2"
+        },
+        {
+          "time": "2026-12-08T14:51:45.303Z",
+          "kind": "action",
+          "data": "Thêm một Bàn phím cơ Keychron Q1"
+        },
+        {
+          "time": "2026-12-08T14:51:47.344Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP05",
+            "title": "Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính",
+            "requirement": "FR-07",
+            "status": "PASS",
+            "expected": {
+              "lines": 2,
+              "units": 2,
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "unitPrice": 6000000,
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "unitPrice": 4000000,
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "subtotal": 10000000
+            },
+            "actual": {
+              "lines": 2,
+              "units": 2,
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "unitPrice": 6000000,
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "unitPrice": 4000000,
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "subtotal": 10000000
+            },
+            "image": "CP05.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:47.479Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP06",
+            "title": "Checkout khớp giỏ hàng và tổng tiền",
+            "requirement": "FR-08",
+            "status": "PASS",
+            "expected": {
+              "path": "/checkout",
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "inputTotal": 10000000,
+              "payable": 10000000
+            },
+            "actual": {
+              "path": "/checkout",
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "inputTotal": 10000000,
+              "payable": 10000000
+            },
+            "image": "CP06.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:47.566Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP07",
+            "title": "Ô tổng tiền phải khóa chỉnh sửa",
+            "requirement": "FR-08",
+            "status": "FAIL",
+            "expected": {
+              "editable": false,
+              "total": 10000000
+            },
+            "actual": {
+              "editable": true,
+              "total": 10000000
+            },
+            "category": "AUT",
+            "image": "CP07.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:47.705Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP08",
+            "title": "Backend áp dụng BIGBUY",
+            "requirement": "FR-09",
+            "status": "PASS",
+            "expected": 200,
+            "actual": 200,
+            "image": "CP08.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:47.801Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP09",
+            "title": "Giảm 50.000 và cập nhật số tiền thanh toán",
+            "requirement": "FR-09",
+            "status": "PASS",
+            "expected": {
+              "discount": 50000,
+              "payable": 9950000
+            },
+            "actual": {
+              "discount": 50000,
+              "payable": 9950000
+            },
+            "image": "CP09.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:47.938Z",
+          "kind": "api",
+          "data": {
+            "method": "POST",
+            "path": "/api/checkout",
+            "status": 200,
+            "orderId": 1
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:47.938Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP10",
+            "title": "Checkout trả mã đơn đang kiểm thử",
+            "requirement": "FR-08",
+            "status": "PASS",
+            "expected": {
+              "ok": true,
+              "validOrderId": true
+            },
+            "actual": {
+              "ok": true,
+              "validOrderId": true
+            },
+            "image": "CP10.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:48.033Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP11",
+            "title": "Thông báo thanh toán thành công",
+            "requirement": "FR-08",
+            "status": "PASS",
+            "expected": true,
+            "actual": true,
+            "image": "CP11.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:48.164Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP12",
+            "title": "Đơn vừa tạo trong Profile",
+            "requirement": "FR-08 / FR-10",
+            "status": "PASS",
+            "expected": {
+              "path": "/profile",
+              "orderId": 1,
+              "uiTotal": 9950000,
+              "uiStatus": "Chờ xác nhận",
+              "apiTotal": 9950000,
+              "apiStatus": "pending"
+            },
+            "actual": {
+              "path": "/profile",
+              "orderId": 1,
+              "uiTotal": 9950000,
+              "uiStatus": "Chờ xác nhận",
+              "apiTotal": 9950000,
+              "apiStatus": "pending"
+            },
+            "image": "CP12.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:48.295Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP13",
+            "title": "Giỏ phải trống sau thanh toán qua điều hướng SPA",
+            "requirement": "FR-08",
+            "status": "FAIL",
+            "expected": {
+              "empty": true,
+              "rows": 0,
+              "units": 0
+            },
+            "actual": {
+              "empty": false,
+              "rows": 2,
+              "units": 2
+            },
+            "category": "AUT",
+            "image": "CP13.png"
+          }
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "edited-total",
+      "steps": [
+        {
+          "id": "CP01",
+          "title": "Phiên mới, giỏ trống",
+          "requirement": "FR-07",
+          "status": "PASS",
+          "expected": {
+            "path": "/cart",
+            "rows": 0,
+            "token": false
+          },
+          "actual": {
+            "path": "/cart",
+            "rows": 0,
+            "token": false
+          },
+          "image": "CP01.png"
+        },
+        {
+          "id": "CP02",
+          "title": "Mở form đăng nhập",
+          "requirement": "FR-02",
+          "status": "PASS",
+          "expected": {
+            "labels": [
+              "Username",
+              "Mật khẩu"
+            ],
+            "submit": true
+          },
+          "actual": {
+            "labels": [
+              "Username",
+              "Mật khẩu"
+            ],
+            "submit": true
+          },
+          "image": "CP02.png"
+        },
+        {
+          "id": "CP03",
+          "title": "API đăng nhập chấp nhận tài khoản seed",
+          "requirement": "FR-02",
+          "status": "PASS",
+          "expected": 200,
+          "actual": 200,
+          "image": "CP03.png"
+        },
+        {
+          "id": "CP04",
+          "title": "Về trang chủ và hiện lời chào",
+          "requirement": "FR-02",
+          "status": "PASS",
+          "expected": {
+            "path": "/",
+            "greeting": "Chào, Test User",
+            "logout": true
+          },
+          "actual": {
+            "path": "/",
+            "greeting": "Chào, Test User",
+            "logout": true
+          },
+          "image": "CP04.png"
+        },
+        {
+          "id": "CP05",
+          "title": "Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính",
+          "requirement": "FR-07",
+          "status": "PASS",
+          "expected": {
+            "lines": 2,
+            "units": 2,
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "unitPrice": 6000000,
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "unitPrice": 4000000,
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "subtotal": 10000000
+          },
+          "actual": {
+            "lines": 2,
+            "units": 2,
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "unitPrice": 6000000,
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "unitPrice": 4000000,
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "subtotal": 10000000
+          },
+          "image": "CP05.png"
+        },
+        {
+          "id": "CP06",
+          "title": "Checkout khớp giỏ hàng và tổng tiền",
+          "requirement": "FR-08",
+          "status": "PASS",
+          "expected": {
+            "path": "/checkout",
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "inputTotal": 10000000,
+            "payable": 10000000
+          },
+          "actual": {
+            "path": "/checkout",
+            "rows": [
+              {
+                "name": "Tai nghe AirPods Pro 2",
+                "quantity": 1,
+                "lineTotal": 6000000
+              },
+              {
+                "name": "Bàn phím cơ Keychron Q1",
+                "quantity": 1,
+                "lineTotal": 4000000
+              }
+            ],
+            "inputTotal": 10000000,
+            "payable": 10000000
+          },
+          "image": "CP06.png"
+        },
+        {
+          "id": "CP07",
+          "title": "Tiền đề của case thử sửa giá trên UI",
+          "requirement": "FR-08",
+          "status": "PASS",
+          "expected": 1,
+          "actual": 1,
+          "image": "CP07.png"
+        },
+        {
+          "id": "CP10",
+          "title": "Checkout trả mã đơn đang kiểm thử",
+          "requirement": "FR-08",
+          "status": "PASS",
+          "expected": {
+            "ok": true,
+            "validOrderId": true
+          },
+          "actual": {
+            "ok": true,
+            "validOrderId": true
+          },
+          "image": "CP10.png"
+        },
+        {
+          "id": "CP11",
+          "title": "Thông báo thanh toán thành công",
+          "requirement": "FR-08",
+          "status": "PASS",
+          "expected": true,
+          "actual": true,
+          "image": "CP11.png"
+        },
+        {
+          "id": "CP12",
+          "title": "Đơn lưu phải dùng tổng tính từ giỏ",
+          "requirement": "FR-08",
+          "status": "FAIL",
+          "expected": {
+            "path": "/profile",
+            "orderId": 1,
+            "uiTotal": 10000000,
+            "uiStatus": "Chờ xác nhận",
+            "apiTotal": 10000000,
+            "apiStatus": "pending"
+          },
+          "actual": {
+            "path": "/profile",
+            "orderId": 1,
+            "uiTotal": 1,
+            "uiStatus": "Chờ xác nhận",
+            "apiTotal": 1,
+            "apiStatus": "pending"
+          },
+          "category": "AUT",
+          "image": "CP12.png"
+        }
+      ],
+      "events": [
+        {
+          "time": "2026-12-08T14:51:48.624Z",
+          "kind": "setup",
+          "data": "Backend đã seed. Browser profile mới."
+        },
+        {
+          "time": "2026-12-08T14:51:48.992Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP01",
+            "title": "Phiên mới, giỏ trống",
+            "requirement": "FR-07",
+            "status": "PASS",
+            "expected": {
+              "path": "/cart",
+              "rows": 0,
+              "token": false
+            },
+            "actual": {
+              "path": "/cart",
+              "rows": 0,
+              "token": false
+            },
+            "image": "CP01.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:49.129Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP02",
+            "title": "Mở form đăng nhập",
+            "requirement": "FR-02",
+            "status": "PASS",
+            "expected": {
+              "labels": [
+                "Username",
+                "Mật khẩu"
+              ],
+              "submit": true
+            },
+            "actual": {
+              "labels": [
+                "Username",
+                "Mật khẩu"
+              ],
+              "submit": true
+            },
+            "image": "CP02.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:49.305Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP03",
+            "title": "API đăng nhập chấp nhận tài khoản seed",
+            "requirement": "FR-02",
+            "status": "PASS",
+            "expected": 200,
+            "actual": 200,
+            "image": "CP03.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:49.422Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP04",
+            "title": "Về trang chủ và hiện lời chào",
+            "requirement": "FR-02",
+            "status": "PASS",
+            "expected": {
+              "path": "/",
+              "greeting": "Chào, Test User",
+              "logout": true
+            },
+            "actual": {
+              "path": "/",
+              "greeting": "Chào, Test User",
+              "logout": true
+            },
+            "image": "CP04.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:49.553Z",
+          "kind": "action",
+          "data": "Thêm một Tai nghe AirPods Pro 2"
+        },
+        {
+          "time": "2026-12-08T14:51:51.553Z",
+          "kind": "action",
+          "data": "Thêm một Bàn phím cơ Keychron Q1"
+        },
+        {
+          "time": "2026-12-08T14:51:53.974Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP05",
+            "title": "Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính",
+            "requirement": "FR-07",
+            "status": "PASS",
+            "expected": {
+              "lines": 2,
+              "units": 2,
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "unitPrice": 6000000,
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "unitPrice": 4000000,
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "subtotal": 10000000
+            },
+            "actual": {
+              "lines": 2,
+              "units": 2,
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "unitPrice": 6000000,
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "unitPrice": 4000000,
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "subtotal": 10000000
+            },
+            "image": "CP05.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:54.113Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP06",
+            "title": "Checkout khớp giỏ hàng và tổng tiền",
+            "requirement": "FR-08",
+            "status": "PASS",
+            "expected": {
+              "path": "/checkout",
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "inputTotal": 10000000,
+              "payable": 10000000
+            },
+            "actual": {
+              "path": "/checkout",
+              "rows": [
+                {
+                  "name": "Tai nghe AirPods Pro 2",
+                  "quantity": 1,
+                  "lineTotal": 6000000
+                },
+                {
+                  "name": "Bàn phím cơ Keychron Q1",
+                  "quantity": 1,
+                  "lineTotal": 4000000
+                }
+              ],
+              "inputTotal": 10000000,
+              "payable": 10000000
+            },
+            "image": "CP06.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:54.201Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP07",
+            "title": "Tiền đề của case thử sửa giá trên UI",
+            "requirement": "FR-08",
+            "status": "PASS",
+            "expected": 1,
+            "actual": 1,
+            "image": "CP07.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:54.321Z",
+          "kind": "api",
+          "data": {
+            "method": "POST",
+            "path": "/api/checkout",
+            "status": 200,
+            "orderId": 1
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:54.321Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP10",
+            "title": "Checkout trả mã đơn đang kiểm thử",
+            "requirement": "FR-08",
+            "status": "PASS",
+            "expected": {
+              "ok": true,
+              "validOrderId": true
+            },
+            "actual": {
+              "ok": true,
+              "validOrderId": true
+            },
+            "image": "CP10.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:54.418Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP11",
+            "title": "Thông báo thanh toán thành công",
+            "requirement": "FR-08",
+            "status": "PASS",
+            "expected": true,
+            "actual": true,
+            "image": "CP11.png"
+          }
+        },
+        {
+          "time": "2026-12-08T14:51:54.550Z",
+          "kind": "checkpoint",
+          "data": {
+            "id": "CP12",
+            "title": "Đơn lưu phải dùng tổng tính từ giỏ",
+            "requirement": "FR-08",
+            "status": "FAIL",
+            "expected": {
+              "path": "/profile",
+              "orderId": 1,
+              "uiTotal": 10000000,
+              "uiStatus": "Chờ xác nhận",
+              "apiTotal": 10000000,
+              "apiStatus": "pending"
+            },
+            "actual": {
+              "path": "/profile",
+              "orderId": 1,
+              "uiTotal": 1,
+              "uiStatus": "Chờ xác nhận",
+              "apiTotal": 1,
+              "apiStatus": "pending"
+            },
+            "category": "AUT",
+            "image": "CP12.png"
+          }
+        }
+      ],
+      "status": "FAIL"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "account": { "email": "test@eshop.com", "password": "Test1234!", "name": "Test User" },
+  "products": [
+    { "name": "Tai nghe AirPods Pro 2", "unitPrice": 6000000, "quantity": 1 },
+    { "name": "Bàn phím cơ Keychron Q1", "unitPrice": 4000000, "quantity": 1 }
+  ],
+  "coupon": { "code": "BIGBUY", "discount": 50000, "payable": 9950000 },
+  "order": { "status": "pending", "statusLabel": "Chờ xác nhận" },
+  "editedTotal": 1
+}

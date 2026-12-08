@@ -1004,3 +1004,45 @@ trích xuất lại file commit giúp tôi
 #### AI-06.01 — Người dùng — 30/10/2026 20:23:12
 
 hãy trích xuất các cuộc trò chuyện liên qua tới repo này, tạo cho tôi file AI LOG ghi lại quá trình sử dụng AI
+
+## AI — Complex Flow Checkout bằng Stagehand và Midscene (08/12/2026)
+
+### Người dùng
+
+> tôi muốn quay video demo luồng phức tạp của stagehand và midscene
+>
+> Dùng tài khoản seed `test@eshop.com` / `Test1234!`. Task này không yêu cầu chạy Admin hoặc Mobile.
+>
+> **Reset Backend:** `server.js` import `database.js`, file này xóa và seed lại các bảng mỗi lần Backend khởi động. Chỉ restart trên môi trường demo dành riêng, giữa các lần chạy cần reset; không restart giữa một chuỗi kiểm thử cần giữ trạng thái. Các bộ test dùng chung một Backend phải chạy tuần tự nếu có reset hoặc cùng thay đổi tài khoản/lượt dùng coupon.
+>
+> **Reset trình duyệt:** dùng browser context/profile sạch cho mỗi case độc lập (hoặc xóa `localStorage` rồi tải lại trang). Token nằm trong `localStorage`; giỏ hàng chỉ nằm trong React memory, không được lưu vào `localStorage` và mất khi reload. Đăng xuất không tự xóa giỏ hàng. Reset trình duyệt không reset lượt dùng coupon trên Backend.
+>
+> Chờ danh sách sản phẩm, trạng thái đăng nhập hoặc phản hồi API hoàn tất trước bước tiếp theo; tránh dùng thời gian chờ cố định để che lỗi chức năng.
+>
+> **Dữ liệu seed (VND):** iPhone 15 Pro Max 30.000.000, Samsung Galaxy S24 Ultra 28.000.000, MacBook Pro M3 45.000.000, Tai nghe AirPods Pro 2 6.000.000, Bàn phím cơ Keychron Q1 4.000.000. Trong dataset, lưu tiền dưới dạng số nguyên. Khi assert UI, chuẩn hóa dấu phân cách hàng nghìn và ký hiệu tiền vì cách hiển thị phụ thuộc locale.
+>
+> **Quy tắc đánh giá:** Negative test là Pass khi ứng dụng từ chối dữ liệu đúng yêu cầu. Phân biệt lỗi AUT với lỗi script/locator/môi trường. Không đổi expected cho khớp bug, tự động bấm thêm lần nữa để che bug, hoặc sửa ứng dụng để video đạt toàn bộ Pass. Nếu cần minh họa assertion sai có chủ ý, chạy riêng, ghi rõ là lỗi test được tạo để demo và khôi phục expected đúng sau đó. Với checkpoint lỗi nhưng vẫn có thể tiếp tục, dùng soft assertion hoặc tách case để các bước sau vẫn được kiểm thử và report vẫn ghi Fail.
+>
+> **Task 1: End-to-End Checkout Testing.** Kiểm thử toàn bộ quy trình mua hàng, từ đăng nhập đến hoàn tất đơn hàng, đồng thời xác minh tính chính xác của thông tin sản phẩm, giỏ hàng và thanh toán. Dùng Record & Playback + Assertions hoặc Data-Driven Testing + Assertions nếu không có Record.
+>
+> 1. Bắt đầu từ giỏ hàng trống, mở `/login`, nhập email và mật khẩu seed, bấm **Sign In**. Xác minh chuyển về `/` và thanh điều hướng hiển thị người dùng đã đăng nhập. UI hiện gắn nhãn ô email là **Username** và tiêu đề trang đăng nhập là **Đăng Ký**.
+> 2. Tại trang chủ, thêm **Tai nghe AirPods Pro 2** và **Bàn phím cơ Keychron Q1**, mỗi sản phẩm 1 lần, bằng nút **Thêm vào giỏ** trên card.
+> 3. Mở `/cart`, xác minh có 2 dòng, đúng tên, đơn giá, số lượng `1`, thành tiền từng dòng và tổng tiền `10000000` VND. Phân biệt số dòng với tổng số đơn vị sản phẩm.
+> 4. Bấm **Tiến hành thanh toán**, xác minh chuyển đến `/checkout` với tiêu đề **Xác Nhận Đơn Hàng**. EShop không có form First Name/Last Name/Postal Code, trang Checkout Overview riêng hoặc dòng thuế.
+> 5. Tại Checkout, xác minh danh sách khớp giỏ và tổng tiền bằng tổng đơn giá nhân số lượng. Theo FR-08, tổng tiền không được chỉnh sửa trực tiếp. Kiểm tra này hiện có thể Fail vì UI dùng ô nhập số có thể sửa. Giữ nguyên giá trị đúng để tiếp tục luồng mua hàng.
+> 6. Nhập mã **BIGBUY**, bấm **Áp dụng**, xác minh giảm `50000` VND và tổng thanh toán còn `9950000` VND. Dùng lượt coupon chưa sử dụng trên Backend sạch.
+> 7. Bấm **Xác Nhận Thanh Toán**, xác minh thông báo **Thanh toán thành công!**. Mở hồ sơ qua lời chào trên thanh điều hướng (`/profile`), đối chiếu đơn vừa tạo có tổng tiền `9950000` VND và trạng thái **Chờ xác nhận** (`pending`). Không hardcode mã đơn; nếu công cụ hỗ trợ bắt response, lấy `orderId` từ `POST /api/checkout` để đối chiếu chính xác.
+> 8. Quay lại `/cart` bằng điều hướng trong ứng dụng, **không reload**. Theo FR-08, giỏ phải trống sau thanh toán; hiện `Checkout.jsx` chưa gọi `clearCart()`, nên checkpoint này dự kiến phát hiện lỗi.
+> 9. Reset dữ liệu và chạy lại toàn bộ kịch bản bằng công cụ tự động hóa.
+>
+> Sử dụng Record nếu công cụ hỗ trợ, bố trí ít nhất hai checkpoint ở các giai đoạn khác nhau. Tạo case độc lập FR-08: sửa ô tổng thành `1` nếu UI cho phép, thanh toán rồi đối chiếu tổng đơn trong Profile. Expected: không lưu tổng giả mạo, Backend phải tự tính tiền từ giỏ. Triển khai hiện tại tin `total_amount` do client gửi. Không dùng coupon cho case này. Ưu tiên Fail do lỗi thực của AUT và phân tích log/report.
+>
+> Video light theme, zoom 125%–150%, code 16–18 pt, ít nhất 1920×1080 tỉ lệ 16:9, thuyết minh tiếng Việt, 6–10 phút/kịch bản, có thực thi và phân tích báo cáo. Đăng YouTube Unlisted, có tiêu đề rõ ràng. Nêu khác biệt giữa Basic Flow và Complex Flow. Khung đề xuất: giới thiệu, phân tích, xây dựng test, thực thi, phân tích kết quả, kết luận.
+>
+> Commit scripts, datasets và cấu hình lên GitHub. README gồm mục tiêu, bước kiểm thử, expected theo FR, reset, link video và cách chạy lại. Lưu bằng chứng Pass/Fail với bước tái hiện, expected/actual và FR cho lỗi AUT. Kết hợp tối thiểu hai kỹ thuật kiểm thử cơ bản. Lưu tất cả prompt AI. Cấu trúc đề xuất: `tools/<tool-name>/test-cases/complex/end-to-end-checkout/` với README, tests và data.
+
+### Prompt của script gửi model
+
+- Stagehand `observe()`: `Click the Thêm vào giỏ button in the product card with heading "<tên sản phẩm>".`
+- Midscene `aiTap()`: `The blue Thêm vào giỏ button on the card titled "<tên sản phẩm>".`
+- Hai giá trị thay vào `<tên sản phẩm>` ở từng case và lượt chạy: `Tai nghe AirPods Pro 2` rồi `Bàn phím cơ Keychron Q1`. Tool bổ sung prompt hệ thống của SDK và ngữ cảnh giao diện để định vị.

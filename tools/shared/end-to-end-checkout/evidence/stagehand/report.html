@@ -1,0 +1,923 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+    <title>Stagehand · EShop Checkout</title><style>
+    body{font:20px/1.5 system-ui;color:#16233b;background:#f5f8fc;max-width:1300px;margin:36px auto;padding:0 24px}
+    section{background:white;border:1px solid #c9d6e6;border-radius:12px;padding:24px;margin:24px 0}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #c9d6e6;padding:12px}
+    pre{font:16px/1.4 ui-monospace,monospace;white-space:pre-wrap;margin:0}.PASS{color:#107543}.FAIL{color:#b01826}.ERROR{color:#9e4904}
+    </style><h1>Stagehand · EShop Complex Checkout</h1>
+    <p>2026-12-08T14:51:18.947Z · ai · <a href="run.log">Run log</a> · <a href="summary.json">JSON</a></p>
+
+    <section><h2>bigbuy · FAIL</h2>
+    <p><a href="bigbuy/backend.log">Backend log</a></p>
+    <table><thead><tr><th>Checkpoint</th><th>Expected</th><th>Actual</th><th>Evidence</th></tr></thead>
+    <tbody><tr><td><strong class="PASS">PASS</strong> CP01<br>Phiên mới, giỏ trống<br>FR-07 </td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/cart&quot;,
+  &quot;rows&quot;: 0,
+  &quot;token&quot;: false
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/cart&quot;,
+  &quot;rows&quot;: 0,
+  &quot;token&quot;: false
+}</pre></td>
+    <td><a href="bigbuy/CP01.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP02<br>Mở form đăng nhập<br>FR-02 </td>
+    <td><pre>{
+  &quot;labels&quot;: [
+    &quot;Username&quot;,
+    &quot;Mật khẩu&quot;
+  ],
+  &quot;submit&quot;: true
+}</pre></td><td><pre>{
+  &quot;labels&quot;: [
+    &quot;Username&quot;,
+    &quot;Mật khẩu&quot;
+  ],
+  &quot;submit&quot;: true
+}</pre></td>
+    <td><a href="bigbuy/CP02.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP03<br>API đăng nhập chấp nhận tài khoản seed<br>FR-02 </td>
+    <td><pre>200</pre></td><td><pre>200</pre></td>
+    <td><a href="bigbuy/CP03.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP04<br>Về trang chủ và hiện lời chào<br>FR-02 </td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/&quot;,
+  &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+  &quot;logout&quot;: true
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/&quot;,
+  &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+  &quot;logout&quot;: true
+}</pre></td>
+    <td><a href="bigbuy/CP04.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP05<br>Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính<br>FR-07 </td>
+    <td><pre>{
+  &quot;lines&quot;: 2,
+  &quot;units&quot;: 2,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;unitPrice&quot;: 6000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;unitPrice&quot;: 4000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;subtotal&quot;: 10000000
+}</pre></td><td><pre>{
+  &quot;lines&quot;: 2,
+  &quot;units&quot;: 2,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;unitPrice&quot;: 6000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;unitPrice&quot;: 4000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;subtotal&quot;: 10000000
+}</pre></td>
+    <td><a href="bigbuy/CP05.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP06<br>Checkout khớp giỏ hàng và tổng tiền<br>FR-08 </td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/checkout&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;inputTotal&quot;: 10000000,
+  &quot;payable&quot;: 10000000
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/checkout&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;inputTotal&quot;: 10000000,
+  &quot;payable&quot;: 10000000
+}</pre></td>
+    <td><a href="bigbuy/CP06.png">Ảnh UI</a></td></tr><tr><td><strong class="FAIL">FAIL</strong> CP07<br>Ô tổng tiền phải khóa chỉnh sửa<br>FR-08 AUT</td>
+    <td><pre>{
+  &quot;editable&quot;: false,
+  &quot;total&quot;: 10000000
+}</pre></td><td><pre>{
+  &quot;editable&quot;: true,
+  &quot;total&quot;: 10000000
+}</pre></td>
+    <td><a href="bigbuy/CP07.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP08<br>Backend áp dụng BIGBUY<br>FR-09 </td>
+    <td><pre>200</pre></td><td><pre>200</pre></td>
+    <td><a href="bigbuy/CP08.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP09<br>Giảm 50.000 và cập nhật số tiền thanh toán<br>FR-09 </td>
+    <td><pre>{
+  &quot;discount&quot;: 50000,
+  &quot;payable&quot;: 9950000
+}</pre></td><td><pre>{
+  &quot;discount&quot;: 50000,
+  &quot;payable&quot;: 9950000
+}</pre></td>
+    <td><a href="bigbuy/CP09.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP10<br>Checkout trả mã đơn đang kiểm thử<br>FR-08 </td>
+    <td><pre>{
+  &quot;ok&quot;: true,
+  &quot;validOrderId&quot;: true
+}</pre></td><td><pre>{
+  &quot;ok&quot;: true,
+  &quot;validOrderId&quot;: true
+}</pre></td>
+    <td><a href="bigbuy/CP10.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP11<br>Thông báo thanh toán thành công<br>FR-08 </td>
+    <td><pre>true</pre></td><td><pre>true</pre></td>
+    <td><a href="bigbuy/CP11.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP12<br>Đơn vừa tạo trong Profile<br>FR-08 / FR-10 </td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/profile&quot;,
+  &quot;orderId&quot;: 1,
+  &quot;uiTotal&quot;: 9950000,
+  &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+  &quot;apiTotal&quot;: 9950000,
+  &quot;apiStatus&quot;: &quot;pending&quot;
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/profile&quot;,
+  &quot;orderId&quot;: 1,
+  &quot;uiTotal&quot;: 9950000,
+  &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+  &quot;apiTotal&quot;: 9950000,
+  &quot;apiStatus&quot;: &quot;pending&quot;
+}</pre></td>
+    <td><a href="bigbuy/CP12.png">Ảnh UI</a></td></tr><tr><td><strong class="FAIL">FAIL</strong> CP13<br>Giỏ phải trống sau thanh toán qua điều hướng SPA<br>FR-08 AUT</td>
+    <td><pre>{
+  &quot;empty&quot;: true,
+  &quot;rows&quot;: 0,
+  &quot;units&quot;: 0
+}</pre></td><td><pre>{
+  &quot;empty&quot;: false,
+  &quot;rows&quot;: 2,
+  &quot;units&quot;: 2
+}</pre></td>
+    <td><a href="bigbuy/CP13.png">Ảnh UI</a></td></tr></tbody></table>
+    <details><summary>Nhật ký thao tác và API</summary><pre>[
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:19.201Z&quot;,
+    &quot;kind&quot;: &quot;setup&quot;,
+    &quot;data&quot;: &quot;Backend đã seed. Browser profile mới.&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:19.737Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP01&quot;,
+      &quot;title&quot;: &quot;Phiên mới, giỏ trống&quot;,
+      &quot;requirement&quot;: &quot;FR-07&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/cart&quot;,
+        &quot;rows&quot;: 0,
+        &quot;token&quot;: false
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/cart&quot;,
+        &quot;rows&quot;: 0,
+        &quot;token&quot;: false
+      },
+      &quot;image&quot;: &quot;CP01.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:19.870Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP02&quot;,
+      &quot;title&quot;: &quot;Mở form đăng nhập&quot;,
+      &quot;requirement&quot;: &quot;FR-02&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;labels&quot;: [
+          &quot;Username&quot;,
+          &quot;Mật khẩu&quot;
+        ],
+        &quot;submit&quot;: true
+      },
+      &quot;actual&quot;: {
+        &quot;labels&quot;: [
+          &quot;Username&quot;,
+          &quot;Mật khẩu&quot;
+        ],
+        &quot;submit&quot;: true
+      },
+      &quot;image&quot;: &quot;CP02.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:20.003Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP03&quot;,
+      &quot;title&quot;: &quot;API đăng nhập chấp nhận tài khoản seed&quot;,
+      &quot;requirement&quot;: &quot;FR-02&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;image&quot;: &quot;CP03.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:20.081Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP04&quot;,
+      &quot;title&quot;: &quot;Về trang chủ và hiện lời chào&quot;,
+      &quot;requirement&quot;: &quot;FR-02&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+        &quot;logout&quot;: true
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+        &quot;logout&quot;: true
+      },
+      &quot;image&quot;: &quot;CP04.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:20.150Z&quot;,
+    &quot;kind&quot;: &quot;action&quot;,
+    &quot;data&quot;: &quot;Thêm một Tai nghe AirPods Pro 2&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:21.920Z&quot;,
+    &quot;kind&quot;: &quot;action&quot;,
+    &quot;data&quot;: &quot;Thêm một Bàn phím cơ Keychron Q1&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:22.913Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP05&quot;,
+      &quot;title&quot;: &quot;Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính&quot;,
+      &quot;requirement&quot;: &quot;FR-07&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;lines&quot;: 2,
+        &quot;units&quot;: 2,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;unitPrice&quot;: 6000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;unitPrice&quot;: 4000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;subtotal&quot;: 10000000
+      },
+      &quot;actual&quot;: {
+        &quot;lines&quot;: 2,
+        &quot;units&quot;: 2,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;unitPrice&quot;: 6000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;unitPrice&quot;: 4000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;subtotal&quot;: 10000000
+      },
+      &quot;image&quot;: &quot;CP05.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.047Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP06&quot;,
+      &quot;title&quot;: &quot;Checkout khớp giỏ hàng và tổng tiền&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/checkout&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;inputTotal&quot;: 10000000,
+        &quot;payable&quot;: 10000000
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/checkout&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;inputTotal&quot;: 10000000,
+        &quot;payable&quot;: 10000000
+      },
+      &quot;image&quot;: &quot;CP06.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.091Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP07&quot;,
+      &quot;title&quot;: &quot;Ô tổng tiền phải khóa chỉnh sửa&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;expected&quot;: {
+        &quot;editable&quot;: false,
+        &quot;total&quot;: 10000000
+      },
+      &quot;actual&quot;: {
+        &quot;editable&quot;: true,
+        &quot;total&quot;: 10000000
+      },
+      &quot;category&quot;: &quot;AUT&quot;,
+      &quot;image&quot;: &quot;CP07.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.204Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP08&quot;,
+      &quot;title&quot;: &quot;Backend áp dụng BIGBUY&quot;,
+      &quot;requirement&quot;: &quot;FR-09&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;image&quot;: &quot;CP08.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.257Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP09&quot;,
+      &quot;title&quot;: &quot;Giảm 50.000 và cập nhật số tiền thanh toán&quot;,
+      &quot;requirement&quot;: &quot;FR-09&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;discount&quot;: 50000,
+        &quot;payable&quot;: 9950000
+      },
+      &quot;actual&quot;: {
+        &quot;discount&quot;: 50000,
+        &quot;payable&quot;: 9950000
+      },
+      &quot;image&quot;: &quot;CP09.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.370Z&quot;,
+    &quot;kind&quot;: &quot;api&quot;,
+    &quot;data&quot;: {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;path&quot;: &quot;/api/checkout&quot;,
+      &quot;status&quot;: 200,
+      &quot;orderId&quot;: 1
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.370Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP10&quot;,
+      &quot;title&quot;: &quot;Checkout trả mã đơn đang kiểm thử&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;ok&quot;: true,
+        &quot;validOrderId&quot;: true
+      },
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;validOrderId&quot;: true
+      },
+      &quot;image&quot;: &quot;CP10.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.424Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP11&quot;,
+      &quot;title&quot;: &quot;Thông báo thanh toán thành công&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;image&quot;: &quot;CP11.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.548Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP12&quot;,
+      &quot;title&quot;: &quot;Đơn vừa tạo trong Profile&quot;,
+      &quot;requirement&quot;: &quot;FR-08 / FR-10&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/profile&quot;,
+        &quot;orderId&quot;: 1,
+        &quot;uiTotal&quot;: 9950000,
+        &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+        &quot;apiTotal&quot;: 9950000,
+        &quot;apiStatus&quot;: &quot;pending&quot;
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/profile&quot;,
+        &quot;orderId&quot;: 1,
+        &quot;uiTotal&quot;: 9950000,
+        &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+        &quot;apiTotal&quot;: 9950000,
+        &quot;apiStatus&quot;: &quot;pending&quot;
+      },
+      &quot;image&quot;: &quot;CP12.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.651Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP13&quot;,
+      &quot;title&quot;: &quot;Giỏ phải trống sau thanh toán qua điều hướng SPA&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;expected&quot;: {
+        &quot;empty&quot;: true,
+        &quot;rows&quot;: 0,
+        &quot;units&quot;: 0
+      },
+      &quot;actual&quot;: {
+        &quot;empty&quot;: false,
+        &quot;rows&quot;: 2,
+        &quot;units&quot;: 2
+      },
+      &quot;category&quot;: &quot;AUT&quot;,
+      &quot;image&quot;: &quot;CP13.png&quot;
+    }
+  }
+]</pre></details></section>
+    <section><h2>edited-total · FAIL</h2>
+    <p><a href="edited-total/backend.log">Backend log</a></p>
+    <table><thead><tr><th>Checkpoint</th><th>Expected</th><th>Actual</th><th>Evidence</th></tr></thead>
+    <tbody><tr><td><strong class="PASS">PASS</strong> CP01<br>Phiên mới, giỏ trống<br>FR-07 </td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/cart&quot;,
+  &quot;rows&quot;: 0,
+  &quot;token&quot;: false
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/cart&quot;,
+  &quot;rows&quot;: 0,
+  &quot;token&quot;: false
+}</pre></td>
+    <td><a href="edited-total/CP01.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP02<br>Mở form đăng nhập<br>FR-02 </td>
+    <td><pre>{
+  &quot;labels&quot;: [
+    &quot;Username&quot;,
+    &quot;Mật khẩu&quot;
+  ],
+  &quot;submit&quot;: true
+}</pre></td><td><pre>{
+  &quot;labels&quot;: [
+    &quot;Username&quot;,
+    &quot;Mật khẩu&quot;
+  ],
+  &quot;submit&quot;: true
+}</pre></td>
+    <td><a href="edited-total/CP02.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP03<br>API đăng nhập chấp nhận tài khoản seed<br>FR-02 </td>
+    <td><pre>200</pre></td><td><pre>200</pre></td>
+    <td><a href="edited-total/CP03.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP04<br>Về trang chủ và hiện lời chào<br>FR-02 </td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/&quot;,
+  &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+  &quot;logout&quot;: true
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/&quot;,
+  &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+  &quot;logout&quot;: true
+}</pre></td>
+    <td><a href="edited-total/CP04.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP05<br>Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính<br>FR-07 </td>
+    <td><pre>{
+  &quot;lines&quot;: 2,
+  &quot;units&quot;: 2,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;unitPrice&quot;: 6000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;unitPrice&quot;: 4000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;subtotal&quot;: 10000000
+}</pre></td><td><pre>{
+  &quot;lines&quot;: 2,
+  &quot;units&quot;: 2,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;unitPrice&quot;: 6000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;unitPrice&quot;: 4000000,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;subtotal&quot;: 10000000
+}</pre></td>
+    <td><a href="edited-total/CP05.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP06<br>Checkout khớp giỏ hàng và tổng tiền<br>FR-08 </td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/checkout&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;inputTotal&quot;: 10000000,
+  &quot;payable&quot;: 10000000
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/checkout&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 6000000
+    },
+    {
+      &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;lineTotal&quot;: 4000000
+    }
+  ],
+  &quot;inputTotal&quot;: 10000000,
+  &quot;payable&quot;: 10000000
+}</pre></td>
+    <td><a href="edited-total/CP06.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP07<br>Tiền đề của case thử sửa giá trên UI<br>FR-08 </td>
+    <td><pre>1</pre></td><td><pre>1</pre></td>
+    <td><a href="edited-total/CP07.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP10<br>Checkout trả mã đơn đang kiểm thử<br>FR-08 </td>
+    <td><pre>{
+  &quot;ok&quot;: true,
+  &quot;validOrderId&quot;: true
+}</pre></td><td><pre>{
+  &quot;ok&quot;: true,
+  &quot;validOrderId&quot;: true
+}</pre></td>
+    <td><a href="edited-total/CP10.png">Ảnh UI</a></td></tr><tr><td><strong class="PASS">PASS</strong> CP11<br>Thông báo thanh toán thành công<br>FR-08 </td>
+    <td><pre>true</pre></td><td><pre>true</pre></td>
+    <td><a href="edited-total/CP11.png">Ảnh UI</a></td></tr><tr><td><strong class="FAIL">FAIL</strong> CP12<br>Đơn lưu phải dùng tổng tính từ giỏ<br>FR-08 AUT</td>
+    <td><pre>{
+  &quot;path&quot;: &quot;/profile&quot;,
+  &quot;orderId&quot;: 1,
+  &quot;uiTotal&quot;: 10000000,
+  &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+  &quot;apiTotal&quot;: 10000000,
+  &quot;apiStatus&quot;: &quot;pending&quot;
+}</pre></td><td><pre>{
+  &quot;path&quot;: &quot;/profile&quot;,
+  &quot;orderId&quot;: 1,
+  &quot;uiTotal&quot;: 1,
+  &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+  &quot;apiTotal&quot;: 1,
+  &quot;apiStatus&quot;: &quot;pending&quot;
+}</pre></td>
+    <td><a href="edited-total/CP12.png">Ảnh UI</a></td></tr></tbody></table>
+    <details><summary>Nhật ký thao tác và API</summary><pre>[
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:23.836Z&quot;,
+    &quot;kind&quot;: &quot;setup&quot;,
+    &quot;data&quot;: &quot;Backend đã seed. Browser profile mới.&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:24.366Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP01&quot;,
+      &quot;title&quot;: &quot;Phiên mới, giỏ trống&quot;,
+      &quot;requirement&quot;: &quot;FR-07&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/cart&quot;,
+        &quot;rows&quot;: 0,
+        &quot;token&quot;: false
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/cart&quot;,
+        &quot;rows&quot;: 0,
+        &quot;token&quot;: false
+      },
+      &quot;image&quot;: &quot;CP01.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:24.454Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP02&quot;,
+      &quot;title&quot;: &quot;Mở form đăng nhập&quot;,
+      &quot;requirement&quot;: &quot;FR-02&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;labels&quot;: [
+          &quot;Username&quot;,
+          &quot;Mật khẩu&quot;
+        ],
+        &quot;submit&quot;: true
+      },
+      &quot;actual&quot;: {
+        &quot;labels&quot;: [
+          &quot;Username&quot;,
+          &quot;Mật khẩu&quot;
+        ],
+        &quot;submit&quot;: true
+      },
+      &quot;image&quot;: &quot;CP02.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:24.555Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP03&quot;,
+      &quot;title&quot;: &quot;API đăng nhập chấp nhận tài khoản seed&quot;,
+      &quot;requirement&quot;: &quot;FR-02&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;image&quot;: &quot;CP03.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:24.630Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP04&quot;,
+      &quot;title&quot;: &quot;Về trang chủ và hiện lời chào&quot;,
+      &quot;requirement&quot;: &quot;FR-02&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+        &quot;logout&quot;: true
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;greeting&quot;: &quot;Chào, Test User&quot;,
+        &quot;logout&quot;: true
+      },
+      &quot;image&quot;: &quot;CP04.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:24.703Z&quot;,
+    &quot;kind&quot;: &quot;action&quot;,
+    &quot;data&quot;: &quot;Thêm một Tai nghe AirPods Pro 2&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:25.770Z&quot;,
+    &quot;kind&quot;: &quot;action&quot;,
+    &quot;data&quot;: &quot;Thêm một Bàn phím cơ Keychron Q1&quot;
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:26.812Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP05&quot;,
+      &quot;title&quot;: &quot;Dòng giỏ, đơn giá, số lượng, thành tiền và tổng tạm tính&quot;,
+      &quot;requirement&quot;: &quot;FR-07&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;lines&quot;: 2,
+        &quot;units&quot;: 2,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;unitPrice&quot;: 6000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;unitPrice&quot;: 4000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;subtotal&quot;: 10000000
+      },
+      &quot;actual&quot;: {
+        &quot;lines&quot;: 2,
+        &quot;units&quot;: 2,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;unitPrice&quot;: 6000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;unitPrice&quot;: 4000000,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;subtotal&quot;: 10000000
+      },
+      &quot;image&quot;: &quot;CP05.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:26.914Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP06&quot;,
+      &quot;title&quot;: &quot;Checkout khớp giỏ hàng và tổng tiền&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/checkout&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;inputTotal&quot;: 10000000,
+        &quot;payable&quot;: 10000000
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/checkout&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;name&quot;: &quot;Tai nghe AirPods Pro 2&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 6000000
+          },
+          {
+            &quot;name&quot;: &quot;Bàn phím cơ Keychron Q1&quot;,
+            &quot;quantity&quot;: 1,
+            &quot;lineTotal&quot;: 4000000
+          }
+        ],
+        &quot;inputTotal&quot;: 10000000,
+        &quot;payable&quot;: 10000000
+      },
+      &quot;image&quot;: &quot;CP06.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:26.962Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP07&quot;,
+      &quot;title&quot;: &quot;Tiền đề của case thử sửa giá trên UI&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: 1,
+      &quot;actual&quot;: 1,
+      &quot;image&quot;: &quot;CP07.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:27.088Z&quot;,
+    &quot;kind&quot;: &quot;api&quot;,
+    &quot;data&quot;: {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;path&quot;: &quot;/api/checkout&quot;,
+      &quot;status&quot;: 200,
+      &quot;orderId&quot;: 1
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:27.089Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP10&quot;,
+      &quot;title&quot;: &quot;Checkout trả mã đơn đang kiểm thử&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: {
+        &quot;ok&quot;: true,
+        &quot;validOrderId&quot;: true
+      },
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;validOrderId&quot;: true
+      },
+      &quot;image&quot;: &quot;CP10.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:27.143Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP11&quot;,
+      &quot;title&quot;: &quot;Thông báo thanh toán thành công&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;image&quot;: &quot;CP11.png&quot;
+    }
+  },
+  {
+    &quot;time&quot;: &quot;2026-12-08T14:51:27.265Z&quot;,
+    &quot;kind&quot;: &quot;checkpoint&quot;,
+    &quot;data&quot;: {
+      &quot;id&quot;: &quot;CP12&quot;,
+      &quot;title&quot;: &quot;Đơn lưu phải dùng tổng tính từ giỏ&quot;,
+      &quot;requirement&quot;: &quot;FR-08&quot;,
+      &quot;status&quot;: &quot;FAIL&quot;,
+      &quot;expected&quot;: {
+        &quot;path&quot;: &quot;/profile&quot;,
+        &quot;orderId&quot;: 1,
+        &quot;uiTotal&quot;: 10000000,
+        &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+        &quot;apiTotal&quot;: 10000000,
+        &quot;apiStatus&quot;: &quot;pending&quot;
+      },
+      &quot;actual&quot;: {
+        &quot;path&quot;: &quot;/profile&quot;,
+        &quot;orderId&quot;: 1,
+        &quot;uiTotal&quot;: 1,
+        &quot;uiStatus&quot;: &quot;Chờ xác nhận&quot;,
+        &quot;apiTotal&quot;: 1,
+        &quot;apiStatus&quot;: &quot;pending&quot;
+      },
+      &quot;category&quot;: &quot;AUT&quot;,
+      &quot;image&quot;: &quot;CP12.png&quot;
+    }
+  }
+]</pre></details></section></html>
