@@ -46,4 +46,4 @@ Each run writes to `tools/browser-use/test-summary/complex-checkout/agent-<times
 | `*-order.json` and `*.png` | IDs from the checkout responses, matching profile rows, and failure evidence |
 | `recording.json` | Path to the native action trace for this run |
 
-Keep the screenshots beside `report.html` so its links work. Add the unlisted YouTube link here after making the narrated recording.
+Keep the screenshots beside `report.html` so its links work. [Watch the Browser Use end-to-end checkout demo](https://youtu.be/80DbCZ3ZG94).

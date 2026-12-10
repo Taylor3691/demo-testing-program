@@ -103,5 +103,6 @@ See the [application requirements](../../eshop-sut/README.md) and
 | Record and playback | None |
 | Checkpoints/assertions | [Browser Use checkpoints/assertions](https://youtu.be/pb858hoK9Q8) |
 | Data-driven | [Browser Use data-driven testing](https://youtu.be/YqiCXjU28Lw) |
+| Complex checkout | [Browser Use end-to-end checkout](https://youtu.be/80DbCZ3ZG94) |
 
 &nbsp;
