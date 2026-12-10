@@ -4,6 +4,8 @@ This folder will demonstrate Browser Use against the repository's e-shop
 application using the **Browser Use CLI**. The
 [agent-driven checkpoints/assertions demo](test-cases/basic-test/README.md)
 and [data-driven login demo](test-cases/data-driven/README.md) are available.
+The [complex checkout demo](test-cases/complex/end-to-end-checkout/README.md)
+combines a checkout dataset with assertions across several pages.
 You prompt Codex or Claude; the agent inspects the page, chooses
 actions, and calls the CLI live. Browser control comes from the CLI; explicit
 comparisons and reports are custom Python helpers. Manual record/playback is
@@ -21,6 +23,7 @@ browser-use/
 |-- test-data/
 |-- test-cases/
 |   |-- basic-test/
+|   |-- complex/end-to-end-checkout/
 |   |-- data-driven/
 |   `-- agent-workflows/
 |-- test-run/
@@ -37,6 +40,7 @@ browser-use/
 | `prompts/` | Reusable task instructions, constraints, and expected outcomes referenced by demos. |
 | `test-data/` | Sample inputs and expected outcomes for data-driven examples. |
 | `test-cases/basic-test/` | Introductory examples of a small browser task with explicit success criteria. |
+| `test-cases/complex/end-to-end-checkout/` | Dataset, assertion helpers, and run instructions for the checkout assignment. |
 | `test-cases/data-driven/` | Examples that run a task with multiple inputs from `test-data/`. |
 | `test-cases/agent-workflows/` | Multistep tasks combining navigation, decisions, and checks of the final outcome. |
 | `test-run/` | Runner scripts, execution commands, and instructions for running selected demos. |

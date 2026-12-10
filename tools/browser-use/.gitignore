@@ -1,4 +1,5 @@
 .runtime/
 __pycache__/
 test-summary/assertions/
+test-summary/complex-checkout/
 agent-workspace/recordings/

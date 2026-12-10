@@ -1,4 +1,8 @@
-param([string]$BaseUrl = 'http://localhost:5173', [switch]$NewSession)
+param(
+    [string]$BaseUrl = 'http://localhost:5173',
+    [switch]$NewSession,
+    [ValidateSet('assertions', 'complex-checkout')][string]$Demo = 'assertions'
+)
 
 $ErrorActionPreference = 'Stop'
 Get-Command browser-use -ErrorAction Stop | Out-Null
@@ -38,22 +42,23 @@ if (-not (Test-DemoChrome)) {
 
 # Setup configures a connection only. The agent will perform the test live.
 $sessionPath = Join-Path $runtimeDir 'session.json'
+$daemonName = "eshop-$Demo-headed"
 if (-not $NewSession -and (Test-Path -LiteralPath $sessionPath)) {
     $previous = Get-Content -LiteralPath $sessionPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($previous.base_url -eq $BaseUrl.TrimEnd('/')) {
+    if ($previous.base_url -eq $BaseUrl.TrimEnd('/') -and $previous.daemon_name -eq $daemonName) {
         Write-Output "Existing demo session: $sessionPath"
         Write-Output "Evidence: $($previous.evidence_dir)"
-        Write-Output 'Ready. Paste the assertions prompt into your coding agent.'
+        Write-Output "Ready. Paste the $Demo demo prompt into your coding agent."
         return
     }
 }
 $runId = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
-$evidenceDir = Join-Path $toolDir "test-summary/assertions/agent-$runId"
+$evidenceDir = Join-Path $toolDir "test-summary/$Demo/agent-$runId"
 New-Item -ItemType Directory -Path $evidenceDir -Force | Out-Null
 $session = [ordered]@{
     base_url = $BaseUrl.TrimEnd('/')
     cdp_url = $endpoint
-    daemon_name = 'eshop-assertions-headed'
+    daemon_name = $daemonName
     harness_home = (Join-Path $runtimeDir 'harness')
     agent_workspace = (Join-Path $toolDir 'agent-workspace')
     evidence_dir = $evidenceDir
@@ -61,4 +66,4 @@ $session = [ordered]@{
 $session | ConvertTo-Json | Set-Content -LiteralPath $sessionPath -Encoding UTF8
 Write-Output "Demo session: $sessionPath"
 Write-Output "Evidence: $evidenceDir"
-Write-Output 'Ready. Paste the assertions prompt into your coding agent.'
+Write-Output "Ready. Paste the $Demo demo prompt into your coding agent."
