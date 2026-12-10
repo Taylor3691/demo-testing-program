@@ -88,3 +88,9 @@ Các ảnh hiện có là bằng chứng từ lượt chạy trước. Khi nộp
 ## Link video demo 
  https://youtu.be/bQv6WbT12aU
 
+
+ # Puppeteer Complex Flow: kiểm thử checkout EShop
+
+Về mặt kỹ thuật, Puppeteer đóng vai trò là một thư viện điều khiển trình duyệt thuần túy thay vì một framework kiểm thử đóng gói hoàn chỉnh như Cypress hay Playwright. Do đó, công cụ này không hỗ trợ giao diện ghi thao tác trực tiếp mà phải thông qua Chrome DevTools Recorder để xuất mã nguồn, sau đó lập trình viên tự viết thêm các bước xác minh (Checkpoint) nghiệp vụ. Tương tự, đối với Data-Driven Testing, Puppeteer cũng không tự động đọc dữ liệu từ file Excel hay CSV để chạy lặp kịch bản.
+Tóm lại, để triển khai Data-Driven Testing và Checkpoint trên Puppeteer, người dùng bắt buộc phải lập trình thủ công và kết hợp với các thư viện bên ngoài (như Jest, Mocha, xlsx). Trong phạm vi tìm hiểu các tính năng gốc của công cụ ở bài báo cáo này, nhóm em xin phép lược bỏ phần video demo cho hai tính năng mở rộng kể trên.
+
