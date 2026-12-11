@@ -260,8 +260,8 @@ hãy viết giúp tôi readme cho 2 tool, cách chạy, này demo test chức n�
 
 Đã viết README riêng cho hai tool:
 
-- [Midscene](tools/midscene/README.md)
-- [Stagehand](tools/stagehand/README.md)
+- [Midscene](README.md#midscene-cơ-bản)
+- [Stagehand](README.md#stagehand-cơ-bản)
 
 Mỗi README gồm giới thiệu, cấu trúc thư mục, yêu cầu cài đặt, cách chạy, chức năng kiểm thử, kết quả mong đợi và xử lý lỗi thường gặp. Phần **Video demo** đã để trống link để bạn điền.
 
@@ -1041,8 +1041,94 @@ hãy trích xuất các cuộc trò chuyện liên qua tới repo này, tạo ch
 >
 > Commit scripts, datasets và cấu hình lên GitHub. README gồm mục tiêu, bước kiểm thử, expected theo FR, reset, link video và cách chạy lại. Lưu bằng chứng Pass/Fail với bước tái hiện, expected/actual và FR cho lỗi AUT. Kết hợp tối thiểu hai kỹ thuật kiểm thử cơ bản. Lưu tất cả prompt AI. Cấu trúc đề xuất: `tools/<tool-name>/test-cases/complex/end-to-end-checkout/` với README, tests và data.
 
-### Prompt của script gửi model
+### Các lượt chỉnh tiếp theo
 
-- Stagehand `observe()`: `Click the Thêm vào giỏ button in the product card with heading "<tên sản phẩm>".`
-- Midscene `aiTap()`: `The blue Thêm vào giỏ button on the card titled "<tên sản phẩm>".`
-- Hai giá trị thay vào `<tên sản phẩm>` ở từng case và lượt chạy: `Tai nghe AirPods Pro 2` rồi `Bàn phím cơ Keychron Q1`. Tool bổ sung prompt hệ thống của SDK và ngữ cảnh giao diện để định vị.
+Các yêu cầu dài hoặc lặp lại được tóm tắt. Các prompt assertion của Midscene và mẫu prompt định vị trong code được chép nguyên văn.
+
+> tại sao lại quay 2 case
+>
+> fr08 đâu raa
+>
+> bạn dùng 2 kỹ thuật record playback và assertion cho 2 tool hay data driven và asaertion
+
+Kết quả là luồng `bigbuy` bao phủ toàn bộ giao dịch với dữ liệu hợp lệ. Luồng `edited-total` dùng phiên và Backend đã seed riêng để kiểm tra giá trị đơn khi người dùng sửa ô tổng. [Dataset checkout](tools/shared/end-to-end-checkout/data/checkout.json) · [Bảng checkpoint và mã FR](README.md#reset-checkpoint-và-báo-cáo)
+
+#### Hoàn thiện bản Record & Playback của Midscene
+
+> phần midscene thì dùng record anh playback trên extension trong chrome với assertion để demo đi, còn stagehand thì dùng data driven và assertion
+>
+> midscene chỉ có tính năng record thôi, thì có file yaml rồi làm gì nữa
+>
+> thêm assertion giúp tôi
+>
+> tạo script để tôi giải thích thêm assertion vào yaml này
+>
+> rồi làm sao chạy file yaml đó
+
+Prompt thêm assertion đi kèm YAML do người dùng cung cấp, gồm đăng nhập, thêm hàng, dùng coupon và xác minh đơn ở Profile. Bản cuối dùng Chrome extension để Record và CLI để Playback. Codex bổ sung chờ trạng thái theo UI, định vị theo tên sản phẩm, các kiểm tra số tiền và checkpoint giỏ sau thanh toán. Ở Profile, assertion kiểm tra đơn duy nhất trên tài khoản vừa seed nên không phụ thuộc mã đơn `#1` trong YAML ban đầu. [YAML phát lại](tools/midscene/test-cases/complex/end-to-end-checkout/recorded-checkout.yaml)
+
+> tại sao vẫn fail
+
+Log người dùng gửi ghi `Assertion failed: FR-08: Giỏ phải trống sau thanh toán thành công.` Ảnh trong report cho thấy hai dòng AirPods và Keychron còn trong giỏ. Checkout và Profile đã qua các checkpoint trước đó. Kết quả Fail được giữ theo FR-08.
+
+#### Chuẩn bị demo Stagehand, môi trường và bản nộp
+
+> tôi sẽ tự quay video, bạn hãy tạo tôi script kịch bản
+>
+> cho tôi kịch bản chi tiết hơn, không cần phải 8p, chỉ cần khoảng 5p thôi cũng đc, có demo dễ theo dõi, kịch bản cũ toàn là là lý thuyết nói không
+>
+> chỉnh lại kịch bản của stage hand là mới đầu giới thiệu rằng nó không có chức năng record and playback nên sẽ demo bằng data driven và assert, sau đó mở file json data ra nói giới thiệu, sau đó mở code phần chạy test ra giới thiệu và giải thích sơ lược, sau đó chạy test, sau đó kết luận, làm cho tôi kịch bản như vậy
+
+Các yêu cầu tiếp theo đề nghị viết lời thoại chi tiết hơn, chạy Web trên cổng khác vì cổng `3000` đang bận, reset database trước khi demo và kiểm tra lệnh Stagehand có `HEADLESS=false`, `CHECKOUT_API_PORT=3002`, `CHECKOUT_WEB_PORT=5176`, `CHECKOUT_INTERACTION=ai` cùng thư mục report riêng. Codex tổ chức phần demo theo thứ tự JSON → code → chạy test → đọc checkpoint trong report. [Runner Stagehand](tools/stagehand/test-cases/complex/end-to-end-checkout/tests/checkout.ts) · [Lệnh chạy từng công cụ](README.md#chạy-complex-checkout)
+
+> sửa lại cấu trúc thư mục src cho chuẩn chỉnh để tôi nộp src, chỉ phần midscene và stagehand
+>
+> thêm phần AILOG cho làm phần này
+>
+> không bỏ code vô thư mục src, nó nằm trong thư mục tool là đúng rồi, đó là quy ước nhóm tôi
+>
+> gộp chung 1 ailog duy nhất thôi nằm ở root á, còn trong thư mục thì ko cần, readme cũng vậy
+
+Gói nộp giữ cấu trúc nhóm dùng trong repo. Mã nằm ở `tools/midscene/` và `tools/stagehand/`, còn dataset và runner dùng chung ở `tools/shared/`. EShop Web và Backend chạy từ `eshop-sut/` cạnh `tools/`. README và nhật ký AI được gộp vào hai file ở thư mục gốc. [README của gói nộp](README.md)
+
+### Prompt trong lúc chạy kiểm thử
+
+#### Midscene · Record & Playback
+
+`aiTap`, `aiInput` và `aiScroll` dùng mô tả mục tiêu trong YAML. Những bước bấm thêm hàng và điều hướng quan trọng có XPath cụ thể. `aiWaitFor` đợi lời chào, trạng thái giỏ, kết quả coupon, thông báo thanh toán và lịch sử đơn. Bảng dưới ghi nguyên văn tám prompt `aiAssert`. Danh sách đầy đủ các mô tả thao tác, điều kiện chờ và assertion nằm trong [YAML phát lại](tools/midscene/test-cases/complex/end-to-end-checkout/recorded-checkout.yaml).
+
+| Checkpoint | Prompt `aiAssert` |
+| --- | --- |
+| `login_form` | The login form shows the Username and Mật khẩu fields and the Sign In button. |
+| `product_catalog` | The product list page shows products such as iPhone 15 Pro Max, Samsung Galaxy S24 Ultra, MacBook Pro M3, AirPods Pro 2 and Keychron Q1. |
+| `cart_items_and_subtotal` | The cart table has exactly two rows. AirPods Pro 2 has quantity 1 and a line total of 6,000,000 VND. Keychron Q1 has quantity 1 and a line total of 4,000,000 VND. Tổng tạm tính is 10,000,000 VND. Accept commas or dots as digit separators. |
+| `checkout_before_coupon` | The Xác Nhận Đơn Hàng page lists one AirPods Pro 2 and one Keychron Q1 and the total before discounts is 10,000,000 VND. |
+| `bigbuy_discount_and_payable` | BIGBUY is applied successfully. Tiết kiệm shows 50,000 VND and Tổng thanh toán shows 9,950,000 VND. Accept commas or dots as digit separators. |
+| `checkout_success` | The page displays Thanh toán thành công! |
+| `saved_order_total_and_status` | In Lịch sử đơn hàng, the only order on the freshly seeded account has a total of 9,950,000 VND and the status Chờ xác nhận in the same row. Accept commas or dots as digit separators. |
+| `cart_cleared_after_payment` | The cart page displays Giỏ hàng của bạn đang trống and contains zero product rows. |
+
+Bản Midscene SDK chạy đối chiếu dùng mẫu `aiTap()` bên dưới. [Runner Midscene SDK](tools/midscene/test-cases/complex/end-to-end-checkout/tests/checkout.mjs)
+
+```text
+The blue Thêm vào giỏ button on the card titled "${name}".
+```
+
+#### Stagehand · Data-Driven Testing
+
+Ở chế độ `ai`, runner đưa prompt sau vào `observe()` để xác định thao tác thêm hàng. `${name}` lần lượt nhận `Tai nghe AirPods Pro 2` và `Bàn phím cơ Keychron Q1` từ dataset. `act()` thực thi click mà `observe()` trả về. [Runner Stagehand](tools/stagehand/test-cases/complex/end-to-end-checkout/tests/checkout.ts)
+
+```text
+Click the Thêm vào giỏ button in the product card with heading "${name}".
+```
+
+Runner JavaScript dùng chung kiểm tra số tiền, số lượng, trạng thái giỏ và đơn hàng bằng assertions trên UI và response API. Expected lấy từ dataset và yêu cầu FR. [Runner dùng chung](tools/shared/end-to-end-checkout/checkout.mjs) · [Dataset checkout](tools/shared/end-to-end-checkout/data/checkout.json)
+
+### Kết quả đối chiếu
+
+| Lượt chạy | Kết quả |
+| --- | --- |
+| Midscene · Playback YAML | 7 assertion Pass, 1 Fail. Khi mở lại giỏ sau thanh toán trong cùng phiên, vẫn có 2 dòng sản phẩm. FR-08 yêu cầu giỏ trống. |
+| Stagehand · `bigbuy` và `edited-total` | 20 checkpoint Pass, 3 Fail do FR-08. `bigbuy` CP07 phát hiện ô tổng có thể sửa, CP13 phát hiện giỏ còn 2 dòng. `edited-total` CP12 phát hiện đơn lưu 1 VND, trong khi số tiền tính từ giỏ là 10.000.000 VND. |
+
+Để kiểm tra lại từng kết quả, chạy test theo [README](README.md#chạy-complex-checkout) và mở đường dẫn report được in trong terminal.
