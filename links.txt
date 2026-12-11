@@ -26,7 +26,8 @@
    Link: https://www.youtube.com/watch?v=fIPrAvGE5W4
 
 5. Stagehand & Midscene:
-   Link: https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3
+   Link Midscene:  https://youtu.be/_yRk_AkyJx0
+   Link Stagehand: https://youtu.be/L2QAl7LLgk8
 
 6. Selenium:
    Link: https://www.youtube.com/watch?v=nB9v7bolzTw
@@ -73,7 +74,7 @@ Quy cách & Kịch bản thực hiện:
    - Data-Driven Testing: https://youtu.be/wi1Q09FtmWw
 
 5. Stagehand & Midscene:
-   - Tổng hợp luồng EShop (Record, Checkpoints, Data, AI): https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
+   - Tổng hợp luồng EShop (Record, Checkpoints, Data, AI): https://youtu.be/1cZZMUjuqqU
 
 6. Selenium:
    - Record & Playback (Selenium IDE): https://youtu.be/0GxGxQp4OrY
@@ -115,6 +116,9 @@ Quy cách:
 4. testRigor:
    - E2E Checkout: https://www.youtube.com/watch?v=WuLM3l9_n9Y
 
+5. Stagehand & Midscene:
+   - Stagehand: https://youtu.be/-S3PRhj-RxA
+   - Midscene: https://youtu.be/d9MQGXgdpHE
 5. Stagehand:
    - E2E Checkout: https://youtu.be/dW0bNU0pFtU
 
