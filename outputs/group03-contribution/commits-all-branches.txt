@@ -1,0 +1,773 @@
+ALL COMMITS — Taylor3691/demo-testing-program
+Repository: https://github.com/Taylor3691/demo-testing-program
+Extracted: 2026-10-30T19:15:39+07:00
+Branches: 6
+Unique commits: 48
+
+METHOD: All pages of the GitHub commits API were fetched using gh CLI for every remote branch. Shared SHAs are listed once, with all containing branches.
+
+BRANCH INDEX
+feat/midscene-stagehand: 24 reachable commits; HEAD c4df88514c005fa7d5fb49e79fd30a574f090f90
+feat/playwright-testRigor: 7 reachable commits; HEAD 2138012d2de9b5c143cfa243d17512a515c438a2
+feat/selenium-browseruse: 9 reachable commits; HEAD f20f1e91bfba2a6a02bede123bedb4e245b7fce9
+feature/Danh: 10 reachable commits; HEAD 41d706952df9b68c49fcad0f3e0011e44c73b2d0
+main: 5 reachable commits; HEAD 90a518b537421c6e2588e9af1121e340fd97a80b
+report: 14 reachable commits; HEAD fef57ca4f9c9ad644344462a90f8df267abe6000
+
+COMMITS (newest author date first)
+
+==========================================================================================
+commit f20f1e91bfba2a6a02bede123bedb4e245b7fce9
+Author: Toan <toan09833@gmail.com>
+GitHub author: vt-Toan
+Author date (UTC): 2026-10-30T07:17:35Z
+Committer: Toan <toan09833@gmail.com>
+Commit date (UTC): 2026-10-30T07:17:35Z
+Branches: feat/selenium-browseruse
+Parents: 65565714154f2b6907b4de08734c446afc0b77bf
+URL: https://github.com/Taylor3691/demo-testing-program/commit/f20f1e91bfba2a6a02bede123bedb4e245b7fce9
+
+Message:
+docs: add Selenium and Browser Use demo videos
+
+==========================================================================================
+commit fef57ca4f9c9ad644344462a90f8df267abe6000
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-30T05:01:10Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-30T05:01:10Z
+Branches: report
+Parents: 4f07133623c82eee1b237501b2339176678fd496
+URL: https://github.com/Taylor3691/demo-testing-program/commit/fef57ca4f9c9ad644344462a90f8df267abe6000
+
+Message:
+report: add demo sectiom and link demo
+
+==========================================================================================
+commit 65565714154f2b6907b4de08734c446afc0b77bf
+Author: Toan <toan09833@gmail.com>
+GitHub author: vt-Toan
+Author date (UTC): 2026-10-30T04:27:32Z
+Committer: Toan <toan09833@gmail.com>
+Commit date (UTC): 2026-10-30T04:27:32Z
+Branches: feat/selenium-browseruse
+Parents: 6aecea42dda52fdff84e4a40559474e1d7e26f0c
+URL: https://github.com/Taylor3691/demo-testing-program/commit/65565714154f2b6907b4de08734c446afc0b77bf
+
+Message:
+Add agent-driven Browser Use CLI assertions demo
+
+==========================================================================================
+commit 4f07133623c82eee1b237501b2339176678fd496
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-30T04:23:56Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-30T04:23:56Z
+Branches: report
+Parents: cdd95e4fff7642e926e934b78c77ea28e0fccc0c
+URL: https://github.com/Taylor3691/demo-testing-program/commit/4f07133623c82eee1b237501b2339176678fd496
+
+Message:
+report: add AI support section and compared chart
+
+==========================================================================================
+commit 6aecea42dda52fdff84e4a40559474e1d7e26f0c
+Author: Toan <toan09833@gmail.com>
+GitHub author: vt-Toan
+Author date (UTC): 2026-10-30T03:03:40Z
+Committer: Toan <toan09833@gmail.com>
+Commit date (UTC): 2026-10-30T03:03:40Z
+Branches: feat/selenium-browseruse
+Parents: e9e99a2cb64d5bdc2c4b0e2ac224b66e427f7b7d
+URL: https://github.com/Taylor3691/demo-testing-program/commit/6aecea42dda52fdff84e4a40559474e1d7e26f0c
+
+Message:
+Add Selenium checkpoints and assertions demo
+
+==========================================================================================
+commit e9e99a2cb64d5bdc2c4b0e2ac224b66e427f7b7d
+Author: Toan <toan09833@gmail.com>
+GitHub author: vt-Toan
+Author date (UTC): 2026-10-30T02:20:25Z
+Committer: Toan <toan09833@gmail.com>
+Commit date (UTC): 2026-10-30T02:20:25Z
+Branches: feat/selenium-browseruse
+Parents: 24521f208de4a4f36c2926eb05ca47441d93bcc1
+URL: https://github.com/Taylor3691/demo-testing-program/commit/e9e99a2cb64d5bdc2c4b0e2ac224b66e427f7b7d
+
+Message:
+Add Selenium CSV data-driven testing demo
+
+==========================================================================================
+commit cdd95e4fff7642e926e934b78c77ea28e0fccc0c
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-29T21:37:28Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-29T21:37:28Z
+Branches: report
+Parents: b4f455fbddad753277a002512d8c2da61fbbe76e
+URL: https://github.com/Taylor3691/demo-testing-program/commit/cdd95e4fff7642e926e934b78c77ea28e0fccc0c
+
+Message:
+report: add compared para before pipeline tool in order to get disscused about pipeline
+
+==========================================================================================
+commit b4f455fbddad753277a002512d8c2da61fbbe76e
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-29T21:29:39Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-29T21:29:39Z
+Branches: report
+Parents: a82fab249723927b6c82638b4b05776ff3935803
+URL: https://github.com/Taylor3691/demo-testing-program/commit/b4f455fbddad753277a002512d8c2da61fbbe76e
+
+Message:
+report: add section 4 and change layout of mermaid
+
+==========================================================================================
+commit a82fab249723927b6c82638b4b05776ff3935803
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-29T20:50:14Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-29T20:50:14Z
+Branches: report
+Parents: 114628eaae674dfd4ebe9f8da7cd6f51490067fe
+URL: https://github.com/Taylor3691/demo-testing-program/commit/a82fab249723927b6c82638b4b05776ff3935803
+
+Message:
+report: add section 3 compare include compare number of funcs, nuber of testing object and many other compared criteria
+
+==========================================================================================
+commit 114628eaae674dfd4ebe9f8da7cd6f51490067fe
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-29T20:20:26Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-29T20:20:26Z
+Branches: report
+Parents: 028c442444b7ae57b95f7382b257108367eccc41
+URL: https://github.com/Taylor3691/demo-testing-program/commit/114628eaae674dfd4ebe9f8da7cd6f51490067fe
+
+Message:
+video: collecting link video demo installation videos and basic flow videos
+
+==========================================================================================
+commit 028c442444b7ae57b95f7382b257108367eccc41
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-29T19:46:10Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-29T19:46:10Z
+Branches: report
+Parents: 64f0f06a096c682c2cc50e684a2b54fbb6f29895
+URL: https://github.com/Taylor3691/demo-testing-program/commit/028c442444b7ae57b95f7382b257108367eccc41
+
+Message:
+report: write section 1 introduction inlucde system architect, theory, installtion instruction
+
+==========================================================================================
+commit 64f0f06a096c682c2cc50e684a2b54fbb6f29895
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-29T18:25:11Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-29T18:25:11Z
+Branches: report
+Parents: 6c120845dd684f44e452663877bc7c5f07feaa73
+URL: https://github.com/Taylor3691/demo-testing-program/commit/64f0f06a096c682c2cc50e684a2b54fbb6f29895
+
+Message:
+report: define outline
+
+==========================================================================================
+commit 6c120845dd684f44e452663877bc7c5f07feaa73
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-29T16:16:48Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-29T16:16:48Z
+Branches: report
+Parents: 90a518b537421c6e2588e9af1121e340fd97a80b
+URL: https://github.com/Taylor3691/demo-testing-program/commit/6c120845dd684f44e452663877bc7c5f07feaa73
+
+Message:
+docs: init report and introduce page
+
+==========================================================================================
+commit c4df88514c005fa7d5fb49e79fd30a574f090f90
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:12:16Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:12:16Z
+Branches: feat/midscene-stagehand
+Parents: 63cd93f252b89af1f7ffab7cca1f42ee1eb1ecba
+URL: https://github.com/Taylor3691/demo-testing-program/commit/c4df88514c005fa7d5fb49e79fd30a574f090f90
+
+Message:
+docs(stagehand): add report and EShop screenshots
+
+==========================================================================================
+commit 63cd93f252b89af1f7ffab7cca1f42ee1eb1ecba
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:12:11Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:12:11Z
+Branches: feat/midscene-stagehand
+Parents: e560e839fdbae4bc4ecde6096a55a7bb44e2d5df
+URL: https://github.com/Taylor3691/demo-testing-program/commit/63cd93f252b89af1f7ffab7cca1f42ee1eb1ecba
+
+Message:
+docs(midscene): add report and shared EShop diagrams
+
+==========================================================================================
+commit e560e839fdbae4bc4ecde6096a55a7bb44e2d5df
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:38Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:38Z
+Branches: feat/midscene-stagehand
+Parents: 1d749dda5439e85a6bb42a5f32557cdfff853730
+URL: https://github.com/Taylor3691/demo-testing-program/commit/e560e839fdbae4bc4ecde6096a55a7bb44e2d5df
+
+Message:
+docs(stagehand): add EShop demo guide and video script
+
+==========================================================================================
+commit 1d749dda5439e85a6bb42a5f32557cdfff853730
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:38Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:38Z
+Branches: feat/midscene-stagehand
+Parents: c27de6bc8b9d4cb58cae8c438a27c2dee1e63200
+URL: https://github.com/Taylor3691/demo-testing-program/commit/1d749dda5439e85a6bb42a5f32557cdfff853730
+
+Message:
+feat(stagehand): add EShop demos and HTML reports
+
+==========================================================================================
+commit c27de6bc8b9d4cb58cae8c438a27c2dee1e63200
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:38Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:38Z
+Branches: feat/midscene-stagehand
+Parents: 5cad339648359ada311ef8d877304c0b492d5995
+URL: https://github.com/Taylor3691/demo-testing-program/commit/c27de6bc8b9d4cb58cae8c438a27c2dee1e63200
+
+Message:
+refactor(stagehand): expose SDK-typed model adapter for reuse
+
+==========================================================================================
+commit 5cad339648359ada311ef8d877304c0b492d5995
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:38Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:38Z
+Branches: feat/midscene-stagehand
+Parents: c2c8f91971f91a012513218d77a29f55148f5fc5
+URL: https://github.com/Taylor3691/demo-testing-program/commit/5cad339648359ada311ef8d877304c0b492d5995
+
+Message:
+docs(midscene): add EShop video demo script
+
+==========================================================================================
+commit c2c8f91971f91a012513218d77a29f55148f5fc5
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:38Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:38Z
+Branches: feat/midscene-stagehand
+Parents: 143a6acbd83434ef1c2b563b27d701bc1af400d0
+URL: https://github.com/Taylor3691/demo-testing-program/commit/c2c8f91971f91a012513218d77a29f55148f5fc5
+
+Message:
+feat(midscene): add data-driven login demo
+
+==========================================================================================
+commit 143a6acbd83434ef1c2b563b27d701bc1af400d0
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:38Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:38Z
+Branches: feat/midscene-stagehand
+Parents: ebfb7aa307d0acee166a55e909367f35efd7d59d
+URL: https://github.com/Taylor3691/demo-testing-program/commit/143a6acbd83434ef1c2b563b27d701bc1af400d0
+
+Message:
+feat(midscene): add EShop login and cart assertion cases
+
+==========================================================================================
+commit ebfb7aa307d0acee166a55e909367f35efd7d59d
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:37Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:37Z
+Branches: feat/midscene-stagehand
+Parents: c66844e74370b8a374cbf87ac01acbe0bd4401e0
+URL: https://github.com/Taylor3691/demo-testing-program/commit/ebfb7aa307d0acee166a55e909367f35efd7d59d
+
+Message:
+build(midscene): add CLI runner dependencies
+
+==========================================================================================
+commit c66844e74370b8a374cbf87ac01acbe0bd4401e0
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:37Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:37Z
+Branches: feat/midscene-stagehand
+Parents: 96d1986338eead2e3c5f5957754f5e6c20c30f39
+URL: https://github.com/Taylor3691/demo-testing-program/commit/c66844e74370b8a374cbf87ac01acbe0bd4401e0
+
+Message:
+docs(eshop): add setup guides and API specification
+
+==========================================================================================
+commit 96d1986338eead2e3c5f5957754f5e6c20c30f39
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:37Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:37Z
+Branches: feat/midscene-stagehand
+Parents: 5d93c837f0a23ccda01b0d706c7e39f325fce054
+URL: https://github.com/Taylor3691/demo-testing-program/commit/96d1986338eead2e3c5f5957754f5e6c20c30f39
+
+Message:
+feat(eshop): add mobile client
+
+==========================================================================================
+commit 5d93c837f0a23ccda01b0d706c7e39f325fce054
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:37Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:37Z
+Branches: feat/midscene-stagehand
+Parents: c36a0e0c91dee236fdda5d5eb110d417b4b49fae
+URL: https://github.com/Taylor3691/demo-testing-program/commit/5d93c837f0a23ccda01b0d706c7e39f325fce054
+
+Message:
+feat(eshop): add admin dashboard
+
+==========================================================================================
+commit c36a0e0c91dee236fdda5d5eb110d417b4b49fae
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:37Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:37Z
+Branches: feat/midscene-stagehand
+Parents: 164c207aa7435de62b30e18e45d7d86a431abedb
+URL: https://github.com/Taylor3691/demo-testing-program/commit/c36a0e0c91dee236fdda5d5eb110d417b4b49fae
+
+Message:
+feat(eshop): add customer web storefront
+
+==========================================================================================
+commit 164c207aa7435de62b30e18e45d7d86a431abedb
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-29T13:07:22Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-29T13:07:22Z
+Branches: feat/midscene-stagehand
+Parents: 43785b068cca58e1830689fb0604e32ca429b56b
+URL: https://github.com/Taylor3691/demo-testing-program/commit/164c207aa7435de62b30e18e45d7d86a431abedb
+
+Message:
+feat(eshop): add backend and ignore local runtime files
+
+==========================================================================================
+commit 41d706952df9b68c49fcad0f3e0011e44c73b2d0
+Author: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+GitHub author: HoangDanhVo
+Author date (UTC): 2026-10-29T10:30:19Z
+Committer: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+Commit date (UTC): 2026-10-29T10:30:19Z
+Branches: feature/Danh
+Parents: 4cb551e66c65afd2fe4f05cd48987ec3f86503c0
+URL: https://github.com/Taylor3691/demo-testing-program/commit/41d706952df9b68c49fcad0f3e0011e44c73b2d0
+
+Message:
+test(login): add stable selectors for email and password inputs
+
+==========================================================================================
+commit 4cb551e66c65afd2fe4f05cd48987ec3f86503c0
+Author: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+GitHub author: HoangDanhVo
+Author date (UTC): 2026-10-29T10:26:15Z
+Committer: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+Commit date (UTC): 2026-10-29T10:26:15Z
+Branches: feature/Danh
+Parents: a49fe0e0d42057e6c8f2268069d2e06ee3ab0b44
+URL: https://github.com/Taylor3691/demo-testing-program/commit/4cb551e66c65afd2fe4f05cd48987ec3f86503c0
+
+Message:
+complete setup and basic workflow demo for Puppeteer
+
+==========================================================================================
+commit a49fe0e0d42057e6c8f2268069d2e06ee3ab0b44
+Author: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+GitHub author: HoangDanhVo
+Author date (UTC): 2026-10-29T10:24:17Z
+Committer: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+Commit date (UTC): 2026-10-29T10:24:17Z
+Branches: feature/Danh
+Parents: 5363d59486374a0a3352439e4dc1d6ee32c044fd
+URL: https://github.com/Taylor3691/demo-testing-program/commit/a49fe0e0d42057e6c8f2268069d2e06ee3ab0b44
+
+Message:
+complete setup and basic workflow demo for Cypress
+
+==========================================================================================
+commit 90a518b537421c6e2588e9af1121e340fd97a80b
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-27T08:26:51Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-27T08:26:51Z
+Branches: main, report
+Parents: 0ca5d4952922eef30b5e3e5a7d8e2673049304df
+URL: https://github.com/Taylor3691/demo-testing-program/commit/90a518b537421c6e2588e9af1121e340fd97a80b
+
+Message:
+video: add link demo installation
+
+==========================================================================================
+commit 5363d59486374a0a3352439e4dc1d6ee32c044fd
+Author: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+GitHub author: HoangDanhVo
+Author date (UTC): 2026-10-26T11:16:41Z
+Committer: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+Commit date (UTC): 2026-10-26T11:16:41Z
+Branches: feature/Danh
+Parents: de41c03d6728d1972dc2477a5629d46337581bf4
+URL: https://github.com/Taylor3691/demo-testing-program/commit/5363d59486374a0a3352439e4dc1d6ee32c044fd
+
+Message:
+Hoan thanh Demo chuc nang co ban voi Cypress
+
+==========================================================================================
+commit 43785b068cca58e1830689fb0604e32ca429b56b
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-24T10:13:03Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-24T10:13:03Z
+Branches: feat/midscene-stagehand
+Parents: 256c0fe49a38d036a0fc9f1ff93ba9d7192b4b11
+URL: https://github.com/Taylor3691/demo-testing-program/commit/43785b068cca58e1830689fb0604e32ca429b56b
+
+Message:
+chore: ignore macOS Finder metadata
+
+==========================================================================================
+commit 256c0fe49a38d036a0fc9f1ff93ba9d7192b4b11
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-24T10:13:00Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-24T10:13:00Z
+Branches: feat/midscene-stagehand
+Parents: 70d8b6752118ddc357eab1c29766db9453fc9599
+URL: https://github.com/Taylor3691/demo-testing-program/commit/256c0fe49a38d036a0fc9f1ff93ba9d7192b4b11
+
+Message:
+feat(stagehand): add TodoMVC functional testing demo
+
+==========================================================================================
+commit 70d8b6752118ddc357eab1c29766db9453fc9599
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-24T10:12:59Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-24T10:12:59Z
+Branches: feat/midscene-stagehand
+Parents: 6ee479a0a902988142937d0f6753f7a9809719e4
+URL: https://github.com/Taylor3691/demo-testing-program/commit/70d8b6752118ddc357eab1c29766db9453fc9599
+
+Message:
+feat(midscene): add TodoMVC AI testing demo
+
+==========================================================================================
+commit 6ee479a0a902988142937d0f6753f7a9809719e4
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-24T10:12:59Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-24T10:12:59Z
+Branches: feat/midscene-stagehand
+Parents: d181f8c63fcb13bf409eeeca8493c56f4f814211
+URL: https://github.com/Taylor3691/demo-testing-program/commit/6ee479a0a902988142937d0f6753f7a9809719e4
+
+Message:
+chore: remove legacy eshop and testing scaffolds
+
+==========================================================================================
+commit d181f8c63fcb13bf409eeeca8493c56f4f814211
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-24T10:03:43Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-24T10:03:43Z
+Branches: feat/midscene-stagehand
+Parents: 73360311aeffe82e3ac089b8d7bfe3240b762400
+URL: https://github.com/Taylor3691/demo-testing-program/commit/d181f8c63fcb13bf409eeeca8493c56f4f814211
+
+Message:
+docs(stagehand): add Vietnamese demo and setup guide
+
+==========================================================================================
+commit 73360311aeffe82e3ac089b8d7bfe3240b762400
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-24T10:03:43Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-24T10:03:43Z
+Branches: feat/midscene-stagehand
+Parents: 0ca5d4952922eef30b5e3e5a7d8e2673049304df
+URL: https://github.com/Taylor3691/demo-testing-program/commit/73360311aeffe82e3ac089b8d7bfe3240b762400
+
+Message:
+docs(midscene): add Vietnamese demo and setup guide
+
+==========================================================================================
+commit 2138012d2de9b5c143cfa243d17512a515c438a2
+Author: Nguyễn Phúc <nguyenhuuphuc12052005@gmail.com>
+GitHub author: Nhp125
+Author date (UTC): 2026-10-22T10:11:08Z
+Committer: GitHub <noreply@github.com>
+Commit date (UTC): 2026-10-22T10:11:08Z
+Branches: feat/playwright-testRigor
+Parents: a101770215115652e40bde84c365b451196a8c25
+URL: https://github.com/Taylor3691/demo-testing-program/commit/2138012d2de9b5c143cfa243d17512a515c438a2
+
+Message:
+Update demo video link in README.md
+
+==========================================================================================
+commit de41c03d6728d1972dc2477a5629d46337581bf4
+Author: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+GitHub author: HoangDanhVo
+Author date (UTC): 2026-10-21T17:20:35Z
+Committer: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+Commit date (UTC): 2026-10-21T17:20:35Z
+Branches: feature/Danh
+Parents: 5d4a0101190f607de4ff2a2377008d71b6d11609
+URL: https://github.com/Taylor3691/demo-testing-program/commit/de41c03d6728d1972dc2477a5629d46337581bf4
+
+Message:
+Demo: Set up done
+
+==========================================================================================
+commit a101770215115652e40bde84c365b451196a8c25
+Author: Nhp125 <nguyenhuuphuc12052005@gmail.com>
+GitHub author: Nhp125
+Author date (UTC): 2026-10-21T16:26:12Z
+Committer: Nhp125 <nguyenhuuphuc12052005@gmail.com>
+Commit date (UTC): 2026-10-21T16:26:12Z
+Branches: feat/playwright-testRigor
+Parents: f09c5cdda56775669f3a2252167f647e9b01deaa
+URL: https://github.com/Taylor3691/demo-testing-program/commit/a101770215115652e40bde84c365b451196a8c25
+
+Message:
+docs: add demo video links
+
+==========================================================================================
+commit f09c5cdda56775669f3a2252167f647e9b01deaa
+Author: Nhp125 <nguyenhuuphuc12052005@gmail.com>
+GitHub author: Nhp125
+Author date (UTC): 2026-10-21T09:22:17Z
+Committer: Nhp125 <nguyenhuuphuc12052005@gmail.com>
+Commit date (UTC): 2026-10-21T09:22:17Z
+Branches: feat/playwright-testRigor
+Parents: 0ca5d4952922eef30b5e3e5a7d8e2673049304df
+URL: https://github.com/Taylor3691/demo-testing-program/commit/f09c5cdda56775669f3a2252167f647e9b01deaa
+
+Message:
+Demo: Set up done
+
+==========================================================================================
+commit 24521f208de4a4f36c2926eb05ca47441d93bcc1
+Author: Toan <toan09833@gmail.com>
+GitHub author: vt-Toan
+Author date (UTC): 2026-10-21T07:38:50Z
+Committer: Toan <toan09833@gmail.com>
+Commit date (UTC): 2026-10-21T07:38:50Z
+Branches: feat/selenium-browseruse
+Parents: 0ca5d4952922eef30b5e3e5a7d8e2673049304df
+URL: https://github.com/Taylor3691/demo-testing-program/commit/24521f208de4a4f36c2926eb05ca47441d93bcc1
+
+Message:
+Demo: Set up done
+
+==========================================================================================
+commit 5d4a0101190f607de4ff2a2377008d71b6d11609
+Author: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+GitHub author: HoangDanhVo
+Author date (UTC): 2026-10-20T16:40:46Z
+Committer: Danh Vo <vhdanh.fit.hcmus@gmail.com>
+Commit date (UTC): 2026-10-20T16:40:46Z
+Branches: feature/Danh
+Parents: 0ca5d4952922eef30b5e3e5a7d8e2673049304df
+URL: https://github.com/Taylor3691/demo-testing-program/commit/5d4a0101190f607de4ff2a2377008d71b6d11609
+
+Message:
+Create test case for test-cases/ai-testing
+
+==========================================================================================
+commit 0ca5d4952922eef30b5e3e5a7d8e2673049304df
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-19T14:35:27Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-19T14:35:27Z
+Branches: feat/midscene-stagehand, feat/playwright-testRigor, feat/selenium-browseruse, feature/Danh, main, report
+Parents: 09f2d982e78027129b945f22b290fd56f1a1a743
+URL: https://github.com/Taylor3691/demo-testing-program/commit/0ca5d4952922eef30b5e3e5a7d8e2673049304df
+
+Message:
+choro: add .gitignore file to exclude logs, node_modules, and editor files
+
+==========================================================================================
+commit 09f2d982e78027129b945f22b290fd56f1a1a743
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+GitHub author: Toanapr
+Author date (UTC): 2026-10-19T14:25:55Z
+Committer: Toan Huynh <toanhuynh.apr@gmail.com>
+Commit date (UTC): 2026-10-19T14:25:55Z
+Branches: feat/midscene-stagehand, feat/playwright-testRigor, feat/selenium-browseruse, feature/Danh, main, report
+Parents: 97463e9c81344d61e6fcfbd9f748c9e865204cc8
+URL: https://github.com/Taylor3691/demo-testing-program/commit/09f2d982e78027129b945f22b290fd56f1a1a743
+
+Message:
+choro: add repo test
+
+==========================================================================================
+commit 97463e9c81344d61e6fcfbd9f748c9e865204cc8
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-17T03:46:10Z
+Committer: Hoang Ngoc <hoangngoc3691@gmail.com>
+Commit date (UTC): 2026-10-17T03:46:10Z
+Branches: feat/midscene-stagehand, feat/playwright-testRigor, feat/selenium-browseruse, feature/Danh, main, report
+Parents: ec56cef9b384c07f8342ff2c7d333356b3dccaed
+URL: https://github.com/Taylor3691/demo-testing-program/commit/97463e9c81344d61e6fcfbd9f748c9e865204cc8
+
+Message:
+init for testing seminar
+
+==========================================================================================
+commit ec56cef9b384c07f8342ff2c7d333356b3dccaed
+Author: Hoàng Ngọc <hoangngoc3691@gmail.com>
+GitHub author: Taylor3691
+Author date (UTC): 2026-10-17T01:57:25Z
+Committer: GitHub <noreply@github.com>
+Commit date (UTC): 2026-10-17T01:57:25Z
+Branches: feat/midscene-stagehand, feat/playwright-testRigor, feat/selenium-browseruse, feature/Danh, main, report
+Parents: (root commit)
+URL: https://github.com/Taylor3691/demo-testing-program/commit/ec56cef9b384c07f8342ff2c7d333356b3dccaed
+
+Message:
+Initial commit
+
+==========================================================================================
+PER-BRANCH COMMIT INDEX
+
+[feat/midscene-stagehand]
+c4df88514c005fa7d5fb49e79fd30a574f090f90  docs(stagehand): add report and EShop screenshots
+63cd93f252b89af1f7ffab7cca1f42ee1eb1ecba  docs(midscene): add report and shared EShop diagrams
+e560e839fdbae4bc4ecde6096a55a7bb44e2d5df  docs(stagehand): add EShop demo guide and video script
+1d749dda5439e85a6bb42a5f32557cdfff853730  feat(stagehand): add EShop demos and HTML reports
+c27de6bc8b9d4cb58cae8c438a27c2dee1e63200  refactor(stagehand): expose SDK-typed model adapter for reuse
+5cad339648359ada311ef8d877304c0b492d5995  docs(midscene): add EShop video demo script
+c2c8f91971f91a012513218d77a29f55148f5fc5  feat(midscene): add data-driven login demo
+143a6acbd83434ef1c2b563b27d701bc1af400d0  feat(midscene): add EShop login and cart assertion cases
+ebfb7aa307d0acee166a55e909367f35efd7d59d  build(midscene): add CLI runner dependencies
+c66844e74370b8a374cbf87ac01acbe0bd4401e0  docs(eshop): add setup guides and API specification
+96d1986338eead2e3c5f5957754f5e6c20c30f39  feat(eshop): add mobile client
+5d93c837f0a23ccda01b0d706c7e39f325fce054  feat(eshop): add admin dashboard
+c36a0e0c91dee236fdda5d5eb110d417b4b49fae  feat(eshop): add customer web storefront
+164c207aa7435de62b30e18e45d7d86a431abedb  feat(eshop): add backend and ignore local runtime files
+43785b068cca58e1830689fb0604e32ca429b56b  chore: ignore macOS Finder metadata
+256c0fe49a38d036a0fc9f1ff93ba9d7192b4b11  feat(stagehand): add TodoMVC functional testing demo
+70d8b6752118ddc357eab1c29766db9453fc9599  feat(midscene): add TodoMVC AI testing demo
+6ee479a0a902988142937d0f6753f7a9809719e4  chore: remove legacy eshop and testing scaffolds
+d181f8c63fcb13bf409eeeca8493c56f4f814211  docs(stagehand): add Vietnamese demo and setup guide
+73360311aeffe82e3ac089b8d7bfe3240b762400  docs(midscene): add Vietnamese demo and setup guide
+0ca5d4952922eef30b5e3e5a7d8e2673049304df  choro: add .gitignore file to exclude logs, node_modules, and editor files
+09f2d982e78027129b945f22b290fd56f1a1a743  choro: add repo test
+97463e9c81344d61e6fcfbd9f748c9e865204cc8  init for testing seminar
+ec56cef9b384c07f8342ff2c7d333356b3dccaed  Initial commit
+
+[feat/playwright-testRigor]
+2138012d2de9b5c143cfa243d17512a515c438a2  Update demo video link in README.md
+a101770215115652e40bde84c365b451196a8c25  docs: add demo video links
+f09c5cdda56775669f3a2252167f647e9b01deaa  Demo: Set up done
+0ca5d4952922eef30b5e3e5a7d8e2673049304df  choro: add .gitignore file to exclude logs, node_modules, and editor files
+09f2d982e78027129b945f22b290fd56f1a1a743  choro: add repo test
+97463e9c81344d61e6fcfbd9f748c9e865204cc8  init for testing seminar
+ec56cef9b384c07f8342ff2c7d333356b3dccaed  Initial commit
+
+[feat/selenium-browseruse]
+f20f1e91bfba2a6a02bede123bedb4e245b7fce9  docs: add Selenium and Browser Use demo videos
+65565714154f2b6907b4de08734c446afc0b77bf  Add agent-driven Browser Use CLI assertions demo
+6aecea42dda52fdff84e4a40559474e1d7e26f0c  Add Selenium checkpoints and assertions demo
+e9e99a2cb64d5bdc2c4b0e2ac224b66e427f7b7d  Add Selenium CSV data-driven testing demo
+24521f208de4a4f36c2926eb05ca47441d93bcc1  Demo: Set up done
+0ca5d4952922eef30b5e3e5a7d8e2673049304df  choro: add .gitignore file to exclude logs, node_modules, and editor files
+09f2d982e78027129b945f22b290fd56f1a1a743  choro: add repo test
+97463e9c81344d61e6fcfbd9f748c9e865204cc8  init for testing seminar
+ec56cef9b384c07f8342ff2c7d333356b3dccaed  Initial commit
+
+[feature/Danh]
+41d706952df9b68c49fcad0f3e0011e44c73b2d0  test(login): add stable selectors for email and password inputs
+4cb551e66c65afd2fe4f05cd48987ec3f86503c0  complete setup and basic workflow demo for Puppeteer
+a49fe0e0d42057e6c8f2268069d2e06ee3ab0b44  complete setup and basic workflow demo for Cypress
+5363d59486374a0a3352439e4dc1d6ee32c044fd  Hoan thanh Demo chuc nang co ban voi Cypress
+de41c03d6728d1972dc2477a5629d46337581bf4  Demo: Set up done
+5d4a0101190f607de4ff2a2377008d71b6d11609  Create test case for test-cases/ai-testing
+0ca5d4952922eef30b5e3e5a7d8e2673049304df  choro: add .gitignore file to exclude logs, node_modules, and editor files
+09f2d982e78027129b945f22b290fd56f1a1a743  choro: add repo test
+97463e9c81344d61e6fcfbd9f748c9e865204cc8  init for testing seminar
+ec56cef9b384c07f8342ff2c7d333356b3dccaed  Initial commit
+
+[main]
+90a518b537421c6e2588e9af1121e340fd97a80b  video: add link demo installation
+0ca5d4952922eef30b5e3e5a7d8e2673049304df  choro: add .gitignore file to exclude logs, node_modules, and editor files
+09f2d982e78027129b945f22b290fd56f1a1a743  choro: add repo test
+97463e9c81344d61e6fcfbd9f748c9e865204cc8  init for testing seminar
+ec56cef9b384c07f8342ff2c7d333356b3dccaed  Initial commit
+
+[report]
+fef57ca4f9c9ad644344462a90f8df267abe6000  report: add demo sectiom and link demo
+4f07133623c82eee1b237501b2339176678fd496  report: add AI support section and compared chart
+cdd95e4fff7642e926e934b78c77ea28e0fccc0c  report: add compared para before pipeline tool in order to get disscused about pipeline
+b4f455fbddad753277a002512d8c2da61fbbe76e  report: add section 4 and change layout of mermaid
+a82fab249723927b6c82638b4b05776ff3935803  report: add section 3 compare include compare number of funcs, nuber of testing object and many other compared criteria
+114628eaae674dfd4ebe9f8da7cd6f51490067fe  video: collecting link video demo installation videos and basic flow videos
+028c442444b7ae57b95f7382b257108367eccc41  report: write section 1 introduction inlucde system architect, theory, installtion instruction
+64f0f06a096c682c2cc50e684a2b54fbb6f29895  report: define outline
+6c120845dd684f44e452663877bc7c5f07feaa73  docs: init report and introduce page
+90a518b537421c6e2588e9af1121e340fd97a80b  video: add link demo installation
+0ca5d4952922eef30b5e3e5a7d8e2673049304df  choro: add .gitignore file to exclude logs, node_modules, and editor files
+09f2d982e78027129b945f22b290fd56f1a1a743  choro: add repo test
+97463e9c81344d61e6fcfbd9f748c9e865204cc8  init for testing seminar
+ec56cef9b384c07f8342ff2c7d333356b3dccaed  Initial commit

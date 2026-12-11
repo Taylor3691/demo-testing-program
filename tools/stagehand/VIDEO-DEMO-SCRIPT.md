@@ -5,21 +5,20 @@
 - Người thực hiện: **[Họ tên – MSSV – Nhóm]**.
 - Công cụ trong project: **Stagehand 4.3.0, TypeScript, Zod**, trình duyệt cục bộ.
 - Website: **EShop**, frontend `http://localhost:5173`, backend `http://localhost:3000`.
-- Thời lượng dự kiến: **10–12 phút**, điều chỉnh theo thời gian trả lời của model.
+- Thời lượng dự kiến: **6–8 phút**, điều chỉnh theo thời gian trả lời của model.
 - Video YouTube: **[Bổ sung sau khi quay]**.
 - MP4 Google Drive: **[Bổ sung sau khi quay]**.
 
 **Chỉ đọc những đoạn “Lời đọc khi quay” trong khung trích dẫn.** Các mục “Thao tác trên màn hình” là hướng dẫn để bạn làm theo, không đọc vào video. Đợi kết quả xuất hiện rồi mới đọc lời kết luận.
 
-Video gồm ba phần giống cách tổ chức video Midscene:
+Video chỉ quay hai nội dung dưới đây. Giữ tên **Phần 2** và **Phần 3** để khớp với phân chia của bài demo:
 
 | Phần | Cần cho người xem thấy |
 |---|---|
-| 1. Viết và chạy lại luồng thao tác | Code mô tả thao tác bằng `act()`; trình duyệt tự đăng nhập, thêm hàng, mở giỏ và đăng xuất |
 | 2. Checkpoints & Assertions | Đọc giỏ bằng `extract()`, kiểm tra tổng 103 triệu thì PASS; cố tình yêu cầu 999 triệu thì FAIL |
 | 3. Data-Driven Testing | Một luồng đăng nhập chạy với bốn bộ dữ liệu JSON; có kết quả riêng từng trường hợp |
 
-**Điểm khác với Midscene:** demo này không có cảnh bật Chrome Recorder hoặc xuất YAML từ thao tác chuột. Luồng Stagehand được viết trong TypeScript và chạy lại bằng lệnh Node.js. Nếu đề bài yêu cầu đúng thao tác Record bằng extension, cần trình bày đây là cách tự động hóa tương ứng của demo Stagehand, không gọi code viết tay là bản ghi sinh tự động.
+**Phạm vi quay:** mở đầu → Phần 2 (PASS, FAIL và báo cáo) → Phần 3 (bốn bộ dữ liệu đăng nhập) → kết thúc. Bắt đầu trực tiếp bằng phần kiểm tra giỏ hàng; không quay cảnh Recorder hay một lần chạy luồng riêng.
 
 ## 2. Chuẩn bị trước khi quay
 
@@ -28,7 +27,7 @@ Video gồm ba phần giống cách tổ chức video Midscene:
 ```text
 tools/stagehand/
   VIDEO-DEMO-SCRIPT.md
-  eshop.ts                 # Demo EShop cho cả ba phần
+  eshop.ts                 # Chạy kiểm tra PASS/FAIL và dữ liệu đăng nhập
   data/login-data.json     # Bốn bộ dữ liệu đăng nhập
   index.ts                 # Demo TodoMVC cũ và hàm kết nối model được dùng lại
   stagehand_run/           # Báo cáo, JSON và ảnh sau khi chạy; không đưa lên Git
@@ -78,41 +77,15 @@ Tất cả lệnh `node eshop.ts ...` và `open ...` bên dưới đều chạy 
 
 **Lời đọc khi quay:**
 
-> Xin chào thầy và các bạn. Em là [họ tên], MSSV [MSSV]. Trong video này, em demo Stagehand trên website EShop. Em sẽ trình bày ba phần: mô tả thao tác bằng ngôn ngữ tự nhiên và chạy lại, kiểm tra kết quả đạt hoặc thất bại, và chạy đăng nhập với nhiều bộ dữ liệu.
+> Xin chào thầy và các bạn. Em là [họ tên], MSSV [MSSV]. Trong video này, em demo Stagehand trên website EShop. Em sẽ trình bày hai nội dung: kiểm tra giỏ hàng với kết quả PASS và FAIL, sau đó kiểm thử đăng nhập với bốn bộ dữ liệu ngoài.
 >
-> Với Stagehand, em viết các bước trong TypeScript. Công cụ dùng AI để thực hiện thao tác và lấy dữ liệu từ trang, còn các câu kiểm tra trong code sẽ đối chiếu kết quả đó với yêu cầu.
+> Stagehand dùng AI để thao tác và đọc dữ liệu từ trang. Em dùng các câu kiểm tra trong TypeScript để đối chiếu dữ liệu đó với kết quả mong đợi.
 
-## 4. Phần 1 — Viết và chạy lại luồng thao tác
+## 4. Phần 2 — Checkpoints & Assertions
 
-### Cảnh 1 — Chỉ cách mô tả thao tác
+### Hiểu trước khi quay
 
-**Thao tác trên màn hình:**
-
-1. Mở `tools/stagehand/eshop.ts`.
-2. Tìm `stagehand!.act` để chỉ hàm thực hiện thao tác.
-3. Tìm `Click the Giỏ hàng` để chỉ một lệnh cụ thể:
-
-```ts
-await act("Click the Giỏ hàng link in the top navigation.");
-```
-
-Trong demo, `act(...)` là hàm bọc gọi `stagehand.act(...)` và kiểm tra thao tác có thực hiện được hay không.
-
-**Lời đọc khi quay:**
-
-> Đây là cách em mô tả một thao tác cho Stagehand. Câu này yêu cầu bấm vào liên kết Giỏ hàng trên thanh điều hướng. Hàm act sẽ gửi mô tả đó cho Stagehand để tìm phần tử và thực hiện thao tác.
->
-> Các bước còn lại cũng được mô tả tương tự: nhập tài khoản, bấm Sign In, thêm từng sản phẩm và đăng xuất. Đây là luồng em viết trong code, không phải file được ghi bằng Chrome Recorder.
-
-### Cảnh 2 — Chạy luồng tự động
-
-**Thao tác trên màn hình:** trong terminal đã ở `tools/stagehand`, chạy:
-
-```bash
-node eshop.ts flow
-```
-
-Để tool tự thao tác, không bấm vào cửa sổ trình duyệt trong lúc chạy. Quay các đoạn: nhập tài khoản → thấy lời chào → thêm ba sản phẩm → mở giỏ → đăng xuất.
+Giỏ hàng có tổng thực tế **103 triệu**. Bản `pass` yêu cầu **103 triệu** nên cần đạt. Bản `fail` yêu cầu **999 triệu** nên cần thất bại. Cả hai dùng cùng luồng: đăng nhập → thêm ba sản phẩm → mở giỏ → kiểm tra. Bạn quay luồng này ngay trong lần chạy `pass`, không cần chạy một lần riêng trước đó.
 
 | Sản phẩm | Giá sử dụng trong demo |
 |---|---:|
@@ -120,22 +93,6 @@ node eshop.ts flow
 | Samsung Galaxy S24 Ultra | 28.000.000 đ |
 | MacBook Pro M3 | 45.000.000 đ |
 | Tổng | 103.000.000 đ |
-
-**Lời đọc khi quay — trước khi chạy:**
-
-> Em chạy luồng thao tác. Trình duyệt sẽ tự đăng nhập bằng tài khoản thử nghiệm, thêm iPhone, Samsung và MacBook vào giỏ, sau đó mở giỏ và đăng xuất. Em không thao tác chuột trong quá trình này.
-
-**Lời đọc khi quay — khi luồng đã hoàn tất:**
-
-> Luồng đã chạy xong. Em có thể chạy lại cùng lệnh để thực hiện lại các bước. Chế độ flow minh họa luồng thao tác và vẫn kiểm tra trạng thái đăng nhập cơ bản. Phần tiếp theo sẽ kiểm tra thêm nội dung và tổng tiền trong giỏ hàng.
-
-Ở chế độ `flow`, bảng cuối ghi **COMPLETED** khi hoàn tất. Không gọi đó là kết quả PASS của kiểm tra tổng tiền vì chế độ này chưa đối chiếu tổng tiền.
-
-## 5. Phần 2 — Checkpoints & Assertions
-
-### Hiểu trước khi quay
-
-Giỏ hàng có tổng thực tế **103 triệu**. Bản `pass` yêu cầu **103 triệu** nên cần đạt. Bản `fail` yêu cầu **999 triệu** nên cần thất bại. Cả hai dùng cùng luồng và cùng ba sản phẩm.
 
 Stagehand `extract()` lấy dữ liệu trên trang theo cấu trúc Zod. Zod kiểm tra cấu trúc dữ liệu trả về; câu `assert.equal(...)` của Node.js mới là chỗ so sánh tổng thực tế với tổng mong đợi. Không nói Zod tự xác nhận nghiệp vụ tính tiền.
 
@@ -157,7 +114,7 @@ Dấu `...` ở ví dụ trên chỉ rút gọn phần thông báo lỗi trong t
 
 **Lời đọc khi quay:**
 
-> Khi đã mở giỏ hàng, em dùng extract để đọc tên các sản phẩm và tổng tiền đang hiển thị. Dữ liệu được trả về thành danh sách sản phẩm và một số tiền.
+> Đầu tiên là phần Checkpoints và Assertions. Em kiểm tra giỏ hàng gồm iPhone, Samsung và MacBook, với tổng tiền một trăm lẻ ba triệu đồng. Khi đã mở giỏ hàng, em dùng extract để đọc tên các sản phẩm và tổng tiền đang hiển thị. Dữ liệu được trả về thành danh sách sản phẩm và một số tiền.
 >
 > Sau đó em dùng assert để so sánh số tiền đọc được với số tiền yêu cầu. Đây là điểm kiểm tra giỏ hàng. Nếu hai số bằng nhau thì đạt; nếu khác nhau thì bài kiểm tra thất bại.
 
@@ -180,7 +137,7 @@ Bảng cuối cần có `eshop-pass` với trạng thái `PASS`.
 
 **Lời đọc khi quay — trước khi chạy:**
 
-> Em chạy bản yêu cầu tổng tiền một trăm lẻ ba triệu đồng. Công cụ sẽ tự thêm đúng ba sản phẩm và đọc giỏ hàng để kiểm tra.
+> Em chạy bản yêu cầu tổng tiền một trăm lẻ ba triệu đồng. Công cụ sẽ tự đăng nhập, thêm ba sản phẩm rồi mở giỏ hàng để kiểm tra. Em để trình duyệt chạy tự động và theo dõi kết quả trên terminal.
 
 **Lời đọc khi quay — khi có kết quả PASS:**
 
@@ -258,7 +215,7 @@ Các bước đăng xuất sau câu kiểm tra sai không được thực hiện
 
 > Tiếp theo, em sẽ dùng cùng một luồng đăng nhập với nhiều bộ dữ liệu từ file ngoài.
 
-## 6. Phần 3 — Data-Driven Testing
+## 5. Phần 3 — Data-Driven Testing
 
 ### Cảnh 1 — Giới thiệu dữ liệu ngoài
 
@@ -321,17 +278,17 @@ Nếu có FAIL, thay đoạn trên bằng việc chỉ đúng dòng thất bại
 
 > Báo cáo có mục riêng cho từng mã dữ liệu. Ở trường hợp D02, dữ liệu thực tế là thông báo đăng nhập thất bại và trang vẫn ở địa chỉ login. Đó chính là kết quả cần kiểm tra khi dùng mật khẩu sai. Khi một trường hợp không đạt, em xem phần lỗi và ảnh tương ứng để tìm nguyên nhân.
 
-## 7. Kết thúc — khoảng 30 giây
+## 6. Kết thúc — khoảng 30 giây
 
-**Thao tác trên màn hình:** giữ báo cáo data-driven hoặc slide ba phần.
+**Thao tác trên màn hình:** giữ báo cáo data-driven hoặc slide hai nội dung: Checkpoints & Assertions và Data-Driven Testing.
 
 **Lời đọc khi quay:**
 
-> Em đã minh họa cách dùng Stagehand để thực hiện luồng mua hàng, lấy dữ liệu giỏ hàng để kiểm tra PASS và FAIL, rồi chạy đăng nhập với bốn bộ dữ liệu ngoài.
+> Trong video, em đã minh họa hai nội dung: kiểm tra giỏ hàng với điều kiện đúng và điều kiện sai, sau đó kiểm thử đăng nhập với bốn bộ dữ liệu ngoài.
 >
 > Stagehand giúp mô tả thao tác và trích xuất dữ liệu bằng ngôn ngữ tự nhiên. Em kết hợp assertion trong code để xác nhận kết quả. Hạn chế là cần viết code, cấu hình model và chờ AI xử lý; kết quả trích xuất cũng cần được đối chiếu với giao diện. Em cảm ơn thầy và các bạn đã theo dõi.
 
-## 8. Bằng chứng chạy thử
+## 7. Bằng chứng chạy thử
 
 Không dùng lời thoại PASS nếu kết quả lần quay khác với lần chuẩn bị. Thư mục `stagehand_run/` bị Git ignore; lưu riêng báo cáo và ảnh nếu cần chuyển máy hoặc nộp minh chứng.
 
@@ -339,7 +296,6 @@ Không dùng lời thoại PASS nếu kết quả lần quay khác với lần c
 
 | Chế độ | Kết quả thực tế | Thời gian chạy các trường hợp |
 |---|---|---|
-| `flow` | COMPLETED: mua hàng, mở giỏ và đăng xuất | 19.23 giây |
 | `pass` | PASS: đúng ba sản phẩm, tổng 103.000.000 đ | 22.22 giây |
 | `fail` | FAIL đúng tổng tiền: yêu cầu 999 triệu, thực tế 103 triệu | 19.37 giây |
 | `data` | 4/4 PASS theo expected của từng dòng | 29.47 giây |
@@ -349,8 +305,6 @@ Không dùng lời thoại PASS nếu kết quả lần quay khác với lần c
 Mở report đã chạy thử từ terminal đang ở `tools/stagehand`:
 
 ```bash
-# flow
-open "stagehand_run/2026-10-29T12-57-31-182Z-flow/report.html"
 # pass
 open "stagehand_run/2026-10-29T12-53-33-048Z-pass/report.html"
 # fail
@@ -359,12 +313,10 @@ open "stagehand_run/2026-10-29T12-55-39-402Z-fail/report.html"
 open "stagehand_run/2026-10-29T12-56-15-870Z-data/report.html"
 ```
 
-Log terminal tương ứng nằm trong `stagehand_run/video-check/flow.log`, `pass.log`, `fail.log` và `data.log`. Thời gian trên không bao gồm thời gian đọc lời thoại; những lần chạy sau có thể khác.
+Log terminal tương ứng nằm trong `stagehand_run/video-check/pass.log`, `stagehand_run/video-check/fail.log` và `stagehand_run/video-check/data.log`. Thời gian trên không bao gồm thời gian đọc lời thoại; những lần chạy sau có thể khác.
 
-## 9. Checklist trước khi nộp
+## 8. Checklist trước khi nộp
 
-- [ ] Phần 1 có code `act()` và cảnh trình duyệt tự thực hiện luồng EShop.
-- [ ] Trình bày rõ đây là luồng TypeScript, không gọi là Chrome Recorder.
 - [ ] Phần 2 có `extract()`, schema Zod và câu so sánh bằng `assert`.
 - [ ] Bản đúng PASS; bản sai FAIL đúng tổng tiền, có báo cáo và ảnh.
 - [ ] Phần 3 đọc file JSON, chạy đủ bốn trường hợp và giải thích kết quả từng dòng.
@@ -373,9 +325,9 @@ Log terminal tương ứng nằm trong `stagehand_run/video-check/flow.log`, `pa
 - [ ] Video rõ chữ, đủ tiếng hoặc phụ đề; có ghi chú nếu rút gọn thời gian chờ.
 - [ ] Bổ sung link YouTube, MP4 và hướng dẫn chạy trong README.
 
-## 10. Tài liệu tham khảo
+## 9. Tài liệu tham khảo
 
 - [Stagehand v4 — giới thiệu và các API act, extract, observe](https://github.com/browserbase/stagehand/blob/main/packages/docs/v4/first-steps/introduction.mdx).
 - [Stagehand — source và tài liệu chính thức](https://github.com/browserbase/stagehand).
 
-Cách gọi API và kết quả của demo trong tài liệu này dựa trên Stagehand **4.3.0** đang cài tại project; trang tài liệu nhánh main có thể thay đổi. Nội dung EShop dựa trên source hiện tại và các lần chạy được liệt kê ở mục 8.
+Cách gọi API và kết quả của demo trong tài liệu này dựa trên Stagehand **4.3.0** đang cài tại project; trang tài liệu nhánh main có thể thay đổi. Nội dung EShop dựa trên source hiện tại và các lần chạy được liệt kê ở mục 7.
