@@ -46,4 +46,5 @@ Git bỏ qua `node_modules`, kết quả chạy, báo cáo HTML và `.env`/trạ
 
 ## Demo Video
 
-[Watch the Playwright demo video](https://youtu.be/oaj5BZe5qu4)
+- [Watch the Playwright setup demo video](https://youtu.be/oaj5BZe5qu4)
+- [Watch the Playwright complex flow (E2E Checkout) demo video](https://www.youtube.com/watch?v=jdxNrnfDeXY)

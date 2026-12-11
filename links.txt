@@ -121,7 +121,7 @@ Quy cách:
    - Task 3 (Cart State & Integrity): [Điền link tại đây]
 
 3. Playwright:
-   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 1 (E2E Checkout): https://www.youtube.com/watch?v=jdxNrnfDeXY
    - Task 2 (Validation & Lockout): [Điền link tại đây]
    - Task 3 (Cart State & Integrity): [Điền link tại đây]
 

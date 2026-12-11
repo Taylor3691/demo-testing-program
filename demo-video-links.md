@@ -11,7 +11,7 @@
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | 1 | **Cypress** | [Xem Video](https://youtu.be/aCL3zg8R6J8) | [Xem Video](https://youtu.be/fn-iB0vuXGU) | [Xem Video](https://youtu.be/0mTKGd4Rts4) | [Xem Video](https://youtu.be/ZN7fuhALpY0) | *(Đang cập nhật)* |
 | 2 | **Puppeteer** | [Xem Video](https://youtu.be/mUjdHkKioJo) | [Xem Video](https://youtu.be/r6htZGw4x-U) | [Xem Video](https://youtu.be/VUT93LGoQ9g) | [Xem Video](https://youtu.be/9MM-k5MO8OA) | *(Đang cập nhật)* |
-| 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=oaj5BZe5qu4) | [Xem Video](https://youtu.be/u15L_yxzcv8) | [Xem Video](https://youtu.be/EjBuXzOAlBI) | [Xem Video](https://youtu.be/yXdRM9kgGsU) | *(Đang cập nhật)* |
+| 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=oaj5BZe5qu4) | [Xem Video](https://youtu.be/u15L_yxzcv8) | [Xem Video](https://youtu.be/EjBuXzOAlBI) | [Xem Video](https://youtu.be/yXdRM9kgGsU) | [Xem Video](https://www.youtube.com/watch?v=jdxNrnfDeXY) |
 | 4 | **testRigor** | [Xem Video](https://www.youtube.com/watch?v=fIPrAvGE5W4) | [Xem Video](https://youtu.be/_msyN7INYHQ) | [Xem Video](https://youtu.be/5sYYpmk_lOk) | [Xem Video](https://youtu.be/wi1Q09FtmWw) | *(Đang cập nhật)* |
 | 5 | **Stagehand & Midscene** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | [Xem Video EShop Flow](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) |
 | 6 | **Selenium** | [Xem Video](https://www.youtube.com/watch?v=nB9v7bolzTw) | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | *(Đang cập nhật)* |
@@ -75,9 +75,11 @@
 ---
 
 ### III. Video Demo Luồng Phức Tạp (Complex Flows trên EShop)
+* **Playwright (E2E Checkout):**  
+  https://www.youtube.com/watch?v=jdxNrnfDeXY
 * **Stagehand & Midscene (EShop Flow Tổng hợp):**  
   https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
-* **Cypress, Puppeteer, Playwright, testRigor, Selenium, Browser Use, Katalon Studio, mabl:**  
+* **Cypress, Puppeteer, testRigor, Selenium, Browser Use, Katalon Studio, mabl:**  
   *(Đang cập nhật link video)*
 
 ---

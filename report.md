@@ -199,13 +199,10 @@
 - **Bảng 6.2. So sánh đặc điểm triển khai luồng cơ bản 4 bước trên 10 công cụ kiểm thử.**
 - **Bảng 6.3. Bảng tổng hợp liên kết video demo các luồng chức năng cơ bản.**
 - **Bảng 6.4. Bảng dữ liệu sản phẩm mẫu sau khi seed trong ứng dụng EShop.**
-- **Bảng 6.5. Tập dữ liệu kiểm thử xác thực đăng nhập.**
-- **Bảng 6.6. Tập dữ liệu kiểm thử mã giảm giá tại trang Checkout.**
-- **Bảng 6.7. Tập dữ liệu kiểm thử trạng thái và tính nhất quán của giỏ hàng.**
-- **Bảng 6.8. Quy chuẩn kỹ thuật sản xuất video demo luồng phức tạp.**
-- **Bảng 6.9. Bảng tổng hợp liên kết video demo luồng kiểm thử phức tạp của 10 công cụ kiểm thử.**
-- **Bảng 6.10. Tổng hợp kết quả thực nghiệm và bằng chứng luồng phức tạp (End-to-End Checkout) trên EShop.**
-- **Bảng 6.11. Danh mục Slide Seminar và hồ sơ minh chứng dự án trong kho lưu trữ.**
+- **Bảng 6.5. Quy chuẩn kỹ thuật sản xuất video demo luồng phức tạp.**
+- **Bảng 6.6. Bảng tổng hợp liên kết video demo luồng kiểm thử phức tạp (End-to-End Checkout) của 10 công cụ kiểm thử.**
+- **Bảng 6.7. Tổng hợp kết quả thực nghiệm và bằng chứng luồng phức tạp (End-to-End Checkout) trên EShop.**
+- **Bảng 6.8. Danh mục Slide Seminar và hồ sơ minh chứng dự án trong kho lưu trữ.**
 
 ---
 
@@ -2876,13 +2873,13 @@ Mỗi công cụ kiểm thử được giao nhiệm vụ tự động hóa chu�
 
 ### 6.3.1 Tổng quan và mục tiêu kiểm thử luồng phức tạp
 
-Kiểm thử luồng nâng cao (**Complex Flow / End-to-End Testing**) nhằm đánh giá khả năng của công cụ kiểm thử tự động trong việc vận hành các chu trình nghiệp vụ hoàn chỉnh, mô phỏng chính xác hành vi thực tế của người dùng cuối. Yêu cầu cốt lõi của giai đoạn này là **kết hợp tối thiểu 2 trong 3 kỹ thuật cơ bản** đã giới thiệu ở mục trước: **Record & Playback, Checkpoints / Assertions và Data-Driven Testing**, đồng thời thực hiện nhiều bước kiểm tra liên hoàn, xử lý logic rẽ nhánh có điều kiện và phân tích sâu các sai lệch thực tế của hệ thống.
+Kiểm thử luồng nâng cao (**Complex Flow / End-to-End Testing**) nhằm đánh giá khả năng của công cụ kiểm thử tự động trong việc vận hành quy trình nghiệp vụ hoàn chỉnh, xử lý các trường hợp hợp lệ/không hợp lệ và xác minh trạng thái hệ thống qua nhiều bước liên tiếp. Yêu cầu cốt lõi là **kết hợp tối thiểu 2 trong 3 kỹ thuật cơ bản** (**Record & Playback, Checkpoints / Assertions và Data-Driven Testing**). Với các công cụ không hỗ trợ Record, kịch bản kết hợp **Script + Data-Driven Testing + Assertions** và ghi rõ cách thực hiện trong `README.md` của công cụ.
 
-#### Ứng dụng kiểm thử (Application Under Test - AUT)
-Môi trường thực nghiệm được triển khai trên hệ thống thương mại điện tử **EShop** (trong thư mục [`eshop-sut/`](eshop-sut/)):
+#### Chuẩn bị môi trường, dữ liệu và quy tắc reset
+Môi trường thực nghiệm được triển khai trên hệ thống thương mại điện tử **EShop** ([`eshop-sut/`](eshop-sut/)), sử dụng **Node.js 24.x** và `npm` (không yêu cầu chạy Admin hay Mobile):
 - **Frontend Web:** Ứng dụng React chạy tại `http://localhost:5173`.
-- **Backend API:** Máy chủ Node.js/Express kết hợp cơ sở dữ liệu SQLite chạy tại `http://localhost:3000`.
-- **Khởi động môi trường:**
+- **Backend API:** Máy chủ Node.js/Express + SQLite chạy tại `http://localhost:3000`.
+- **Khởi động môi trường** (2 terminal riêng từ thư mục gốc repo):
   ```powershell
   # Terminal 1: Khởi động Backend
   cd eshop-sut/backend
@@ -2894,113 +2891,70 @@ Môi trường thực nghiệm được triển khai trên hệ thống thương
   npm ci
   npm run dev -- --port 5173 --strictPort
   ```
+- **Reset Backend:** `server.js` import `database.js`, tự động xóa và seed lại bảng mỗi lần khởi động. Chỉ restart trên môi trường demo giữa các lần chạy cần reset (không restart giữa chuỗi cần giữ trạng thái); các bộ test dùng chung Backend phải chạy tuần tự.
+- **Reset trình duyệt:** Dùng browser context/profile sạch cho mỗi case độc lập (hoặc xóa `localStorage` rồi tải lại trang). Token lưu ở `localStorage`, còn giỏ hàng nằm trong React memory (mất khi reload; đăng xuất không tự xóa giỏ). Reset trình duyệt không reset lượt dùng coupon trên Backend.
+- **Đồng bộ chờ:** Chờ danh sách sản phẩm, trạng thái đăng nhập hoặc phản hồi API hoàn tất trước bước kế tiếp; tránh dùng thời gian chờ cố định để che lỗi chức năng.
 
 #### Dữ liệu mẫu khởi tạo sau khi seed
-Khi backend khởi động, cơ sở dữ liệu được tự động nạp lại trạng thái ban đầu với tài khoản chuẩn `test@eshop.com` / `Test1234!` và danh mục sản phẩm:
+Tài khoản seed chuẩn là `test@eshop.com` / `Test1234!`. Trong dataset, lưu giá tiền dưới dạng **số nguyên** (ví dụ `6000000`) và chuẩn hóa dấu phân cách hàng nghìn / ký hiệu tiền tệ khi assert trên UI:
 
-| STT | Tên sản phẩm | Đơn giá niêm yết (VND) | Ghi chú kỹ thuật |
-| :---: | :--- | ---: | :--- |
-| 1 | iPhone 15 Pro Max | 30.000.000 | Giá trị lưu trong DB: `30000000` |
-| 2 | Samsung Galaxy S24 Ultra | 28.000.000 | Giá trị lưu trong DB: `28000000` |
-| 3 | MacBook Pro M3 | 45.000.000 | Giá trị lưu trong DB: `45000000` |
-| 4 | Tai nghe AirPods Pro 2 | 6.000.000 | ID sản phẩm: `4` |
-| 5 | Bàn phím cơ Keychron Q1 | 4.000.000 | Giá trị lưu trong DB: `4000000` |
+| STT | Tên sản phẩm | Đơn giá niêm yết (VND) | Giá trị số nguyên trong dataset |
+| :---: | :--- | ---: | ---: |
+| 1 | iPhone 15 Pro Max | 30.000.000 | `30000000` |
+| 2 | Samsung Galaxy S24 Ultra | 28.000.000 | `28000000` |
+| 3 | MacBook Pro M3 | 45.000.000 | `45000000` |
+| 4 | Tai nghe AirPods Pro 2 | 6.000.000 | `6000000` |
+| 5 | Bàn phím cơ Keychron Q1 | 4.000.000 | `4000000` |
 
 <p align="center" style="text-align: center;"><em>Bảng 6.4. Bảng dữ liệu sản phẩm mẫu sau khi seed trong ứng dụng EShop.</em></p>
 
 #### Quy tắc đánh giá và xử lý lỗi cài cắm (Seeded Bugs)
-Hệ thống EShop **cố ý chứa các lỗi nghiệp vụ và bảo mật** để đánh giá năng lực phát hiện lỗi của bộ công cụ. Người kiểm thử phải tuân thủ nghiêm ngặt các nguyên tắc:
-1. **Bám sát đặc tả nghiệp vụ (SRS/FR):** Đặc tả đúng được quy định tại [`eshop-sut/README.md`](eshop-sut/README.md), bao gồm các yêu cầu FR-02, FR-06–FR-09 và FR-23–FR-24. Khi ứng dụng hoạt động trái đặc tả, bài kiểm thử phải ghi nhận kết quả **FAIL** và báo cáo lỗi AUT; **tuyệt đối không sửa giá trị kỳ vọng (expected result) cho khớp với hành vi sai của phần mềm**.
-2. **Quy tắc Negative Test:** Bài kiểm tra tiêu cực được tính là **PASS** khi hệ thống từ chối dữ liệu không hợp lệ đúng theo quy định.
-3. **Phân tách lỗi minh bạch:** Phân biệt rành mạch giữa lỗi chức năng của AUT, lỗi sai kịch bản/locator và lỗi gián đoạn môi trường. Sử dụng cơ chế *soft assertion* hoặc chia tách test case độc lập để khi một checkpoint phát hiện lỗi, các bước kiểm tra tiếp theo vẫn được thực thi đầy đủ.
+Hệ thống EShop **cố ý chứa lỗi** đối chiếu theo đặc tả FR-02 và FR-06–FR-09 tại [`eshop-sut/README.md`](eshop-sut/README.md):
+1. **Giữ nguyên Expected theo đặc tả:** Assertion đúng đặc tả có thể **FAIL** và phải được báo cáo là lỗi AUT; **tuyệt đối không đổi expected cho khớp bug, không tự động bấm thêm lần nữa để che bug và không sửa ứng dụng để video đạt toàn bộ Pass**.
+2. **Quy tắc Negative Test:** Được tính là **PASS** khi ứng dụng từ chối dữ liệu không hợp lệ đúng yêu cầu.
+3. **Phân tách lỗi minh bạch:** Tách rõ lỗi AUT với lỗi script/locator/môi trường. Nếu cần minh họa assertion sai có chủ ý thì chạy riêng, ghi chú rõ là lỗi demo và khôi phục expected đúng sau đó. Dùng *soft assertion* hoặc tách case để các bước sau checkpoint lỗi vẫn được thực thi và báo cáo vẫn ghi nhận Fail.
 
 ---
 
-### 6.3.2 Kịch bản chi tiết 3 bài kiểm thử nâng cao
+### 6.3.2 Kịch bản chi tiết luồng kiểm thử nâng cao: End-to-End Checkout Testing
 
-#### Task 1: End-to-End Checkout Testing (Quy trình mua hàng hoàn chỉnh)
-- **Mục tiêu:** Kiểm thử toàn bộ chu trình từ đăng nhập, duyệt sản phẩm, quản lý giỏ hàng, áp dụng mã giảm giá đến hoàn tất thanh toán và kiểm tra tính nhất quán dữ liệu ở backend.
-- **Kỹ thuật kết hợp:** Record & Playback + Checkpoints / Assertions (hoặc Data-Driven + Assertions).
-- **Trình tự 9 bước kiểm thử bắt buộc:**
-  1. *Đăng nhập:* Bắt đầu với giỏ hàng trống, truy cập `/login`, nhập tài khoản seed `test@eshop.com` / `Test1234!`, bấm **Sign In**. Xác minh điều hướng về `/` và thanh navbar hiển thị lời chào người dùng (lưu ý giao diện hiện có khiếm khuyết hiển thị: ô email mang nhãn *Username* và tiêu đề trang mang nhãn *Đăng Ký*).
-  2. *Thêm sản phẩm:* Tại trang chủ, nhấp nút **Thêm vào giỏ** trên thẻ sản phẩm cho **Tai nghe AirPods Pro 2** và **Bàn phím cơ Keychron Q1** (mỗi sản phẩm thêm 1 lần).
-  3. *Kiểm tra giỏ hàng:* Mở `/cart`, đặt checkpoint xác minh: bảng có đúng 2 dòng, số lượng mỗi món là `1`, tổng số đơn vị sản phẩm là `2`, thành tiền từng dòng chính xác và tổng tiền hiển thị là `10.000.000 VND`.
-  4. *Điều hướng thanh toán:* Nhấp **Tiến hành thanh toán**, xác minh điều hướng đến `/checkout` với tiêu đề *Xác Nhận Đơn Hàng*.
+- **Mục tiêu:** Kiểm thử toàn bộ quy trình mua hàng từ đăng nhập đến hoàn tất đơn hàng, đồng thời xác minh tính chính xác của thông tin sản phẩm, giỏ hàng, mã giảm giá và đơn hàng lưu trên backend.
+- **Kỹ thuật kết hợp:** Record & Playback + Assertions (hoặc Data-Driven Testing + Assertions nếu công cụ không có Record).
+- **Trình tự 9 bước kịch bản bắt buộc:**
+  1. *Đăng nhập:* Bắt đầu từ giỏ hàng trống, mở `/login`, nhập email và mật khẩu seed (`test@eshop.com` / `Test1234!`), bấm **Sign In**. Xác minh chuyển về `/` và thanh điều hướng hiển thị người dùng đã đăng nhập *(lưu ý UI hiện gắn nhãn ô email là **Username** và tiêu đề trang là **Đăng Ký**)*.
+  2. *Thêm sản phẩm:* Tại trang chủ, thêm **Tai nghe AirPods Pro 2** và **Bàn phím cơ Keychron Q1**, mỗi sản phẩm 1 lần, bằng nút **Thêm vào giỏ** trên card.
+  3. *Kiểm tra giỏ hàng:* Mở `/cart`, xác minh có đúng 2 dòng, đúng tên, đơn giá, số lượng `1`, thành tiền từng dòng và tổng tiền `10000000` VND (phân biệt số dòng với tổng số đơn vị sản phẩm).
+  4. *Điều hướng thanh toán:* Bấm **Tiến hành thanh toán**, xác minh chuyển đến `/checkout` với tiêu đề **Xác Nhận Đơn Hàng** *(EShop không có form First Name/Last Name/Postal Code, trang Checkout Overview riêng hoặc dòng thuế)*.
   5. *Xác thực trang Checkout:*
-     - Kiểm tra danh sách sản phẩm và tổng tiền `sum(đơn giá × số lượng)` khớp giỏ hàng (`10.000.000 VND`).
-     - **Checkpoint phát hiện lỗi FR-08:** Theo đặc tả, tổng tiền không được phép chỉnh sửa trực tiếp trên giao diện; hiện tại giao diện dùng thẻ `<input type="number">` cho phép người dùng nhập sửa tự do.
-  6. *Áp dụng mã giảm giá:* Nhập mã `BIGBUY`, nhấp **Áp dụng**. Xác minh giảm `50.000 VND` và tổng thanh toán cập nhật còn `9.950.000 VND`.
-  7. *Xác nhận thanh toán & Đối chiếu Backend:* Nhấp **Xác Nhận Thanh Toán**, xác minh xuất hiện thông báo *Thanh toán thành công!*. Mở trang cá nhân (`/profile`), lấy mã đơn hàng và đối chiếu: đơn hàng mới có tổng tiền `9.950.000 VND` và trạng thái `pending` (Chờ xác nhận).
-  8. *Checkpoint giỏ hàng sau thanh toán (Lỗi FR-08):* Dùng liên kết nội bộ quay lại `/cart` (**không reload trang**). Theo đặc tả FR-08, giỏ hàng phải tự động làm sạch (`clearCart()`); hiện tại mã nguồn chưa gọi hàm này nên các sản phẩm vẫn còn nguyên trong giỏ &rarr; ghi nhận lỗi AUT.
-  9. *Thử nghiệm bảo mật sửa giá (Case độc lập):* Tạo case độc lập cố tình sửa ô tổng tiền tại Checkout thành `1 VND`, thực hiện thanh toán và đọc đơn hàng trong `/profile`. Ứng dụng hiện chấp nhận lưu đơn giá `1 VND` do backend tin tưởng hoàn toàn dữ liệu client gửi lên &rarr; ghi nhận lỗi nghiêm trọng về toàn vẹn dữ liệu.
+     - Danh sách sản phẩm khớp với giỏ hàng; tổng tiền bằng `sum(đơn giá × số lượng)`, không cộng thuế/phí chưa được đặc tả.
+     - **Checkpoint phát hiện lỗi FR-08:** Tổng tiền không được phép chỉnh sửa trực tiếp; hiện UI dùng ô nhập số cho phép sửa nên kiểm tra này dự kiến Fail. Giữ nguyên giá trị đúng để tiếp tục luồng mua hàng.
+  6. *Áp dụng mã giảm giá:* Nhập mã **BIGBUY** (lượt chưa sử dụng trên Backend sạch), bấm **Áp dụng**, xác minh giảm `50000` VND và tổng thanh toán còn `9950000` VND.
+  7. *Xác nhận thanh toán & Đối chiếu Backend:* Bấm **Xác Nhận Thanh Toán**, xác minh thông báo **Thanh toán thành công!**. Mở hồ sơ qua lời chào trên thanh điều hướng (`/profile`), đối chiếu đơn vừa tạo có tổng tiền `9950000` VND và trạng thái **Chờ xác nhận** (`pending`). Không hardcode mã đơn; nếu công cụ hỗ trợ bắt response, lấy `orderId` từ `POST /api/checkout` để đối chiếu chính xác.
+  8. *Kiểm tra giỏ hàng sau thanh toán (Lỗi FR-08):* Quay lại `/cart` bằng điều hướng trong ứng dụng, **không reload**. Theo FR-08, giỏ phải trống sau thanh toán; hiện `Checkout.jsx` chưa gọi `clearCart()` nên checkpoint này dự kiến phát hiện lỗi AUT.
+  9. *Tái lập tự động:* Reset dữ liệu và chạy lại toàn bộ kịch bản bằng công cụ tự động hóa để chứng minh tính lặp lại.
 
-#### Task 2: Data-Driven Negative Testing & Validation (Kiểm thử dữ liệu không hợp lệ & Khóa tài khoản)
-- **Mục tiêu:** Kiểm thử khả năng xác thực dữ liệu đầu vào, xử lý ngoại lệ và cơ chế bảo mật khóa tài khoản thông qua tập dữ liệu có cấu trúc.
-- **Kỹ thuật kết hợp:** Data-Driven Testing + Assertions + Xử lý rẽ nhánh điều kiện.
-- **Tập dữ liệu kiểm thử xác thực đăng nhập (Login Validation Dataset):**
-
-| Mã Case | Dữ liệu Email | Dữ liệu Mật khẩu | Kết quả kỳ vọng (Expected Result) | Ghi chú kỹ thuật |
-| :---: | :--- | :--- | :--- | :--- |
-| **L01** | `test@eshop.com` | `Test1234!` | Chuyển về `/`, hiển thị lời chào người dùng | Đăng nhập hợp lệ |
-| **L02** | `test@eshop.com` | `SaiPassword999!` | Ở lại `/login`, hiển thị thông báo lỗi chung | Sai mật khẩu lần 1 |
-| **L03** | `(để trống)` | `Test1234!` | HTML5 form validation chặn submit; không gửi HTTP POST | Kiểm tra tính hợp lệ của input |
-| **L04** | `notfound@eshop.com` | `Test1234!` | Ở lại `/login`, hiển thị thông báo lỗi đăng nhập | Tài khoản không tồn tại |
-
-<p align="center" style="text-align: center;"><em>Bảng 6.5. Tập dữ liệu kiểm thử xác thực đăng nhập.</em></p>
-
-- **Kịch bản kiểm thử trạng thái khóa tài khoản (Account Lockout theo FR-02):**
-  - *Đặc tả FR-02:* Tài khoản bị tạm khóa sau **3 lần đăng nhập sai liên tiếp trong vòng 30 giây**. Sau thời gian khóa 30 giây, đăng nhập với mật khẩu đúng phải thành công.
-  - *Thực nghiệm phát hiện lỗi:* Backend thực tế tăng bộ đếm **2 lần cho mỗi lần sai** (dẫn đến bị khóa ngay sau lần sai thứ 2) và cấu hình thời gian khóa lên tới **180 giây**. Kịch bản tự động kiểm tra mốc thời gian 30 giây và ghi nhận kết quả **FAIL** do vi phạm đặc tả.
-- **Tập dữ liệu kiểm thử mã giảm giá (Coupon Validation Dataset theo FR-09):**
-  Khởi tạo giỏ hàng chuẩn gồm AirPods Pro 2 + Keychron Q1 (tổng `10.000.000 VND`):
-
-| Mã Case | Mã Coupon | Đặc tả nghiệp vụ (FR-09) | Kết quả kỳ vọng | Kết quả thực tế & Sai lệch |
-| :---: | :--- | :--- | ---: | :--- |
-| **C01** | `BIGBUY` | Giảm cố định `50.000 VND` cho đơn từ `500.000 VND` | Còn `9.950.000 VND` | Khớp đặc tả (PASS) |
-| **C02** | `SAVE10` | Giảm `10%` cho đơn từ `2.000.000 VND` | Còn `9.000.000 VND` | **Lỗi backend:** Công thức tính sai khiến tổng tiền vọt lên `60.000.000 VND` (FAIL) |
-| **C03** | `EXPIRED` | Mã đã hết hạn hiệu lực | Báo lỗi hết hạn; giữ nguyên `10.000.000 VND` | Khớp đặc tả (PASS) |
-| **C04** | `NOTFOUND` | Mã không tồn tại hoặc đã vô hiệu hóa | Báo lỗi không tồn tại; giữ nguyên `10.000.000 VND` | Khớp đặc tả (PASS) |
-
-<p align="center" style="text-align: center;"><em>Bảng 6.6. Tập dữ liệu kiểm thử mã giảm giá tại trang Checkout.</em></p>
-
-- **Kiểm thử giới hạn lượt dùng:** Áp dụng `BIGBUY` &rarr; thanh toán thành công &rarr; mở context mới với cùng tài khoản &rarr; thử áp dụng lại `BIGBUY`. Kết quả kỳ vọng: hệ thống từ chối áp dụng do mỗi tài khoản chỉ được dùng mã tối đa 1 lần.
-
-#### Task 3: Shopping Cart State & Workflow Integrity Testing (Tính nhất quán trạng thái giỏ hàng)
-- **Mục tiêu:** Đánh giá tính toàn vẹn dữ liệu của giỏ hàng khi người dùng liên tục thêm, xóa và chuyển đổi ngữ cảnh giữa nhiều trang khác nhau.
-- **Kỹ thuật kết hợp:** Data-Driven Testing + Assertions + Điều hướng liên trang.
-- **Tập dữ liệu thao tác giỏ hàng (Cart State Dataset theo FR-07):**
-
-| Mã Case | Thao tác Thêm từ trang chủ | Thao tác Xóa tại `/cart` | Trạng thái kỳ vọng theo FR-07 | Điểm kiểm tra thực tế |
-| :---: | :--- | :--- | :--- | :--- |
-| **S01** | AirPods Pro 2 (1), Keychron Q1 (1) | Không | 2 dòng, 2 đơn vị, tổng `10.000.000 VND` | Giỏ hàng hiển thị chính xác |
-| **S02** | AirPods (1), Keychron (1), iPhone 15 (1) | Keychron Q1 | Còn AirPods + iPhone; 2 dòng, 2 đơn vị, tổng `36.000.000 VND` | Xóa sản phẩm đơn lẻ |
-| **S03** | AirPods Pro 2 (1), Keychron Q1 (1) | Xóa cả hai | Giỏ hàng trống; hiển thị thông báo *Giỏ hàng của bạn đang trống* | Làm rỗng giỏ hàng |
-| **S04** | AirPods Pro 2 (thêm 2 lần liên tiếp) | Không | Đúng 1 dòng AirPods, số lượng là `2`, tổng tiền `12.000.000 VND` | **Lỗi AUT:** Ứng dụng tạo 2 dòng riêng biệt thay vì gộp số lượng (FAIL) |
-
-<p align="center" style="text-align: center;"><em>Bảng 6.7. Tập dữ liệu kiểm thử trạng thái và tính nhất quán của giỏ hàng.</em></p>
-
-- **Các khiếm khuyết khác được phát hiện trong quy trình:**
-  1. *Lỗi bỏ qua lần nhấp đầu tiên tại trang chi tiết:* Khi mở `/product/4`, nhập số lượng `2` và nhấp nút **Thêm vào giỏ hàng**, lần nhấp đầu tiên bị ứng dụng bỏ qua do lỗi khởi tạo state trong `ProductDetail.jsx`; người dùng phải nhấp lần thứ hai mới thêm được hàng.
-  2. *Lỗi thiếu Badge số lượng (FR-23):* Navbar không hiển thị con số đếm tổng sản phẩm trên biểu tượng giỏ hàng.
-  3. *Lỗi thiếu Dialog xác nhận khi xóa (FR-07/FR-24):* Thao tác nhấp nút Xóa thực thi ngay lập tức mà không hiển thị hộp thoại xác nhận.
-  4. *Giỏ hàng và cơ chế lưu trữ:* Dữ liệu giỏ hàng lưu hoàn toàn trong bộ nhớ React memory, không được đồng bộ xuống `localStorage` dẫn đến việc giỏ hàng bị xóa sạch khi người dùng nhấn F5 (Reload trang).
+- **Yêu cầu nâng cao:**
+  - Dùng chức năng Record để tạo kịch bản ban đầu nếu công cụ hỗ trợ, sau đó chỉnh sửa hoặc bổ sung Assertions.
+  - Bố trí ít nhất **2 checkpoints** tại các giai đoạn khác nhau của quy trình.
+  - **Case độc lập kiểm tra bảo mật sửa giá (FR-08):** Sửa ô tổng tiền thành `1` VND nếu UI cho phép (không áp dụng coupon), thực hiện thanh toán rồi đối chiếu tổng đơn lưu trong `/profile`. Kỳ vọng: hệ thống không được lưu tổng giả mạo và Backend phải tự tính lại từ giỏ; triển khai hiện tại tin `total_amount` từ client gửi lên nên dự kiến phát hiện lỗi nghiêm trọng.
+  - Ưu tiên dùng assertion phát hiện lỗi thực của AUT để minh họa Fail; phân tích log/report để chỉ rõ bước kiểm thử thất bại.
 
 ---
 
 ### 6.3.3 Quy chuẩn video demo và khung thời gian khuyến nghị
 
-Để đảm bảo chất lượng truyền tải học thuật và tính thuyết phục của minh chứng kiểm thử, video demo luồng phức tạp phải đáp ứng các tiêu chuẩn kỹ thuật:
+Để đảm bảo chất lượng truyền tải học thuật và làm nổi bật sự khác biệt giữa Basic Flow và Complex Flow (kết hợp nhiều kỹ thuật trong cùng một kịch bản), video demo tuân thủ các tiêu chuẩn sau:
 
 | Tiêu chí | Quy định kỹ thuật | Mục đích & Ý nghĩa |
 | :--- | :--- | :--- |
 | **Giao diện quay** | Light Theme, độ tương phản cao | Đảm bảo phần tử web và kết quả test hiển thị rõ nét trên video |
-| **Cỡ chữ hiển thị** | Trình duyệt zoom 125% - 150%, trình soạn thảo code 16 - 18pt | Người xem dễ theo dõi mã kiểm thử và bảng log kết quả |
+| **Cỡ chữ hiển thị** | Trình duyệt zoom 125% – 150%, trình soạn thảo code 16 – 18pt | Người xem dễ theo dõi mã kiểm thử và bảng log kết quả |
 | **Độ phân giải** | Tối thiểu Full HD (1920 × 1080), tỉ lệ khung hình 16:9 | Tránh hiện tượng vỡ hình hoặc nhòe ký tự |
-| **Thuyết minh giọng đọc** | Tiếng Việt rõ ràng, nói lưu loát, giải thích logic và nguyên nhân | Làm rõ lý do kiểm thử và phân tích kết quả Pass/Fail |
-| **Thời lượng khuyến nghị** | **6 – 10 phút / kịch bản** | Đủ thời gian trình bày logic, chạy test và phân tích lỗi sâu |
-| **Nền tảng đăng tải** | YouTube (chế độ **Không công khai - Unlisted**) hoặc Google Drive nhóm | Dễ dàng nhúng và truy cập từ báo cáo |
+| **Thuyết minh giọng đọc** | Tiếng Việt rõ ràng, giải thích thao tác và kết quả | Làm rõ logic kiểm thử và phân tích kết quả Pass/Fail |
+| **Thời lượng khuyến nghị** | **6 – 10 phút / kịch bản** | Đủ thời gian trình bày logic, chạy test và phân tích log/report |
+| **Nền tảng đăng tải** | YouTube (chế độ **Không công khai - Unlisted**) | Dễ dàng nhúng và truy cập từ báo cáo |
 
-<p align="center" style="text-align: center;"><em>Bảng 6.8. Quy chuẩn kỹ thuật sản xuất video demo luồng phức tạp.</em></p>
+<p align="center" style="text-align: center;"><em>Bảng 6.5. Quy chuẩn kỹ thuật sản xuất video demo luồng phức tạp.</em></p>
 
 #### Khung thời gian video khuyến nghị (Timeline 6 phân đoạn)
 
@@ -3015,54 +2969,53 @@ flowchart LR
 
 <p align="center" style="text-align: center;"><em>Hình 6.1. Khung thời gian khuyến nghị cho video demo luồng kiểm thử nâng cao.</em></p>
 
-1. **0:00 – 0:45 (Giới thiệu):** Nêu tên công cụ kiểm thử, bài toán complex flow và các kỹ thuật kết hợp.
-2. **0:45 – 1:30 (Phân tích kịch bản & Dữ liệu):** Trình bày quy trình nghiệp vụ EShop, cấu trúc file dataset (CSV/JSON) và giá trị kỳ vọng theo đặc tả FR.
-3. **1:30 – 4:30 (Xây dựng kịch bản):** Minh họa thao tác Record kịch bản mẫu, viết câu lệnh Assertions kiểm tra nhiều điểm và cấu hình vòng lặp Data-Driven.
-4. **4:30 – 6:30 (Thực thi kiểm thử):** Chạy bài test trên giao diện ứng dụng thực tế, quan sát các trường hợp Pass và các bước bị chặn lại do lỗi.
-5. **6:30 – 8:00 (Phân tích kết quả thực thi):** Mở báo cáo HTML, Trace Viewer hoặc Execution Log; chỉ rõ nguyên nhân các bước bị Fail là do lỗi thực tế của ứng dụng AUT (như lỗi công thức `SAVE10` hoặc lỗi giỏ hàng không xóa).
-6. **8:00 – 9:00 (Tổng kết):** Đánh giá ưu điểm, hạn chế và mức độ tin cậy của công cụ khi áp dụng vào các luồng kiểm thử phức tạp.
+1. **0:00 – 0:45 (Giới thiệu):** Nêu tên công cụ kiểm thử và mục tiêu complex flow.
+2. **0:45 – 1:30 (Phân tích kịch bản):** Giới thiệu nghiệp vụ EShop, test data và expected results theo mã FR.
+3. **1:30 – 4:30 (Xây dựng test):** Minh họa thao tác Record, viết Assertions và cấu hình Data-Driven.
+4. **4:30 – 6:30 (Thực thi):** Chạy test trực tiếp trên trình duyệt, trình bày các trường hợp hợp lệ/không hợp lệ.
+5. **6:30 – 8:00 (Phân tích kết quả):** Đánh giá Pass/Fail, đọc log và báo cáo (chỉ rõ các lỗi thực tế của AUT như lỗi FR-08).
+6. **8:00 – 9:00 (Kết luận):** Nhận xét ưu/nhược điểm của công cụ khi triển khai luồng phức tạp.
 
 ---
 
 ### 6.3.4 Chuẩn hóa bàn giao và Checklist hoàn thành bài nộp
 
-Để đảm bảo khả năng tái lập (**Reproducibility**) và tính nhất quán khi đánh giá, toàn bộ mã nguồn kịch bản, dữ liệu kiểm thử và tài liệu hướng dẫn được hoàn thiện và bàn giao trực tiếp trên kho mã nguồn dự án theo checklist sau:
+Mỗi công cụ tổ chức kịch bản Complex Flow theo cấu trúc thống nhất `tools/<tool-name>/test-cases/complex/end-to-end-checkout/` gồm `README.md`, `tests/` và `data/` (không commit thông tin nhạy cảm, môi trường ảo, `node_modules/` hay file build tạm; giữ lockfile dependency để chạy lại được).
 
 #### Checklist hoàn thành bài nộp
-- [x] Cấu hình môi trường và khởi chạy thành công hai dịch vụ Backend và Frontend của EShop SUT.
-- [x] Xây dựng đầy đủ 3 kịch bản kiểm thử nâng cao kết hợp ít nhất 2 kỹ thuật cơ bản.
-- [x] Thu thập đầy đủ bằng chứng kiểm thử (logs, screenshots, HTML report) phân định rõ lỗi ứng dụng AUT và lỗi kịch bản.
-- [x] Biên tập video demo đạt chuẩn 1080p, thuyết minh tiếng Việt rõ ràng, bám sát timeline khuyến nghị.
-- [x] Đăng tải video lên YouTube ở chế độ **Không công khai (Unlisted)** hoặc Google Drive nhóm.
-- [x] Cập nhật đầy đủ liên kết vào file `README.md` từng task, file `links.txt` và báo cáo tổng hợp.
-- [x] Thực hiện commit đầy đủ mã nguồn lên nhánh làm việc riêng trên GitHub.
+- [x] **Video demo:** Upload lên YouTube (Unlisted) có tiêu đề rõ ràng.
+- [x] **Source Code:** Commit đầy đủ test scripts, datasets và cấu hình lên GitHub.
+- [x] **`README.md` của kịch bản:** Mô tả mục tiêu, các bước kiểm thử, expected results theo mã FR, cách reset dữ liệu, link video và hướng dẫn chạy lại.
+- [x] **Test evidence:** Có log, báo cáo và minh chứng Passed/Failed; mỗi lỗi AUT nêu rõ steps to reproduce, expected/actual và mã FR liên quan; tách riêng lỗi AUT khỏi lỗi script/môi trường.
+- [x] **Độ phức tạp:** Kịch bản có nhiều bước liên kết và kết hợp tối thiểu 2 kỹ thuật kiểm thử cơ bản.
+- [x] **`AI_LOG.md` / `AI-log.md`:** Lưu đầy đủ các prompt AI nếu có sử dụng.
 
 ---
 
 ### 6.3.5 Bảng tổng hợp liên kết Video Demo Luồng phức tạp của 10 công cụ
 
-Dưới đây là bảng tổng hợp các liên kết video minh chứng luồng kiểm thử phức tạp trên ứng dụng EShop của 10 công cụ:
+Dưới đây là bảng tổng hợp liên kết video demo cho bài kiểm thử nâng cao thống nhất **End-to-End Checkout** trên ứng dụng EShop của 10 công cụ:
 
-| STT | Công cụ | Task 1: E2E Checkout | Task 2: Data-Driven Validation | Task 3: Cart Integrity | Mã nguồn / Ghi chú triển khai |
-| :---: | :--- | :---: | :---: | :---: | :--- |
-| 1 | **Cypress** | [Xem Video](https://youtu.be/bQv6WbT12aU) | *Đang cập nhật* | *Đang cập nhật* | Cypress 16.3.0; kết hợp Cypress Studio + Checkpoints (`tools/Cypress/test-cases/complex/end-to-end-checkout/`) |
-| 2 | **Puppeteer** | *Lược bỏ (xem ghi chú)* | *Lược bỏ* | *Lược bỏ* | Thư viện điều khiển trình duyệt thuần túy, không có sẵn giao diện Record/DDT/Checkpoint tích hợp nếu không tự ghép thư viện ngoài |
-| 3 | **Playwright** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | Trình diễn Playwright Codegen, UI mode & Trace Viewer |
-| 4 | **testRigor** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | Kịch bản Plain English & AI Computer Vision |
-| 5 | **Stagehand** | [Xem Video (7:52)](https://youtu.be/dW0bNU0pFtU) | — | — | Data-Driven + Assertions (AI `observe()`/`act()` + CDP); dùng chung runner `tools/shared/end-to-end-checkout/` |
-| 6 | **Midscene** | [Xem Video (7:52)](https://youtu.be/867zyyK11-Q) | — | — | Data-Driven + Assertions (`PlaywrightAgent.aiTap()` + `recordToReport()`); dùng chung runner `tools/shared/end-to-end-checkout/` |
-| 7 | **Selenium** | [Xem Video](https://youtu.be/KLzQP9TXjIo) | *Đang cập nhật* | *Đang cập nhật* | Selenium IDE (`end-to-end-checkout.side`) kết hợp bảng checkpoint CSV (`checkout-checkpoints.csv`) |
-| 8 | **Browser Use** | [Xem Video](https://youtu.be/80DbCZ3ZG94) | *Đang cập nhật* | *Đang cập nhật* | AI Agent CLI + Dataset JSON (`checkout-cases.json`) + Python assertions & HTML report (`checkout_checks.py`) |
-| 9 | **Katalon Studio** | *Đang cập nhật video* | *Đang cập nhật video* | *Đang cập nhật video* | Đã hoàn thiện kịch bản & CSV cho cả 3 task tại `tools/katalon/test-cases/complex/` và `ComplexTestSuite.ts` |
-| 10 | **mabl** | *Đang cập nhật video* | *Đang cập nhật video* | *Đang cập nhật video* | Đã hoàn thiện kịch bản JSON/JS & CSV cho cả 3 task tại `tools/mabl/test-cases/complex/` |
+| STT | Công cụ | Video Demo E2E Checkout | Kỹ thuật kết hợp | Mã nguồn / Ghi chú triển khai |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | **Cypress** | [Xem Video](https://youtu.be/bQv6WbT12aU) | Record (Cypress Studio) + Assertions | Cypress 16.3.0 (`tools/Cypress/test-cases/complex/end-to-end-checkout/`) |
+| 2 | **Puppeteer** | *Lược bỏ (xem ghi chú)* | Script + thư viện ngoài | Thư viện điều khiển browser thuần túy, không tích hợp sẵn giao diện Record/DDT/Checkpoint |
+| 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=jdxNrnfDeXY) | Record (Codegen) + Assertions | Trình diễn Playwright Codegen, UI mode & Trace Viewer |
+| 4 | **testRigor** | *Đang cập nhật* | Plain English + Assertions | Kịch bản ngôn ngữ tự nhiên & AI Computer Vision |
+| 5 | **Stagehand** | [Xem Video (7:52)](https://youtu.be/dW0bNU0pFtU) | Data-Driven + Assertions (AI + CDP) | Dùng chung runner `tools/shared/end-to-end-checkout/` (`observe()`/`act()`) |
+| 6 | **Midscene** | [Xem Video (7:52)](https://youtu.be/867zyyK11-Q) | Data-Driven + Assertions (Vision AI) | Dùng chung runner `tools/shared/end-to-end-checkout/` (`aiTap()` + `recordToReport()`) |
+| 7 | **Selenium** | [Xem Video](https://youtu.be/KLzQP9TXjIo) | Record (Selenium IDE) + Assertions | Dự án `end-to-end-checkout.side` + bảng checkpoint CSV (`checkout-checkpoints.csv`) |
+| 8 | **Browser Use** | [Xem Video](https://youtu.be/80DbCZ3ZG94) | Data-Driven + Assertions (Agent CLI) | Dataset `checkout-cases.json` + prompt `checkout-complex.md` + Python `checkout_checks.py` |
+| 9 | **Katalon Studio** | *Đang cập nhật video* | Record + Data-Driven + Assertions | Đã có sẵn mã nguồn & dữ liệu tại `tools/katalon/test-cases/complex/end-to-end-checkout/` |
+| 10 | **mabl** | *Đang cập nhật video* | Record + Data-Driven + Assertions | Đã có sẵn mã nguồn & dữ liệu tại `tools/mabl/test-cases/complex/end-to-end-checkout/` |
 
-<p align="center" style="text-align: center;"><em>Bảng 6.9. Bảng tổng hợp liên kết video demo luồng kiểm thử phức tạp của 10 công cụ kiểm thử.</em></p>
+<p align="center" style="text-align: center;"><em>Bảng 6.6. Bảng tổng hợp liên kết video demo luồng kiểm thử phức tạp (End-to-End Checkout) của 10 công cụ kiểm thử.</em></p>
 
 ---
 
 ### 6.3.6 Kết quả thực nghiệm và bằng chứng luồng phức tạp (End-to-End Checkout)
 
-Các lượt thực nghiệm luồng phức tạp **Task 1 (End-to-End Checkout)** trên ứng dụng EShop đã được chạy thực tế và lưu trữ đầy đủ bằng chứng (ảnh chụp màn hình, báo cáo HTML/JSON, file log và mã nguồn kịch bản) trong kho lưu trữ:
+Các lượt thực nghiệm luồng phức tạp **End-to-End Checkout** trên ứng dụng EShop đã được chạy thực tế và lưu trữ đầy đủ bằng chứng (ảnh chụp màn hình, báo cáo HTML/JSON, file log và mã nguồn kịch bản) trong kho lưu trữ:
 
 | Công cụ | Kỹ thuật kết hợp | Kết quả thực nghiệm & Lỗi AUT phát hiện | Đường dẫn mã nguồn & bằng chứng |
 | :--- | :--- | :--- | :--- |
@@ -3071,9 +3024,9 @@ Các lượt thực nghiệm luồng phức tạp **Task 1 (End-to-End Checkout)
 | **Midscene** | Data-Driven Testing + Assertions (Vision AI `aiTap()` + `recordToReport()`) | Chạy thực nghiệm ngày **08/12/2026** trên cùng dataset JSON & runner dùng chung: **20 checkpoint PASS, 3 checkpoint FAIL do lỗi AUT FR-08, 0 lỗi script/môi trường**. Xác nhận đồng nhất cả 3 lỗi FR-08 kèm ảnh chụp và HTML report chi tiết. | [`tools/midscene/test-cases/complex/end-to-end-checkout/`](tools/midscene/test-cases/complex/end-to-end-checkout/README.md) · Báo cáo & ảnh CP01–CP13 tại [`tools/shared/end-to-end-checkout/evidence/midscene/`](tools/shared/end-to-end-checkout/evidence/README.md) |
 | **Selenium** | Record & Playback (Selenium IDE) + Checkpoints / Assertions | Triển khai kịch bản E2E checkout đầy đủ bằng file dự án Selenium IDE (`.side`) kết hợp bảng đối chiếu checkpoint CSV. | [`tools/selenium/test-cases/complex/end-to-end-checkout/`](tools/selenium/test-cases/complex/end-to-end-checkout/end-to-end-checkout.side) |
 | **Browser Use** | Data-Driven Testing + Checkpoints / Assertions (AI Agent CLI + Python) | Chạy 2 case `checkout-bigbuy` và `checkout-no-coupon` qua prompt agent, kiểm tra `readOnly` của ô tổng tiền bằng soft assertion, đối chiếu `orderId` và kiểm tra giỏ trống sau thanh toán, xuất báo cáo HTML/JSON và `cli.log`. | [`tools/browser-use/test-cases/complex/end-to-end-checkout/`](tools/browser-use/test-cases/complex/end-to-end-checkout/README.md) · Prompt [`checkout-complex.md`](tools/browser-use/prompts/checkout-complex.md) |
-| **Katalon Studio & mabl** | Record & Playback + Data-Driven (CSV/JSON) + Assertions | Đã chuẩn bị sẵn trọn bộ mã nguồn kịch bản và dữ liệu cho cả 3 bài nâng cao (E2E Checkout, Validation & Lockout, Cart State Integrity). | [`tools/katalon/test-cases/complex/`](tools/katalon/test-cases/complex/) · [`tools/mabl/test-cases/complex/`](tools/mabl/test-cases/complex/) |
+| **Katalon Studio & mabl** | Record & Playback + Data-Driven (CSV/JSON) + Assertions | Đã chuẩn bị sẵn mã nguồn kịch bản và dữ liệu kiểm thử E2E Checkout (bao gồm cả case sửa giá FR-08). | [`tools/katalon/test-cases/complex/end-to-end-checkout/`](tools/katalon/test-cases/complex/end-to-end-checkout/README.md) · [`tools/mabl/test-cases/complex/end-to-end-checkout/`](tools/mabl/test-cases/complex/end-to-end-checkout/README.md) |
 
-<p align="center" style="text-align: center;"><em>Bảng 6.10. Tổng hợp kết quả thực nghiệm và bằng chứng luồng phức tạp (End-to-End Checkout) trên EShop.</em></p>
+<p align="center" style="text-align: center;"><em>Bảng 6.7. Tổng hợp kết quả thực nghiệm và bằng chứng luồng phức tạp (End-to-End Checkout) trên EShop.</em></p>
 
 > **Ghi chú về Puppeteer:** Về mặt kỹ thuật, Puppeteer là thư viện điều khiển trình duyệt thuần túy chứ không phải framework kiểm thử đóng gói hoàn chỉnh nên không có sẵn giao diện ghi thao tác trực tiếp hay cơ chế đọc file CSV/Excel tích hợp (phải kết hợp thủ công với Chrome DevTools Recorder và các thư viện ngoài như Jest/Mocha/xlsx). Do đó, trong phạm vi đánh giá tính năng gốc của công cụ, nhóm thống nhất lược bỏ phần video Complex Flow cho Puppeteer.
 
@@ -3092,7 +3045,7 @@ Nhằm phục vụ công tác chấm bài và đối chiếu kết quả của g
 | **Nhật ký sử dụng AI** | Markdown (`.md`) | [`AI_LOG.md`](AI_LOG.md) | Ghi nhận chi tiết các prompt, quá trình tương tác và phạm vi hỗ trợ của AI trong quá trình xây dựng kịch bản kiểm thử. |
 | **Bảng phân công & Đóng góp** | Excel (`.xlsx`) & CSV/Log | [`2025-2026-HK1-Group03-Project Contribution.xlsx`](2025-2026-HK1-Group03-Project%20Contribution.xlsx) · [`outputs/group03-contribution/`](outputs/group03-contribution/) | Bảng đánh giá mức độ đóng góp của 5 thành viên Nhóm 03 đối chiếu với lịch sử commit trên toàn bộ các nhánh (`commits-all-branches.csv`, `.txt`). |
 
-<p align="center" style="text-align: center;"><em>Bảng 6.11. Danh mục Slide Seminar và hồ sơ minh chứng dự án trong kho lưu trữ.</em></p>
+<p align="center" style="text-align: center;"><em>Bảng 6.8. Danh mục Slide Seminar và hồ sơ minh chứng dự án trong kho lưu trữ.</em></p>
 
 
 # 7. Tài liệu tham khảo
