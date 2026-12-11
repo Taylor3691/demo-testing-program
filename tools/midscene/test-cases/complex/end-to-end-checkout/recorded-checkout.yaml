@@ -1,0 +1,90 @@
+web:
+  url: "http://localhost:5175/login"
+  viewportWidth: 1028
+  viewportHeight: 811
+
+tasks:
+  - name: "Login to EShop with test credentials"
+    flow:
+      - aiAssert: "The login form shows the Username and Mật khẩu fields and the Sign In button."
+        name: login_form
+      - aiTap: "Username input field"
+      - aiInput: 'test@eshop.com'
+        locate: 'Username input field'
+      - aiTap: "Password input field"
+      - aiInput: 'Test1234!'
+        locate: 'Password input field'
+      - aiTap: "Sign In button"
+      - aiWaitFor: "The product list page is displayed with the greeting Chào, Test User."
+        timeout: 15000
+      - aiAssert: "The product list page shows products such as iPhone 15 Pro Max, Samsung Galaxy S24 Ultra, MacBook Pro M3, AirPods Pro 2 and Keychron Q1."
+        name: product_catalog
+
+  - name: "Add two products to the cart"
+    flow:
+      - aiScroll:
+        direction: 'down'
+        scrollType: 'singleAction'
+        distance: 300
+        locate: "product list area"
+      - aiTap: "Thêm vào giỏ button of the Tai nghe AirPods Pro 2 product card"
+        xpath: '//main//div[h2[normalize-space()="Tai nghe AirPods Pro 2"]]//button[normalize-space()="Thêm vào giỏ"]'
+      - aiTap: "Thêm vào giỏ button of the Bàn phím cơ Keychron Q1 product card"
+        xpath: '//main//div[h2[normalize-space()="Bàn phím cơ Keychron Q1"]]//button[normalize-space()="Thêm vào giỏ"]'
+      - aiScroll:
+        direction: 'up'
+        scrollType: 'scrollToTop'
+        locate: "product list area"
+      - aiTap: "Giỏ hàng link in the top navigation bar"
+        xpath: '//header//a[@href="/cart"]'
+      - aiWaitFor: "The cart page shows the Giỏ Hàng heading or Giỏ hàng của bạn đang trống."
+        timeout: 10000
+      - aiAssert: "The cart table has exactly two rows. AirPods Pro 2 has quantity 1 and a line total of 6,000,000 VND. Keychron Q1 has quantity 1 and a line total of 4,000,000 VND. Tổng tạm tính is 10,000,000 VND. Accept commas or dots as digit separators."
+        name: cart_items_and_subtotal
+        errorMessage: "The cart should contain one of each recorded product and total 10,000,000 VND."
+
+  - name: "Proceed to checkout and apply discount code"
+    flow:
+      - aiTap: "Tiến hành thanh toán button"
+      - aiAssert: "The Xác Nhận Đơn Hàng page lists one AirPods Pro 2 and one Keychron Q1 and the total before discounts is 10,000,000 VND."
+        name: checkout_before_coupon
+      - aiTap: "Discount code input field"
+      - aiInput: 'BIGBUY'
+        locate: 'Discount code input field'
+      - aiTap: "Áp dụng button next to the discount code field"
+      - aiWaitFor: "The result of applying BIGBUY shows the Tiết kiệm line or a coupon error."
+        timeout: 15000
+      - aiAssert: "BIGBUY is applied successfully. Tiết kiệm shows 50,000 VND and Tổng thanh toán shows 9,950,000 VND. Accept commas or dots as digit separators."
+        name: bigbuy_discount_and_payable
+        errorMessage: "BIGBUY should save 50,000 VND and leave 9,950,000 VND payable."
+
+  - name: "Confirm payment and verify order history"
+    flow:
+      - aiTap: "Xác Nhận Thanh Toán button"
+      - aiWaitFor: "The Thanh toán thành công! message is visible."
+        timeout: 20000
+      - aiAssert: "The page displays Thanh toán thành công!"
+        name: checkout_success
+      - aiTap: "Chào, Test User link in the top navigation bar"
+        xpath: '//header//a[@href="/profile"]'
+      - aiWaitFor: "The Lịch sử đơn hàng table is visible and contains an order row."
+        timeout: 15000
+      - aiAssert: "In Lịch sử đơn hàng, the only order on the freshly seeded account has a total of 9,950,000 VND and the status Chờ xác nhận in the same row. Accept commas or dots as digit separators."
+        name: saved_order_total_and_status
+        errorMessage: "The new saved order should total 9,950,000 VND and be Chờ xác nhận."
+      - aiScroll:
+        direction: 'down'
+        scrollType: 'singleAction'
+        distance: 200
+        locate: "profile page content"
+
+  - name: "FR-08 - Verify the cart is cleared after payment"
+    flow:
+      # Follow the in-app link to preserve the cart state from the checkout session.
+      - aiTap: "Giỏ hàng link in the top navigation bar"
+        xpath: '//header//a[@href="/cart"]'
+      - aiWaitFor: "The cart page shows the Giỏ Hàng heading or Giỏ hàng của bạn đang trống."
+        timeout: 10000
+      - aiAssert: "The cart page displays Giỏ hàng của bạn đang trống and contains zero product rows."
+        name: cart_cleared_after_payment
+        errorMessage: "FR-08: Giỏ phải trống sau thanh toán thành công."
