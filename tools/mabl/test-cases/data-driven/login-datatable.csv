@@ -1,0 +1,6 @@
+case_id,test_name,email,password,expected_result,expected_message
+TC01,Dang nhap dung thong tin,test@eshop.com,Test1234!,PASS,
+TC02,Dang nhap sai mat khau,test@eshop.com,SaiPassword999!,FAIL,Email hoặc mật khẩu không chính xác
+TC03,De trong truong email,,Test1234!,FAIL_EMPTY,Vui lòng điền thông tin
+TC04,Tai khoan khong ton tai,notfound@eshop.com,Test1234!,FAIL,Tài khoản không tồn tại
+

@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.pytest_cache/
+test-summary/data-driven/
+test-summary/assertions/

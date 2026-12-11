@@ -1,0 +1,6 @@
+caseId,couponCode,rule,expectedResult,actualOutcome
+C01,BIGBUY,Giảm 50.000 VND cho đơn từ 500.000 VND,PASS - Giảm 50k còn 9.950.000,Khớp đặc tả (PASS)
+C02,SAVE10,Giảm 10% cho đơn từ 2.000.000 VND,PASS - Giảm 1tr còn 9.000.000,LỖI AUT: Tổng vọt lên 60tr (FAIL)
+C03,EXPIRED,Mã hết hạn 2020-01-01,PASS - Báo lỗi hết hạn giữ 10.000.000,Khớp đặc tả (PASS)
+C04,NOTFOUND,Mã không tồn tại,PASS - Báo lỗi không tồn tại giữ 10.000.000,Khớp đặc tả (PASS)
+

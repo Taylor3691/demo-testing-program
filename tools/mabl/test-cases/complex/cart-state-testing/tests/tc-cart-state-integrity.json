@@ -1,0 +1,13 @@
+{
+  "id": "tc-mabl-complex-cart-integrity",
+  "name": "Task 3: Shopping Cart State & Integrity Testing",
+  "description": "Kiểm thử các chuỗi thao tác giỏ hàng S01 - S04 và ghi nhận các lỗi AUT về giỏ hàng (FR-07, FR-23, FR-24)",
+  "data_source": "cart-operations.csv",
+  "defects_evaluated": [
+    "S04 duplicate item row creation bug",
+    "Missing badge on navbar cart icon (FR-23)",
+    "Missing confirmation dialog on item deletion (FR-24)",
+    "F5 reload resets cart due to React memory state"
+  ]
+}
+

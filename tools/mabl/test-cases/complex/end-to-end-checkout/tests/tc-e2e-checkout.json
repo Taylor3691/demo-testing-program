@@ -1,0 +1,16 @@
+{
+  "id": "tc-mabl-complex-e2e-checkout",
+  "name": "Task 1: End-to-End Checkout Testing (9-Step Workflow)",
+  "description": "Chu trình mua hàng hoàn chỉnh kết hợp Checkpoints, Coupon BIGBUY, và xác minh các lỗi AUT (FR-08)",
+  "steps": [
+    { "step": 1, "action": "navigate_and_login", "email": "test@eshop.com", "password": "Test1234!" },
+    { "step": 2, "action": "add_products", "items": ["AirPods Pro 2", "Keychron Q1"] },
+    { "step": 3, "action": "verify_cart", "expected_rows": 2, "expected_total": "10.000.000 VND" },
+    { "step": 4, "action": "navigate_to_checkout", "expected_url": "/checkout" },
+    { "step": 5, "action": "checkpoint_fr08_input_editable_bug" },
+    { "step": 6, "action": "apply_coupon", "code": "BIGBUY", "expected_total": "9.950.000 VND" },
+    { "step": 7, "action": "confirm_payment_and_verify_profile", "expected_status": "pending" },
+    { "step": 8, "action": "checkpoint_fr08_cart_cleared_bug" }
+  ]
+}
+

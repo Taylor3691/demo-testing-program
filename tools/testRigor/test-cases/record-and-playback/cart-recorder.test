@@ -1,0 +1,10 @@
+# Kịch bản tham chiếu sau khi ghi thao tác bằng tiện ích testRigor Recorder.
+# Trong Chrome: mở tiện ích, Start new recording, thao tác theo luồng bên dưới,
+# dừng ghi, lưu test vào suite và dùng Replay/Run để phát lại.
+
+open url "https://umbrella-dusk-poncho.ngrok-free.dev"
+click "Visit Site" if page contains "Visit Site"
+click "Thêm vào giỏ"
+click "Giỏ hàng"
+check that page contains "Giỏ hàng"
+check that page contains "Tổng tạm tính"

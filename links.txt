@@ -1,7 +1,154 @@
-stagehand+midscene: https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3
-testRigor: https://www.youtube.com/watch?v=fIPrAvGE5W4
-playwright: https://www.youtube.com/watch?v=oaj5BZe5qu4
-browuser: https://www.youtube.com/watch?v=5zfyfkAiPEw
-selenium: https://www.youtube.com/watch?v=nB9v7bolzTw
-Crypress: https://youtu.be/aCL3zg8R6J8
-Puppeter: https://youtu.be/mUjdHkKioJo
+# ==============================================================================
+# TỔNG HỢP LINK VIDEO DEMO 10 CÔNG CỤ KIỂM THỬ (DEMO-TESTING-PROGRAM)
+# ==============================================================================
+# Quy cách video:
+# 1. Video demo Cài đặt (3 - 5 phút): Trang chủ -> Tải về -> Tạo project -> Kiểm tra điều kiện -> Kết thúc.
+# 2. Video demo Luồng cơ bản:
+#    - 1. Record & Playback (Ghi nhận và phát lại thao tác)
+#    - 2. Checkpoints & Assertions (Điểm kiểm tra và điều kiện kỳ vọng)
+#    - 3. Data-Driven Testing (Kiểm thử lặp lại với nhiều bộ dữ liệu)
+#    - 4. AI Testing / Assistant (nếu công cụ có hỗ trợ)
+# Chế độ upload: YouTube Không công khai (Unlisted) hoặc Google Drive mở quyền xem.
+# ==============================================================================
+
+# I. DEMO CÀI ĐẶT & THIẾT LẬP (SETUP DEMO)
+--------------------------------------------------------------------------------
+1. Cypress:
+   Link: https://youtu.be/aCL3zg8R6J8
+
+2. Puppeteer:
+   Link: https://youtu.be/mUjdHkKioJo
+
+3. Playwright:
+   Link: https://www.youtube.com/watch?v=oaj5BZe5qu4
+
+4. testRigor:
+   Link: https://www.youtube.com/watch?v=fIPrAvGE5W4
+
+5. Stagehand & Midscene:
+   Link: https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3
+
+6. Selenium:
+   Link: https://www.youtube.com/watch?v=nB9v7bolzTw
+
+7. Browser Use:
+   Link: https://www.youtube.com/watch?v=5zfyfkAiPEw
+
+8. Katalon Studio:
+   Link: https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link
+
+9. mabl:
+   Link: https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link
+
+
+# II. DEMO CÁC LUỒNG CHỨC NĂNG CƠ BẢN (CORE TESTING FLOWS)
+--------------------------------------------------------------------------------
+Quy cách & Kịch bản thực hiện:
+  - Cả 10 công cụ đều thực hiện chung một luồng nghiệp vụ cơ bản thống nhất:
+    Đăng nhập (/login) -> Thêm sản phẩm vào giỏ hàng (Add to Cart) -> Mở giỏ hàng (/cart & Verify) -> Đăng xuất (Logout)
+  - Áp dụng trên 3 kỹ thuật kiểm thử cốt lõi (+ AI Testing nếu công cụ hỗ trợ):
+    1. Record & Playback (Ghi nhận và phát lại thao tác)
+    2. Checkpoints & Assertions (Điểm kiểm tra và điều kiện kỳ vọng tại từng bước)
+    3. Data-Driven Testing (Kiểm thử lặp lại kịch bản với nhiều bộ dữ liệu người dùng / sản phẩm)
+    4. AI Testing / Assistant (Sinh mã từ prompt, tự phục hồi locator, agent tương tác)
+
+1. Cypress:
+   - Record & Playback: https://youtu.be/fn-iB0vuXGU
+   - Checkpoints & Assertions: https://youtu.be/0mTKGd4Rts4
+   - Data-Driven Testing: https://youtu.be/ZN7fuhALpY0
+
+2. Puppeteer:
+   - Record & Playback: https://youtu.be/r6htZGw4x-U
+   - Checkpoints & Assertions: https://youtu.be/VUT93LGoQ9g
+   - Data-Driven Testing: https://youtu.be/9MM-k5MO8OA
+
+3. Playwright:
+   - Record & Playback: https://youtu.be/u15L_yxzcv8
+   - Checkpoints & Assertions: https://youtu.be/EjBuXzOAlBI
+   - Data-Driven Testing: https://youtu.be/yXdRM9kgGsU
+
+4. testRigor:
+   - Record & Playback: https://youtu.be/_msyN7INYHQ
+   - Checkpoints & Assertions: https://youtu.be/5sYYpmk_lOk
+   - Data-Driven Testing: https://youtu.be/wi1Q09FtmWw
+
+5. Stagehand & Midscene:
+   - Tổng hợp luồng EShop (Record, Checkpoints, Data, AI): https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
+
+6. Selenium:
+   - Record & Playback (Selenium IDE): https://youtu.be/0GxGxQp4OrY
+   - Checkpoints & Assertions: https://youtu.be/Fvep0A5g69U
+   - Data-Driven Testing: https://youtu.be/GKmPMkZSmpM
+
+7. Browser Use:
+   - Record & Playback: Không hỗ trợ (None - Agent-based Execution)
+   - Checkpoints & Assertions: https://youtu.be/pb858hoK9Q8
+   - Data-Driven Testing / Batch Prompting: https://youtu.be/YqiCXjU28Lw
+
+8. Katalon Studio:
+   - Record & Playback (Web Recorder): [Điền link tại đây]
+   - Checkpoints & Assertions: [Điền link tại đây]
+   - Data-Driven Testing (Excel / CSV Test Data): [Điền link tại đây]
+   - AI Testing (StudioAssist): [Điền link tại đây]
+
+9. mabl:
+   - Record & Playback (mabl Trainer Flow): [Điền link tại đây]
+   - Checkpoints & Assertions: [Điền link tại đây]
+   - Data-Driven Testing (DataTable): [Điền link tại đây]
+   - AI Testing (GenAI Test Creation / Agent analysis): [Điền link tại đây]
+
+
+# III. DEMO CÁC LUỒNG PHỨC TẠP (COMPLEX FLOWS - ESHOP APPLICATION)
+
+Phần này sau giữa kì sẽ bổ sung
+--------------------------------------------------------------------------------
+Quy cách:
+  - Thời lượng: 6 - 10 phút/kịch bản.
+  - Ứng dụng: EShop SUT (Web: http://localhost:5173, Backend API: http://localhost:3000).
+  - 3 Task kịch bản:
+    * Task 1: End-to-End Checkout Testing (Record & Playback + Assertions)
+    * Task 2: Data-Driven Negative Testing & Validation (Data-Driven + Assertions + State logic)
+    * Task 3: Shopping Cart State & Workflow Integrity Testing (Data-Driven + Multi-step Assertions)
+
+1. Cypress:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]
+
+2. Puppeteer:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]
+
+3. Playwright:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]
+
+4. testRigor:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]
+
+5. Stagehand & Midscene:
+   - Video Tổng hợp Complex Flow trên EShop: https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
+
+6. Selenium:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]
+
+7. Browser Use:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]
+
+8. Katalon Studio:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]
+
+9. mabl:
+   - Task 1 (E2E Checkout): [Điền link tại đây]
+   - Task 2 (Validation & Lockout): [Điền link tại đây]
+   - Task 3 (Cart State & Integrity): [Điền link tại đây]

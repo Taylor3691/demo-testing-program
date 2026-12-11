@@ -1,0 +1,6 @@
+productId,productName,unitPrice,quantity,expectedSubtotal
+4,Tai nghe AirPods Pro 2,6000000,1,6000000
+5,Bàn phím cơ Keychron Q1,4000000,1,4000000
+couponCode,discountType,discountValue,minOrderAmount,expectedDiscount,expectedFinal
+BIGBUY,fixed,50000,500000,50000,9950000
+

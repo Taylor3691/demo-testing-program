@@ -1,0 +1,73 @@
+{
+  "id": "tc-mabl-trainer-record",
+  "name": "Record & Playback via mabl Trainer",
+  "description": "Kịch bản ghi nhận thao tác tương tác thời gian thực thông qua mabl Trainer Browser Extension và phát lại tự động",
+  "created_by": "mabl Trainer v3.4.1",
+  "steps": [
+    {
+      "step_id": "step_01",
+      "command": "open",
+      "url": "http://localhost:5173/"
+    },
+    {
+      "step_id": "step_02",
+      "command": "click",
+      "target": {
+        "text": "Đăng nhập",
+        "href": "/login",
+        "xpath": "//header//a[@href='/login']"
+      }
+    },
+    {
+      "step_id": "step_03",
+      "command": "type",
+      "target": {
+        "placeholder": "Username",
+        "xpath": "//input[@placeholder='Username']"
+      },
+      "value": "test@eshop.com"
+    },
+    {
+      "step_id": "step_04",
+      "command": "type",
+      "target": {
+        "placeholder": "Mật khẩu",
+        "xpath": "//input[@type='password']"
+      },
+      "value": "Test1234!"
+    },
+    {
+      "step_id": "step_05",
+      "command": "click",
+      "target": {
+        "text": "Sign In",
+        "xpath": "//button[text()='Sign In']"
+      }
+    },
+    {
+      "step_id": "step_06",
+      "command": "click",
+      "target": {
+        "text": "Thêm vào giỏ",
+        "xpath": "(//button[contains(text(), 'Thêm vào giỏ')])[1]"
+      }
+    },
+    {
+      "step_id": "step_07",
+      "command": "click",
+      "target": {
+        "href": "/cart",
+        "xpath": "//header//a[@href='/cart']"
+      }
+    },
+    {
+      "step_id": "step_08",
+      "command": "click",
+      "target": {
+        "text": "Thoát",
+        "xpath": "//button[contains(text(), 'Thoát')]"
+      }
+    }
+  ]
+}
+

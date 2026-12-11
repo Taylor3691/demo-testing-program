@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalVariableEntities>
+   <description>Default Execution Profile for EShop Automation</description>
+   <name>default</name>
+   <tag></tag>
+   <defaultProfile>true</defaultProfile>
+   <GlobalVariableEntity>
+      <description>Base URL of Frontend Web Application</description>
+      <initValue>'http://localhost:5173'</initValue>
+      <name>G_BaseUrl</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Base URL of Backend API</description>
+      <initValue>'http://localhost:3000'</initValue>
+      <name>G_ApiUrl</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Default seed user email</description>
+      <initValue>'test@eshop.com'</initValue>
+      <name>G_DefaultUser</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Default seed user password</description>
+      <initValue>'Test1234!'</initValue>
+      <name>G_DefaultPassword</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Standard element wait timeout in seconds</description>
+      <initValue>10</initValue>
+      <name>G_Timeout</name>
+   </GlobalVariableEntity>
+</GlobalVariableEntities>
+

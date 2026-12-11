@@ -1,0 +1,6 @@
+caseName,email,password,expectedText
+valid,test@eshop.com,Test1234!,Test User
+wrong_password,test@eshop.com,WrongPass123!,Đăng nhập thất bại. Vui lòng kiểm tra lại.
+unknown_email,missing@eshop.com,SomePass123!,Đăng nhập thất bại. Vui lòng kiểm tra lại.
+invalid_admin_password,admin@eshop.com,WrongPass456!,Đăng nhập thất bại. Vui lòng kiểm tra lại.
+blank_username,,Test1234!,n/a

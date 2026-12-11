@@ -1,0 +1,12 @@
+
+open url "https://umbrella-dusk-poncho.ngrok-free.dev/login"
+click "Visit Site" if page contains "Visit Site"
+enter stored value "email" into "Username"
+enter stored value "password" into "Mật khẩu"
+click "Sign In"
+if stored value "caseName" is "blank_username" then
+  check that input "Username" has value ""
+  check that url is "https://umbrella-dusk-poncho.ngrok-free.dev/login"
+else
+  check that page contains stored value from "expectedText"
+end
