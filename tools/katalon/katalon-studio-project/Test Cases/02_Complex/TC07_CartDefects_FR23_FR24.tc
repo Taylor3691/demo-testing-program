@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 2 - Complex 3: Cart Defects (Missing Badge FR-23 & Lost on F5 Reload)</description>
+   <name>TC07_CartDefects_FR23_FR24</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>22222222-0007-4000-8000-000000000007</testCaseGuid>
+</TestCaseEntity>

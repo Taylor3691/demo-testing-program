@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 2 - Complex 2: Coupon Validation (SAVE10, EXPIRED, NOTFOUND)</description>
+   <name>TC05_CouponValidation_FR09</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>22222222-0005-4000-8000-000000000005</testCaseGuid>
+</TestCaseEntity>

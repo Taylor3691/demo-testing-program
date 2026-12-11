@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 2 - Complex 2: Login Negative Validation (L01-L04)</description>
+   <name>TC03_LoginNegativeValidation</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>22222222-0003-4000-8000-000000000003</testCaseGuid>
+</TestCaseEntity>

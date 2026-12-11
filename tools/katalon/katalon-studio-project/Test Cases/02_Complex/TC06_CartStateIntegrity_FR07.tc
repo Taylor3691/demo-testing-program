@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 2 - Complex 3: Cart State Integrity (Duplicate rows & Clear cart)</description>
+   <name>TC06_CartStateIntegrity_FR07</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>22222222-0006-4000-8000-000000000006</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,20 @@
+{
+  "expected": {
+    "login": { "path": "/", "greeting": "Chào, Test User" },
+    "cart_path": "/cart",
+    "checkout_path": "/checkout",
+    "checkout_heading": "Xác Nhận Đơn Hàng",
+    "total_read_only": true,
+    "confirmation": "Thanh toán thành công!",
+    "order_status": "Chờ xác nhận",
+    "empty_cart": { "heading": "Giỏ hàng của bạn đang trống", "row_count": 0 }
+  },
+  "products": [
+    { "name": "Tai nghe AirPods Pro 2", "unit_price_vnd": 6000000, "quantity": 1 },
+    { "name": "Bàn phím cơ Keychron Q1", "unit_price_vnd": 4000000, "quantity": 1 }
+  ],
+  "cases": [
+    { "id": "checkout-bigbuy", "coupon_code": "BIGBUY", "discount_vnd": 50000, "verify_empty_cart": true },
+    { "id": "checkout-no-coupon", "coupon_code": null, "discount_vnd": 0, "verify_empty_cart": false }
+  ]
+}

@@ -1,0 +1,68 @@
+﻿test_case,after_recorded_action,command,target,value
+Checkout with BIGBUY,Sign In,wait for element visible,css=header a[href='/profile'],5000
+Checkout with BIGBUY,Sign In,assert text,css=header a[href='/profile'],"Chào, Test User"
+Checkout with BIGBUY,Sign In,wait for element visible,xpath=//main//h2[normalize-space()='Bàn phím cơ Keychron Q1'],5000
+Checkout with BIGBUY,Sign In,execute script,return location.pathname;,currentPath
+Checkout with BIGBUY,Sign In,assert,currentPath,/
+Checkout with BIGBUY,Opening Giỏ hàng before payment,wait for element visible,css=main tbody tr,5000
+Checkout with BIGBUY,Opening Giỏ hàng before payment,execute script,return document.querySelectorAll('main tbody tr').length;,cartRows
+Checkout with BIGBUY,Opening Giỏ hàng before payment,assert,cartRows,2
+Checkout with BIGBUY,Opening Giỏ hàng before payment,execute script,"const digits = (text) => text.replace(/[^0-9]/g, '');
+return Array.from(document.querySelectorAll('main tbody tr'), (row) => {
+  const [name, price, quantity, lineTotal] = Array.from(row.cells, (cell) => cell.textContent.trim());
+  return [name, digits(price), quantity, digits(lineTotal)].join(':');
+}).sort().join(' / ');",cartItems
+Checkout with BIGBUY,Opening Giỏ hàng before payment,assert,cartItems,Bàn phím cơ Keychron Q1:4000000:1:4000000 / Tai nghe AirPods Pro 2:6000000:1:6000000
+Checkout with BIGBUY,Opening Giỏ hàng before payment,execute script,"const total = Array.from(document.querySelectorAll('main div'))
+  .find((node) => node.firstChild?.textContent.trim().startsWith('Tổng tạm tính:'));
+return total.querySelector('span').textContent.replace(/[^0-9]/g, '');",cartTotal
+Checkout with BIGBUY,Opening Giỏ hàng before payment,assert,cartTotal,10000000
+Checkout with BIGBUY,Tiến hành thanh toán,wait for element visible,css=main input[type='number'],5000
+Checkout with BIGBUY,Tiến hành thanh toán,assert text,css=main h2,Xác Nhận Đơn Hàng
+Checkout with BIGBUY,Tiến hành thanh toán,execute script,"return Array.from(document.querySelectorAll('main ul li'), (item) => {
+  const [, name, quantity, total] = item.textContent.trim().match(/^(.*?) x (\d+)\s*—\s*(.+)$/);
+  return [name, quantity, total.replace(/[^0-9]/g, '')].join(':');
+}).sort().join(' / ');",checkoutItems
+Checkout with BIGBUY,Tiến hành thanh toán,assert,checkoutItems,Bàn phím cơ Keychron Q1:1:4000000 / Tai nghe AirPods Pro 2:1:6000000
+Checkout with BIGBUY,Tiến hành thanh toán,execute script,return location.pathname;,currentPath
+Checkout with BIGBUY,Tiến hành thanh toán,assert,currentPath,/checkout
+Checkout with BIGBUY,Tiến hành thanh toán,assert value,css=main input[type='number'],10000000
+Checkout with BIGBUY,Tiến hành thanh toán,verify not editable,css=main input[type='number'],
+Checkout with BIGBUY,Áp dụng,wait for element visible,"xpath=//main//p[starts-with(normalize-space(), 'Tiết kiệm:')]/strong",5000
+Checkout with BIGBUY,Áp dụng,execute script,"const savings = Array.from(document.querySelectorAll('main p'))
+  .find((node) => node.textContent.trim().startsWith('Tiết kiệm:'));
+return savings.querySelector('strong').textContent.replace(/[^0-9]/g, '');",discount
+Checkout with BIGBUY,Áp dụng,assert,discount,50000
+Checkout with BIGBUY,Áp dụng,execute script,"const total = Array.from(document.querySelectorAll('main span'))
+  .find((node) => node.textContent.trim().startsWith('Tổng thanh toán:'));
+return total.textContent.replace(/[^0-9]/g, '');",payableTotal
+Checkout with BIGBUY,Áp dụng,assert,payableTotal,9950000
+Checkout with BIGBUY,Xác Nhận Thanh Toán,wait for element visible,xpath=//main//h2[normalize-space()='Thanh toán thành công!'],5000
+Checkout with BIGBUY,Xác Nhận Thanh Toán,assert text,css=main h2,Thanh toán thành công!
+Checkout with BIGBUY,"Opening Chào, Test User",wait for element visible,css=main tbody tr:first-child,5000
+Checkout with BIGBUY,"Opening Chào, Test User",execute script,"return document.querySelector('main tbody tr:first-child td:nth-child(3)')
+  .textContent.replace(/[^0-9]/g, '');",savedTotal
+Checkout with BIGBUY,"Opening Chào, Test User",assert,savedTotal,9950000
+Checkout with BIGBUY,"Opening Chào, Test User",assert text,css=main tbody tr:first-child td:nth-child(4),Chờ xác nhận
+Checkout with BIGBUY,Opening Giỏ hàng after payment,wait for element visible,xpath=//main//h2[normalize-space()='Giỏ Hàng' or normalize-space()='Giỏ hàng của bạn đang trống'],5000
+Checkout with BIGBUY,Opening Giỏ hàng after payment,assert element present,xpath=//main//h2[normalize-space()='Giỏ hàng của bạn đang trống'],
+Checkout rejects an incorrect total,Opening Giỏ hàng before payment,wait for element visible,css=main tbody tr,5000
+Checkout rejects an incorrect total,Opening Giỏ hàng before payment,execute script,return document.querySelectorAll('main tbody tr').length;,cartRows
+Checkout rejects an incorrect total,Opening Giỏ hàng before payment,assert,cartRows,2
+Checkout rejects an incorrect total,Opening Giỏ hàng before payment,execute script,"const digits = (text) => text.replace(/[^0-9]/g, '');
+return Array.from(document.querySelectorAll('main tbody tr'), (row) => {
+  const [name, price, quantity, lineTotal] = Array.from(row.cells, (cell) => cell.textContent.trim());
+  return [name, digits(price), quantity, digits(lineTotal)].join(':');
+}).sort().join(' / ');",cartItems
+Checkout rejects an incorrect total,Opening Giỏ hàng before payment,assert,cartItems,Bàn phím cơ Keychron Q1:4000000:1:4000000 / Tai nghe AirPods Pro 2:6000000:1:6000000
+Checkout rejects an incorrect total,Opening Giỏ hàng before payment,execute script,"const total = Array.from(document.querySelectorAll('main div'))
+  .find((node) => node.firstChild?.textContent.trim().startsWith('Tổng tạm tính:'));
+return total.querySelector('span').textContent.replace(/[^0-9]/g, '');",cartTotal
+Checkout rejects an incorrect total,Opening Giỏ hàng before payment,assert,cartTotal,10000000
+Checkout rejects an incorrect total,Tiến hành thanh toán,wait for element visible,css=main input[type='number'],5000
+Checkout rejects an incorrect total,Tiến hành thanh toán,assert value,css=main input[type='number'],10000000
+Checkout rejects an incorrect total,Xác Nhận Thanh Toán,wait for element visible,xpath=//main//h2[normalize-space()='Thanh toán thành công!'],5000
+Checkout rejects an incorrect total,"Opening Chào, Test User",wait for element visible,css=main tbody tr:first-child,5000
+Checkout rejects an incorrect total,"Opening Chào, Test User",execute script,"return document.querySelector('main tbody tr:first-child td:nth-child(3)')
+  .textContent.replace(/[^0-9]/g, '');",savedTotal
+Checkout rejects an incorrect total,"Opening Chào, Test User",assert,savedTotal,10000000

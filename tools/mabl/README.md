@@ -101,12 +101,9 @@ tools/mabl/
 
 | Phân loại | Tên kịch bản Video | Trạng thái / Link Video |
 | :--- | :--- | :--- |
-| **Phần I: Cài đặt** | Demo Cài đặt & Khởi tạo dự án (3 - 5 phút) | [Xem trên Google Drive](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) |
-| **Phần II: Cơ bản** | Demo Record & Playback (mabl Trainer) | `[Điền link YouTube unlisted tại đây]` |
-| | Demo Checkpoints & Assertions (Pass/Fail) | `[Điền link YouTube unlisted tại đây]` |
-| | Demo Data-Driven Testing (DataTable) | `[Điền link YouTube unlisted tại đây]` |
-| | Demo AI Assistant (GenAI & Auto-healing) | `[Điền link YouTube unlisted tại đây]` |
-| **Phần III: Phức tạp** | Task 1: End-to-End Checkout Testing | `[Điền link YouTube unlisted tại đây]` |
-| | Task 2: Negative Validation & Lockout | `[Điền link YouTube unlisted tại đây]` |
-| | Task 3: Cart State & Integrity Testing | `[Điền link YouTube unlisted tại đây]` |
+| **Phần I: Cài đặt** | Demo Cài đặt & Khởi tạo dự án (3 - 5 phút) | [Xem trên YouTube](https://youtu.be/AQW7wcmuwX8) |
+| **Phần II: Cơ bản** | Demo Record & Playback (mabl Trainer) | [Xem trên YouTube](https://youtu.be/7F3V7eXuVlY) |
+| | Demo Checkpoints & Assertions (Pass/Fail) | [Xem trên YouTube](https://youtu.be/v4lLZurctEw) |
+| | Demo Data-Driven Testing (DataTable) | [Xem trên YouTube](https://youtu.be/p0O6wUietzQ) |
+| **Phần III: Phức tạp** | Complex Flow: End-to-End Checkout Testing (E2E 9 bước) | [Xem trên YouTube](https://youtu.be/lxbVSDcrxIE) |
 
