@@ -7,17 +7,18 @@
 
 ## Bảng Tổng Hợp Liên Kết Video Demo
 
-| STT | Công cụ | Video Cài đặt (Setup) | Record & Playback | Checkpoints & Assertions | Data-Driven Testing | Complex Flow (Luồng phức tạp) |
+| STT | Công cụ | Video Cài đặt (Setup) | Record & Playback | Checkpoints & Assertions | Data-Driven Testing | Complex Flow (E2E Checkout) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| 1 | **Cypress** | [Xem Video](https://youtu.be/aCL3zg8R6J8) | [Xem Video](https://youtu.be/fn-iB0vuXGU) | [Xem Video](https://youtu.be/0mTKGd4Rts4) | [Xem Video](https://youtu.be/ZN7fuhALpY0) | *(Đang cập nhật)* |
-| 2 | **Puppeteer** | [Xem Video](https://youtu.be/mUjdHkKioJo) | [Xem Video](https://youtu.be/r6htZGw4x-U) | [Xem Video](https://youtu.be/VUT93LGoQ9g) | [Xem Video](https://youtu.be/9MM-k5MO8OA) | *(Đang cập nhật)* |
+| 1 | **Cypress** | [Xem Video](https://youtu.be/aCL3zg8R6J8) | [Xem Video](https://youtu.be/fn-iB0vuXGU) | [Xem Video](https://youtu.be/0mTKGd4Rts4) | [Xem Video](https://youtu.be/ZN7fuhALpY0) | [Xem Video](https://youtu.be/bQv6WbT12aU) |
+| 2 | **Puppeteer** | [Xem Video](https://youtu.be/mUjdHkKioJo) | [Xem Video](https://youtu.be/r6htZGw4x-U) | [Xem Video](https://youtu.be/VUT93LGoQ9g) | [Xem Video](https://youtu.be/9MM-k5MO8OA) | *(Lược bỏ)* |
 | 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=oaj5BZe5qu4) | [Xem Video](https://youtu.be/u15L_yxzcv8) | [Xem Video](https://youtu.be/EjBuXzOAlBI) | [Xem Video](https://youtu.be/yXdRM9kgGsU) | [Xem Video](https://www.youtube.com/watch?v=jdxNrnfDeXY) |
 | 4 | **testRigor** | [Xem Video](https://www.youtube.com/watch?v=fIPrAvGE5W4) | [Xem Video](https://youtu.be/_msyN7INYHQ) | [Xem Video](https://youtu.be/5sYYpmk_lOk) | [Xem Video](https://youtu.be/wi1Q09FtmWw) | *(Đang cập nhật)* |
-| 5 | **Stagehand & Midscene** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | [Xem Video EShop Flow](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) |
-| 6 | **Selenium** | [Xem Video](https://www.youtube.com/watch?v=nB9v7bolzTw) | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | *(Đang cập nhật)* |
-| 7 | **Browser Use** | [Xem Video](https://www.youtube.com/watch?v=5zfyfkAiPEw) | *(Không hỗ trợ Record)* | [Xem Video](https://youtu.be/pb858hoK9Q8) | [Xem Video](https://youtu.be/YqiCXjU28Lw) | *(Đang cập nhật)* |
-| 8 | **Katalon Studio** | [Xem Drive](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* |
-| 9 | **mabl** | [Xem Drive](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* |
+| 5 | **Stagehand** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | [Xem Video](https://youtu.be/dW0bNU0pFtU) |
+| 6 | **Midscene** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | *(Dùng chung trong video tổng hợp)* | [Xem Video](https://youtu.be/867zyyK11-Q) |
+| 7 | **Selenium** | [Xem Video](https://www.youtube.com/watch?v=nB9v7bolzTw) | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | [Xem Video](https://youtu.be/KLzQP9TXjIo) |
+| 8 | **Browser Use** | [Xem Video](https://www.youtube.com/watch?v=5zfyfkAiPEw) | *(Không hỗ trợ Record)* | [Xem Video](https://youtu.be/pb858hoK9Q8) | [Xem Video](https://youtu.be/YqiCXjU28Lw) | [Xem Video](https://youtu.be/80DbCZ3ZG94) |
+| 9 | **Katalon Studio** | [Xem Drive](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* |
+| 10 | **mabl** | [Xem Drive](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* | *(Đang cập nhật)* |
 
 ---
 
@@ -75,17 +76,20 @@
 ---
 
 ### III. Video Demo Luồng Phức Tạp (Complex Flows trên EShop)
-* **Playwright (E2E Checkout):**  
-  https://www.youtube.com/watch?v=jdxNrnfDeXY
-* **Stagehand & Midscene (EShop Flow Tổng hợp):**  
-  https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
-* **Cypress, Puppeteer, testRigor, Selenium, Browser Use, Katalon Studio, mabl:**  
-  *(Đang cập nhật link video)*
+* **Cypress (E2E Checkout):** https://youtu.be/bQv6WbT12aU
+* **Playwright (E2E Checkout):** https://www.youtube.com/watch?v=jdxNrnfDeXY
+* **Stagehand (E2E Checkout):** https://youtu.be/dW0bNU0pFtU
+* **Midscene (E2E Checkout):** https://youtu.be/867zyyK11-Q
+* **Selenium (E2E Checkout):** https://youtu.be/KLzQP9TXjIo
+* **Browser Use (E2E Checkout):** https://youtu.be/80DbCZ3ZG94
+* **Stagehand & Midscene (EShop Flow Tổng hợp trước đó):** https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing
+* **Puppeteer:** *(Lược bỏ — thư viện điều khiển trình duyệt thuần túy)*
+* **testRigor, Katalon Studio, mabl:** *(Đang cập nhật link video)*
 
 ---
 
 ## Thống Kê Video
-* **Tổng số video hiện có:** **28 video**
+* **Tổng số video hiện có:** **34 video**
   * Video Cài đặt & Khởi tạo dự án: **9 video**
   * Video Luồng cơ bản (Record / Checkpoints / Data-Driven): **18 video**
-  * Video Luồng phức tạp EShop (Complex Flow): **1 video**
+  * Video Luồng phức tạp EShop (Complex Flow): **7 video** *(6 video E2E Checkout riêng + 1 video tổng hợp Stagehand & Midscene)*

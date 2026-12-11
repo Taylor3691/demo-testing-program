@@ -117,19 +117,20 @@ Kịch bản đánh giá quy trình nghiệp vụ chuyên sâu, kết hợp đa 
 
 *Toàn bộ video demo được ghi hình ở độ phân giải 1080p, giao diện nền sáng (Light Theme), font chữ to rõ (zoom 125% - 150%) và có thuyết minh tiếng Việt rõ ràng.*
 
-### Bảng video demo Cài đặt & Luồng cơ bản (Task 1):
+### Bảng video demo Cài đặt, Luồng cơ bản & Luồng phức tạp (E2E Checkout):
 
-| STT | Công cụ | Video Cài đặt | Record & Playback | Checkpoints / Assertions | Data-Driven Testing | AI Testing |
+| STT | Công cụ | Video Cài đặt | Record & Playback | Checkpoints / Assertions | Data-Driven Testing | Complex Flow (E2E Checkout) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| 1 | **Cypress** | [Xem Video](https://youtu.be/aCL3zg8R6J8) | [Xem Video](https://youtu.be/fn-iB0vuXGU) | [Xem Video](https://youtu.be/0mTKGd4Rts4) | [Xem Video](https://youtu.be/ZN7fuhALpY0) | [Xem Thư mục](tools/Cypress/test-cases/ai-testing/) |
-| 2 | **Puppeteer** | [Xem Video](https://youtu.be/mUjdHkKioJo) | [Xem Video](https://youtu.be/r6htZGw4x-U) | [Xem Video](https://youtu.be/VUT93LGoQ9g) | [Xem Video](https://youtu.be/9MM-k5MO8OA) | [Xem Thư mục](tools/Puppeteer/test-cases/ai-testing/) |
-| 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=oaj5BZe5qu4) | [Xem Video](https://youtu.be/u15L_yxzcv8) | [Xem Video](https://youtu.be/EjBuXzOAlBI) | [Xem Video](https://youtu.be/yXdRM9kgGsU) | [Xem Thư mục](tools/playwright/test-cases/ai-testing/) |
-| 4 | **testRigor** | [Xem Video](https://www.youtube.com/watch?v=fIPrAvGE5W4) | [Xem Video](https://youtu.be/_msyN7INYHQ) | [Xem Video](https://youtu.be/5sYYpmk_lOk) | [Xem Video](https://youtu.be/wi1Q09FtmWw) | [Xem Thư mục](tools/testRigor/test-cases/ai-testing/) |
-| 5 | **Stagehand & Midscene** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | — | — | — | [Xem Tổng hợp](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) |
-| 6 | **Selenium** | [Xem Video](https://www.youtube.com/watch?v=nB9v7bolzTw) | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | [Xem Thư mục](tools/selenium/test-cases/) |
-| 7 | **Browser Use** | [Xem Video](https://www.youtube.com/watch?v=5zfyfkAiPEw) | — | [Xem Video](https://youtu.be/pb858hoK9Q8) | [Xem Video](https://youtu.be/YqiCXjU28Lw) | [Xem Thư mục](tools/browser-use/agent-workspace/) |
-| 8 | **Katalon Studio** | [Xem Drive](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | [Kịch bản](tools/katalon/test-cases/record-and-playback/) | [Kịch bản](tools/katalon/test-cases/basic-test/) | [Kịch bản](tools/katalon/test-cases/data-driven/) | [Kịch bản](tools/katalon/test-cases/ai-testing/) |
-| 9 | **mabl** | [Xem Drive](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) | [Kịch bản](tools/mabl/test-cases/record-and-playback/) | [Kịch bản](tools/mabl/test-cases/basic-test/) | [Kịch bản](tools/mabl/test-cases/data-driven/) | [Kịch bản](tools/mabl/test-cases/ai-testing/) |
+| 1 | **Cypress** | [Xem Video](https://youtu.be/aCL3zg8R6J8) | [Xem Video](https://youtu.be/fn-iB0vuXGU) | [Xem Video](https://youtu.be/0mTKGd4Rts4) | [Xem Video](https://youtu.be/ZN7fuhALpY0) | [Xem Video](https://youtu.be/bQv6WbT12aU) |
+| 2 | **Puppeteer** | [Xem Video](https://youtu.be/mUjdHkKioJo) | [Xem Video](https://youtu.be/r6htZGw4x-U) | [Xem Video](https://youtu.be/VUT93LGoQ9g) | [Xem Video](https://youtu.be/9MM-k5MO8OA) | *(Lược bỏ)* |
+| 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=oaj5BZe5qu4) | [Xem Video](https://youtu.be/u15L_yxzcv8) | [Xem Video](https://youtu.be/EjBuXzOAlBI) | [Xem Video](https://youtu.be/yXdRM9kgGsU) | [Xem Video](https://www.youtube.com/watch?v=jdxNrnfDeXY) |
+| 4 | **testRigor** | [Xem Video](https://www.youtube.com/watch?v=fIPrAvGE5W4) | [Xem Video](https://youtu.be/_msyN7INYHQ) | [Xem Video](https://youtu.be/5sYYpmk_lOk) | [Xem Video](https://youtu.be/wi1Q09FtmWw) | *(Đang cập nhật)* |
+| 5 | **Stagehand** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | — | — | [Xem Tổng hợp](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) | [Xem Video](https://youtu.be/dW0bNU0pFtU) |
+| 6 | **Midscene** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | — | — | [Xem Tổng hợp](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) | [Xem Video](https://youtu.be/867zyyK11-Q) |
+| 7 | **Selenium** | [Xem Video](https://www.youtube.com/watch?v=nB9v7bolzTw) | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | [Xem Video](https://youtu.be/KLzQP9TXjIo) |
+| 8 | **Browser Use** | [Xem Video](https://www.youtube.com/watch?v=5zfyfkAiPEw) | — | [Xem Video](https://youtu.be/pb858hoK9Q8) | [Xem Video](https://youtu.be/YqiCXjU28Lw) | [Xem Video](https://youtu.be/80DbCZ3ZG94) |
+| 9 | **Katalon Studio** | [Xem Drive](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | [Kịch bản](tools/katalon/test-cases/record-and-playback/) | [Kịch bản](tools/katalon/test-cases/basic-test/) | [Kịch bản](tools/katalon/test-cases/data-driven/) | [Kịch bản](tools/katalon/test-cases/complex/end-to-end-checkout/) |
+| 10 | **mabl** | [Xem Drive](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) | [Kịch bản](tools/mabl/test-cases/record-and-playback/) | [Kịch bản](tools/mabl/test-cases/basic-test/) | [Kịch bản](tools/mabl/test-cases/data-driven/) | [Kịch bản](tools/mabl/test-cases/complex/end-to-end-checkout/) |
 
 ---
 
