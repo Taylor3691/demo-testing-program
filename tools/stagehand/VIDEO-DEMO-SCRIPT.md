@@ -64,7 +64,7 @@ Tất cả lệnh `node eshop.ts ...` và `open ...` bên dưới đều chạy 
 ### Kiểm tra thiết bị và tài khoản
 
 - Node.js 22.18 trở lên, dependencies đã cài, Chrome đã cài.
-- Cấu hình model theo `README.md`. Demo dùng hàm DeepSeek hiện có trong project; không hiển thị API key trong video.
+- Cấu hình model DeepSeek trước khi quay và giữ API key ngoài khung hình. [Hướng dẫn cài đặt](../../README.md#cài-đặt)
 - `test@eshop.com` / `Test1234!` đăng nhập được; tên hiển thị là **Test User**.
 - `unknown-demo@eshop.com` chưa tồn tại.
 - Editor và terminal có chữ đủ lớn, giao diện sáng, tắt thông báo.

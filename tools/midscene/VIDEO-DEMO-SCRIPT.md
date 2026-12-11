@@ -62,7 +62,7 @@ cd tools/midscene
 pnpm exec midscene cases/eshop-login.yaml --headed
 ```
 
-Đã cần cài dependencies và cấu hình model trong `.env` trước bước này; xem `README.md` để tái lập môi trường trên máy khác.
+Cài dependency và cấu hình model trong `.env` trước bước này. [Hướng dẫn cài đặt](../../README.md#cài-đặt)
 
 ### Kiểm tra trước buổi quay
 

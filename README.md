@@ -21,8 +21,8 @@ Kho lưu trữ này chứa toàn bộ mã nguồn kịch bản kiểm thử, d�
 | **All-in-One & Low-Code Platforms** | **Katalon Studio** | Groovy / Java / Web Recorder | [`tools/katalon/`](tools/katalon/README.md) |
 | | **mabl** | Low-Code / SaaS / mabl Trainer | [`tools/mabl/`](tools/mabl/README.md) |
 | | **testRigor** | Plain English No-Code / Generative AI | [`tools/testRigor/`](tools/testRigor/README.md) |
-| **AI-Native & Autonomous Agents** | **Stagehand** | TypeScript / Playwright + LLM | [`tools/stagehand/`](tools/stagehand/README.md) |
-| | **Midscene.js** | TypeScript / Multimodal Vision AI | [`tools/midscene/`](tools/midscene/README.md) |
+| **AI-Native & Autonomous Agents** | **Stagehand** | TypeScript / Playwright + LLM | [`tools/stagehand/`](#stagehand--data-driven-testing--assertions) |
+| | **Midscene.js** | TypeScript / Multimodal Vision AI | [`tools/midscene/`](#midscene--record--playback--assertions) |
 | | **Browser Use** | Python / Autonomous Browser Agent | [`tools/browser-use/`](tools/browser-use/README.md) |
 
 ---
@@ -58,11 +58,11 @@ npm run dev -- --port 5173 --strictPort
 
 ## 3. Cấu trúc Thư mục Chuẩn hóa
 
-Mỗi công cụ kiểm thử trong thư mục `tools/` được tổ chức đồng bộ theo cấu trúc mô-đun chuẩn hóa sau:
+Các công cụ kiểm thử trong thư mục `tools/` dùng cấu trúc mô-đun bên dưới. Hướng dẫn Midscene và Stagehand được [gộp ở mục 7 của README này](#7-hướng-dẫn-chạy-midscene-và-stagehand).
 
 ```text
 tools/<tên_công_cụ>/
-├── README.md                      # Tài liệu hướng dẫn công cụ, cách cài đặt và link video demo
+├── README.md                      # Hướng dẫn riêng của công cụ, nếu có
 ├── setup/                         # Cấu hình dự án, dependencies, profile và script kiểm tra môi trường
 ├── test-cases/                    # Toàn bộ mã kịch bản kiểm thử chia theo 2 nhóm bài tập
 │   ├── basic-test/                # Task 1: Checkpoints & Assertions (Trường hợp Pass và Fail)
@@ -142,6 +142,134 @@ Kịch bản đánh giá quy trình nghiệp vụ chuyên sâu, kết hợp đa 
    ```
 2. **Khởi chạy ứng dụng EShop:** Làm theo hướng dẫn ở Mục 2.
 3. **Thực thi bài test của từng công cụ:**
-   - Xem hướng dẫn chi tiết trong file `README.md` nằm tại thư mục của từng công cụ tương ứng trong `tools/`.
+   - Xem [hướng dẫn Midscene và Stagehand ở mục 7](#7-hướng-dẫn-chạy-midscene-và-stagehand). Các công cụ khác có hướng dẫn trong thư mục tương ứng ở `tools/`.
    - Đối với công cụ dòng lệnh (Cypress, Playwright, Puppeteer, Selenium, mabl CLI, KRE): Mở thư mục `tools/<tool_name>/test-run` và chạy các script được chuẩn bị sẵn.
 4. **Đối chiếu kết quả và báo cáo:** Tham khảo bảng đối chiếu lý thuyết, phân tích kiến trúc và ma trận so sánh chi tiết tại file [`report.md`](report.md).
+
+---
+
+## 7. Hướng dẫn chạy Midscene và Stagehand
+
+Mã nguồn kiểm thử TodoMVC và EShop Web với Midscene và Stagehand. Complex Checkout giữ trạng thái từ đăng nhập đến thanh toán, đối chiếu đơn trong Profile và kiểm tra giỏ sau khi thanh toán.
+
+| Công cụ | Kỹ thuật dùng trong Complex Checkout | Kịch bản và video |
+| --- | --- | --- |
+| Midscene | Record & Playback + Assertions | [YAML phát lại](tools/midscene/test-cases/complex/end-to-end-checkout/recorded-checkout.yaml) · [Kịch bản quay](tools/midscene/test-cases/complex/end-to-end-checkout/VIDEO-DEMO-SCRIPT.md) · [Video demo](https://youtu.be/867zyyK11-Q) |
+| Stagehand | Data-Driven Testing + Assertions | [Runner TypeScript](tools/stagehand/test-cases/complex/end-to-end-checkout/tests/checkout.ts) · [Kịch bản quay](tools/stagehand/test-cases/complex/end-to-end-checkout/VIDEO-DEMO-SCRIPT.md) · [Video demo](https://youtu.be/dW0bNU0pFtU) |
+
+[Nhật ký sử dụng AI](AI_LOG.md) · [Dataset checkout](tools/shared/end-to-end-checkout/data/checkout.json) · [Bằng chứng kiểm thử](#bằng-chứng-và-tái-hiện-fr-08)
+
+### Cài đặt
+
+Dùng Node.js 24, pnpm và Google Chrome. Giải nén gói nộp ở thư mục gốc của repo, nơi `tools/` nằm cạnh `eshop-sut/`. Cài dependency của hai công cụ và hai phần EShop dùng cho demo:
+
+```sh
+pnpm --dir tools/midscene install --frozen-lockfile
+pnpm --dir tools/stagehand install --frozen-lockfile
+npm --prefix eshop-sut/backend ci
+npm --prefix eshop-sut/frontend-web ci
+```
+
+Nếu chưa có `.env`, sao chép mẫu và điền bốn biến `MIDSCENE_MODEL_*` cho Midscene, `DEEPSEEK_API_KEY` cho Stagehand.
+
+```sh
+cp tools/midscene/.env.example tools/midscene/.env
+cp tools/stagehand/.env.example tools/stagehand/.env
+```
+
+Kiểm tra kết nối model Midscene bằng `pnpm --dir tools/midscene exec midscene-test model verify`. Stagehand dùng `deepseek-flash` qua Responses API. Có thể đặt `CHROME_PATH` tới file thực thi Chrome nếu Stagehand chưa tìm thấy trình duyệt.
+
+### Chạy Complex Checkout
+
+#### Midscene · Record & Playback + Assertions
+
+Khởi động EShop demo từ thư mục gốc. Dùng URL terminal báo để ghi thao tác bằng Chrome extension. Khi phát lại, trường `web.url` trong YAML phải trùng địa chỉ đó.
+
+```sh
+CHECKOUT_API_PORT=3001 CHECKOUT_WEB_PORT=5175 \
+  node tools/midscene/test-cases/complex/end-to-end-checkout/tests/extension-demo.mjs
+```
+
+Sau lượt Record, bấm **Enter** ở terminal đang chạy EShop để seed lại. Khi terminal báo đã seed, chạy Playback từ một terminal khác. Ví dụ với Google Chrome trên macOS:
+
+```sh
+PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  pnpm --dir tools/midscene exec midscene ./test-cases/complex/end-to-end-checkout/recorded-checkout.yaml --headed
+```
+
+YAML kiểm tra giỏ, BIGBUY, thanh toán, đơn đã lưu và trạng thái giỏ sau thanh toán. Mở report HTML theo đường dẫn CLI in ra. Gõ `q` rồi Enter ở terminal EShop để dừng môi trường demo.
+
+Bản SDK dùng chung hai case và các assertion DOM/API với Stagehand. `PlaywrightAgent.aiTap()` xác định nút sản phẩm, còn `recordToReport()` đưa checkpoint vào HTML report của Midscene.
+
+```sh
+HEADLESS=false CHECKOUT_API_PORT=3003 CHECKOUT_WEB_PORT=5177 \
+  node tools/midscene/test-cases/complex/end-to-end-checkout/tests/checkout.mjs
+```
+
+#### Stagehand · Data-Driven Testing + Assertions
+
+```sh
+HEADLESS=false CHECKOUT_API_PORT=3002 CHECKOUT_WEB_PORT=5176 \
+  node tools/stagehand/test-cases/complex/end-to-end-checkout/tests/checkout.ts
+```
+
+Runner đọc dataset JSON, dùng `observe()` để tìm nút theo tên sản phẩm rồi thực thi một click bằng `act()`. Playwright kiểm tra UI và response. Hai case chạy tuần tự theo thứ tự `bigbuy`, `edited-total`. Truyền tên case ở cuối lệnh để chạy riêng. Stagehand và Midscene SDK mặc định dùng `CHECKOUT_INTERACTION=ai`. Chế độ `replay` dùng locator cho bước thêm sản phẩm và được ghi rõ trong report.
+
+#### Reset, checkpoint và báo cáo
+
+Runner SDK tự seed SQLite trên Backend demo cho từng case và mở profile trình duyệt mới. Dùng hai cổng còn trống nếu khởi chạy thêm môi trường demo. Khi kiểm tra giỏ sau thanh toán, bấm liên kết **Giỏ hàng** trên thanh điều hướng để giữ phiên React. Reload làm mất trạng thái giỏ, còn reset trình duyệt không khôi phục lượt coupon. Chạy tuần tự nếu các lượt dùng chung Backend hoặc coupon.
+
+| Case và checkpoint | FR | Kỳ vọng |
+| --- | --- | --- |
+| Cả hai · CP01–CP04 | FR-07, FR-02 | Phiên mới có giỏ trống. Đăng nhập qua **Username**, **Mật khẩu** và **Sign In**. Về trang chủ, thấy **Chào, Test User** và nút **Thoát**. |
+| Cả hai · CP05 | FR-07 | Một AirPods Pro 2 giá 6.000.000 VND và một Keychron Q1 giá 4.000.000 VND. Giỏ có hai dòng, hai đơn vị và tổng 10.000.000 VND. |
+| Cả hai · CP06 | FR-08 | Trang **Xác Nhận Đơn Hàng** có dữ liệu sản phẩm và tổng tiền khớp với giỏ. |
+| `bigbuy` · CP07 | FR-08 | Ô tổng khóa sửa. Assertion mềm ghi Fail nếu ô sửa được và giữ giá trị gốc để chạy tiếp. |
+| `bigbuy` · CP08–CP09 | FR-09 | BIGBUY giảm 50.000 VND và tổng còn 9.950.000 VND. |
+| `bigbuy` · CP10–CP12 | FR-08, FR-10 | Có thông báo **Thanh toán thành công!**. Sau khi lấy `orderId` từ response checkout, đối chiếu đúng đơn trên Profile và qua API. Đơn có tổng 9.950.000 VND, trạng thái **Chờ xác nhận** (`pending`). |
+| `bigbuy` · CP13 | FR-08 | Sau thanh toán, quay lại giỏ trong cùng phiên và thấy 0 dòng, 0 đơn vị. |
+| `edited-total` · CP07, CP10–CP12 | FR-08 | Nếu UI cho phép, nhập 1 VND rồi thanh toán với case không dùng coupon. Backend phải tính lại và lưu 10.000.000 VND hoặc từ chối yêu cầu và không tạo đơn. |
+
+Mở `report.html` tại đường dẫn runner in ra. `summary.json` chứa expected, actual, mã FR và ảnh. `run.log` ghi tiến trình và mã đơn. `backend.log` ghi các lần seed. Runner SDK trả mã `0` khi tất cả Pass, `1` khi phát hiện lỗi ứng dụng và `2` khi gặp lỗi môi trường, model hoặc script.
+
+#### Bằng chứng và tái hiện FR-08
+
+Lượt chạy AI của mỗi bản SDK ghi **20 Pass, 3 Fail do lỗi ứng dụng**. Playback YAML của Midscene ghi **7 assertion Pass, 1 Fail** ở phép kiểm giỏ sau thanh toán.
+
+| Công cụ | Lượt đầu | Lượt chạy lại |
+| --- | --- | --- |
+| Stagehand | [JSON](tools/shared/end-to-end-checkout/evidence/stagehand/first-run.json) | [HTML](tools/shared/end-to-end-checkout/evidence/stagehand/report.html) · [Log](tools/shared/end-to-end-checkout/evidence/stagehand/run.log) · [JSON](tools/shared/end-to-end-checkout/evidence/stagehand/summary.json) |
+| Midscene SDK | [JSON](tools/shared/end-to-end-checkout/evidence/midscene/first-run.json) | [HTML](tools/shared/end-to-end-checkout/evidence/midscene/report.html) · [Log](tools/shared/end-to-end-checkout/evidence/midscene/run.log) · [JSON](tools/shared/end-to-end-checkout/evidence/midscene/summary.json) |
+
+| Lỗi FR-08 | Bước tái hiện | Expected | Actual |
+| --- | --- | --- | --- |
+| Tổng tiền sửa được · `bigbuy` CP07 | Thêm hai sản phẩm như dataset, vào Checkout và kiểm tra ô **Tổng tiền thanh toán (VND)**. | Ô tổng 10.000.000 VND khóa sửa. | Ô nhập số cho phép sửa. [Ảnh CP07](tools/shared/end-to-end-checkout/evidence/stagehand/bigbuy/CP07.png) |
+| Giỏ vẫn còn hàng · `bigbuy` CP13 | Dùng BIGBUY, thanh toán, sau đó mở giỏ qua thanh điều hướng trong cùng phiên. | Giỏ trống, 0 dòng và 0 đơn vị. | Giỏ còn 2 dòng và 2 đơn vị. [Ảnh CP13](tools/shared/end-to-end-checkout/evidence/stagehand/bigbuy/CP13.png) |
+| Backend lưu tổng nhập tay · `edited-total` CP12 | Với dữ liệu sạch, thêm hai sản phẩm, vào Checkout, nhập 1 VND và thanh toán. Mở Profile và đối chiếu đơn với `orderId` trả về. | Lưu 10.000.000 VND tính từ giỏ hoặc từ chối tạo đơn. | Profile và API đơn hàng đều trả 1 VND. [Ảnh CP12](tools/shared/end-to-end-checkout/evidence/stagehand/edited-total/CP12.png) |
+
+### Basic Flow và TodoMVC
+
+Các test EShop cơ bản dùng Web tại `http://localhost:5173`. Chạy Backend và Frontend Web demo trước khi chạy các lệnh EShop. TodoMVC dùng website công khai và chỉ cần cấu hình model cùng trình duyệt.
+
+#### Midscene cơ bản
+
+| Lệnh từ thư mục gốc | Kiểm thử |
+| --- | --- |
+| `pnpm --dir tools/midscene exec midscene-test cases/todo.yaml` | Seed ba công việc, xóa một mục, đánh dấu hoàn thành và kiểm tra DOM cùng `aiAssert`. |
+| `pnpm --dir tools/midscene exec midscene cases/eshop-login.yaml --headed` | Đăng nhập, thêm ba sản phẩm và kiểm tra giỏ 103.000.000 VND. |
+| `pnpm --dir tools/midscene exec midscene cases/eshop-assertions-fail.yaml --headed` | Minh họa assertion sai có chủ ý với tổng 999.000.000 VND. |
+| `node tools/midscene/scripts/login-data-driven.mjs` | Đăng nhập theo bốn bộ dữ liệu và đối chiếu trạng thái UI. |
+
+Midscene lưu report HTML tại `tools/midscene/midscene_run/report/`. Nếu thay đổi Node tự định nghĩa, chạy `pnpm --dir tools/midscene run nodes` để cập nhật tài liệu Node. [Kịch bản quay Basic Flow Midscene](tools/midscene/VIDEO-DEMO-SCRIPT.md)
+
+#### Stagehand cơ bản
+
+| Lệnh từ thư mục gốc | Kiểm thử |
+| --- | --- |
+| `node tools/stagehand/index.ts` | Tạo, sửa, đánh dấu hoàn thành, lọc và xóa công việc TodoMVC. Dùng `extract()` và schema Zod để đối chiếu kết quả. |
+| `node tools/stagehand/eshop.ts flow` | Thao tác đăng nhập, thêm ba sản phẩm, mở giỏ và đăng xuất. |
+| `node tools/stagehand/eshop.ts pass` | Cùng luồng với assertion đối chiếu ba sản phẩm và tổng 103.000.000 VND. |
+| `node tools/stagehand/eshop.ts fail` | Minh họa assertion sai có chủ ý với tổng 999.000.000 VND. |
+| `node tools/stagehand/eshop.ts data` | Đăng nhập theo bốn bộ dữ liệu, gồm các trường hợp ứng dụng phải từ chối. |
+
+`eshop.ts` tạo `report.html`, `summary.json` và ảnh trong `tools/stagehand/stagehand_run/`. [Kịch bản quay Basic Flow Stagehand](tools/stagehand/VIDEO-DEMO-SCRIPT.md)
