@@ -38,7 +38,7 @@
    Link: https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link
 
 9. mabl:
-   Link: https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link
+   Link: https://youtu.be/AQW7wcmuwX8
 
 
 # II. DEMO CÁC LUỒNG CHỨC NĂNG CƠ BẢN (CORE TESTING FLOWS)
@@ -86,16 +86,14 @@ Quy cách & Kịch bản thực hiện:
    - Data-Driven Testing / Batch Prompting: https://youtu.be/YqiCXjU28Lw
 
 8. Katalon Studio:
-   - Record & Playback (Web Recorder): [Điền link tại đây]
-   - Checkpoints & Assertions: [Điền link tại đây]
-   - Data-Driven Testing (Excel / CSV Test Data): [Điền link tại đây]
-   - AI Testing (StudioAssist): [Điền link tại đây]
+   - Record & Playback (Web Recorder): https://youtu.be/jdlmC17YhFI
+   - Checkpoints & Assertions: https://youtu.be/FTytqRN1kRo
+   - Data-Driven Testing (Excel / CSV Test Data): https://youtu.be/d5oPU46Qh1o
 
 9. mabl:
-   - Record & Playback (mabl Trainer Flow): [Điền link tại đây]
-   - Checkpoints & Assertions: [Điền link tại đây]
-   - Data-Driven Testing (DataTable): [Điền link tại đây]
-   - AI Testing (GenAI Test Creation / Agent analysis): [Điền link tại đây]
+   - Record & Playback (mabl Trainer Flow): https://youtu.be/7F3V7eXuVlY
+   - Checkpoints & Assertions: https://youtu.be/v4lLZurctEw
+   - Data-Driven Testing (DataTable): https://youtu.be/p0O6wUietzQ
 
 
 # III. DEMO CÁC LUỒNG PHỨC TẠP (COMPLEX FLOWS - ESHOP APPLICATION)
@@ -115,7 +113,7 @@ Quy cách:
    - E2E Checkout: https://www.youtube.com/watch?v=jdxNrnfDeXY
 
 4. testRigor:
-   - E2E Checkout: [Điền link tại đây]
+   - E2E Checkout: https://www.youtube.com/watch?v=WuLM3l9_n9Y
 
 5. Stagehand:
    - E2E Checkout: https://youtu.be/dW0bNU0pFtU
@@ -131,7 +129,7 @@ Quy cách:
    - E2E Checkout: https://youtu.be/80DbCZ3ZG94
 
 9. Katalon Studio:
-   - E2E Checkout: [Điền link tại đây]
+   - E2E Checkout: https://youtu.be/ou3ri1LkKhM
 
 10. mabl:
-   - E2E Checkout: [Điền link tại đây]
+   - E2E Checkout: https://youtu.be/lxbVSDcrxIE

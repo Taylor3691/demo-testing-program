@@ -2755,7 +2755,7 @@ Dưới đây là bảng tổng hợp liên kết video demo cài đặt của c
 | 6 | **Selenium** | YouTube (Unlisted) | [Xem Video Demo](https://www.youtube.com/watch?v=nB9v7bolzTw) | Đã hoàn thành |
 | 7 | **Browser Use** | YouTube (Unlisted) | [Xem Video Demo](https://www.youtube.com/watch?v=5zfyfkAiPEw) | Đã hoàn thành |
 | 8 | **Katalon Studio** | Google Drive | [Xem Video Demo](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | Đã hoàn thành |
-| 9 | **mabl** | Google Drive | [Xem Video Demo](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) | Đã hoàn thành |
+| 9 | **mabl** | YouTube (Unlisted) | [Xem Video Demo](https://youtu.be/AQW7wcmuwX8) | Đã hoàn thành |
 
 <p align="center" style="text-align: center;"><em>Bảng 6.1. Bảng tổng hợp liên kết video demo cài đặt của các công cụ kiểm thử.</em></p>
 
@@ -2864,8 +2864,8 @@ Mỗi công cụ kiểm thử được giao nhiệm vụ tự động hóa chu�
 | 5 | **Stagehand & Midscene** | — | — | — | [Xem Video EShop Flow](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) |
 | 6 | **Selenium** | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | Đầy đủ 3 luồng (IDE & WebDriver) |
 | 7 | **Browser Use** | — | [Xem Video](https://youtu.be/pb858hoK9Q8) | [Xem Video](https://youtu.be/YqiCXjU28Lw) | Kịch bản Agent Task (Không có Record) |
-| 8 | **Katalon Studio** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | Web Recorder, Manual View & Data Files |
-| 9 | **mabl** | *Đang cập nhật* | *Đang cập nhật* | *Đang cập nhật* | mabl Trainer & DataTables |
+| 8 | **Katalon Studio** | [Xem Video](https://youtu.be/jdlmC17YhFI) | [Xem Video](https://youtu.be/FTytqRN1kRo) | [Xem Video](https://youtu.be/d5oPU46Qh1o) | Web Recorder, Manual View & Data Files |
+| 9 | **mabl** | [Xem Video](https://youtu.be/7F3V7eXuVlY) | [Xem Video](https://youtu.be/v4lLZurctEw) | [Xem Video](https://youtu.be/p0O6wUietzQ) | mabl Trainer & DataTables |
 
 <p align="center" style="text-align: center;"><em>Bảng 6.3. Bảng tổng hợp liên kết video demo các luồng chức năng cơ bản.</em></p>
 
@@ -3001,13 +3001,13 @@ Dưới đây là bảng tổng hợp liên kết video demo cho bài kiểm th�
 | 1 | **Cypress** | [Xem Video](https://youtu.be/bQv6WbT12aU) | Record (Cypress Studio) + Assertions | Cypress 16.3.0 (`tools/Cypress/test-cases/complex/end-to-end-checkout/`) |
 | 2 | **Puppeteer** | *Lược bỏ (xem ghi chú)* | Script + thư viện ngoài | Thư viện điều khiển browser thuần túy, không tích hợp sẵn giao diện Record/DDT/Checkpoint |
 | 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=jdxNrnfDeXY) | Record (Codegen) + Assertions | Trình diễn Playwright Codegen, UI mode & Trace Viewer |
-| 4 | **testRigor** | *Đang cập nhật* | Plain English + Assertions | Kịch bản ngôn ngữ tự nhiên & AI Computer Vision |
+| 4 | **testRigor** | [Xem Video](https://www.youtube.com/watch?v=WuLM3l9_n9Y) | Plain English + Assertions | Kịch bản ngôn ngữ tự nhiên & AI Computer Vision |
 | 5 | **Stagehand** | [Xem Video (7:52)](https://youtu.be/dW0bNU0pFtU) | Data-Driven + Assertions (AI + CDP) | Dùng chung runner `tools/shared/end-to-end-checkout/` (`observe()`/`act()`) |
 | 6 | **Midscene** | [Xem Video (7:52)](https://youtu.be/867zyyK11-Q) | Data-Driven + Assertions (Vision AI) | Dùng chung runner `tools/shared/end-to-end-checkout/` (`aiTap()` + `recordToReport()`) |
 | 7 | **Selenium** | [Xem Video](https://youtu.be/KLzQP9TXjIo) | Record (Selenium IDE) + Assertions | Dự án `end-to-end-checkout.side` + bảng checkpoint CSV (`checkout-checkpoints.csv`) |
 | 8 | **Browser Use** | [Xem Video](https://youtu.be/80DbCZ3ZG94) | Data-Driven + Assertions (Agent CLI) | Dataset `checkout-cases.json` + prompt `checkout-complex.md` + Python `checkout_checks.py` |
-| 9 | **Katalon Studio** | *Đang cập nhật video* | Record + Data-Driven + Assertions | Đã có sẵn mã nguồn & dữ liệu tại `tools/katalon/test-cases/complex/end-to-end-checkout/` |
-| 10 | **mabl** | *Đang cập nhật video* | Record + Data-Driven + Assertions | Đã có sẵn mã nguồn & dữ liệu tại `tools/mabl/test-cases/complex/end-to-end-checkout/` |
+| 9 | **Katalon Studio** | [Xem Video](https://youtu.be/ou3ri1LkKhM) | Record + Data-Driven + Assertions | Katalon Studio GUI, Web Recorder & CSV Data-Driven (`tools/katalon/`) |
+| 10 | **mabl** | [Xem Video](https://youtu.be/lxbVSDcrxIE) | Record + Data-Driven + Assertions | mabl Trainer, DataTables & GenAI Assertions trên Workspace Default |
 
 <p align="center" style="text-align: center;"><em>Bảng 6.6. Bảng tổng hợp liên kết video demo luồng kiểm thử phức tạp (End-to-End Checkout) của 10 công cụ kiểm thử.</em></p>
 

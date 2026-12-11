@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 1: Checkpoints and Assertions (PASS Case)</description>
+   <name>TC02_Checkpoints_Pass</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>11111111-0002-4000-8000-000000000002</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,6 @@
+caseId,operationAdd,operationRemove,expectedStateFR07,actualOutcome
+S01,AirPods Pro 2 (1) + Keychron Q1 (1),None,2 dòng 2 đơn vị tổng 10.000.000 VND,PASS - Giỏ hàng hiển thị chính xác
+S02,AirPods (1) + Keychron (1) + iPhone 15 (1),Keychron Q1,Còn AirPods + iPhone tổng 36.000.000 VND,PASS - Xóa sản phẩm đơn lẻ
+S03,AirPods (1) + Keychron (1),Xóa cả 2,Giỏ hàng trống hiển thị thông báo trống,PASS - Làm rỗng giỏ hàng
+S04,AirPods Pro 2 (thêm 2 lần liên tiếp),None,1 dòng duy nhất số lượng 2 tổng 12.000.000 VND,LỖI AUT: Tạo 2 dòng riêng biệt thay vì gộp (FAIL)
+

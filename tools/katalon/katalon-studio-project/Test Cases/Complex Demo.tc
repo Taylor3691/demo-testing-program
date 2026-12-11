@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>Complex Demo</name>
+   <tag>GenAI</tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>createdByName</key>
+            <value>Ngọc Hoàng</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Ngọc Hoàng</value>
+         </entry>
+         <entry>
+            <key>createdByUuid</key>
+            <value>7a9e50ae-c40f-44e4-a365-81f31c82729c</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>7a9e50ae-c40f-44e4-a365-81f31c82729c</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <origin>WEB_RECORDER</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>b4d0301d-c746-478b-a20a-c7ef077bfb11</testCaseGuid>
+</TestCaseEntity>

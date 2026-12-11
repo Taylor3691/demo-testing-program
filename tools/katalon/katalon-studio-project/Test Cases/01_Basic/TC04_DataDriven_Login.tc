@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 1: Data-Driven Testing from CSV (login-dataset.csv)</description>
+   <name>TC04_DataDriven_Login</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>11111111-0004-4000-8000-000000000004</testCaseGuid>
+</TestCaseEntity>

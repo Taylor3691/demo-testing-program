@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 1: Record and Playback - Login, Add to Cart, View Cart, Logout</description>
+   <name>TC01_RecordAndPlayback_Cart</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>11111111-0001-4000-8000-000000000001</testCaseGuid>
+</TestCaseEntity>

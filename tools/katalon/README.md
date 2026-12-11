@@ -103,10 +103,7 @@ tools/katalon/
 | Phân loại | Tên kịch bản Video | Trạng thái / Link Video |
 | :--- | :--- | :--- |
 | **Phần I: Cài đặt** | Demo Cài đặt & Khởi tạo dự án (3 - 5 phút) | [Xem trên Google Drive](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) |
-| **Phần II: Cơ bản** | Demo Record & Playback (Web Recorder) | `[Điền link YouTube unlisted tại đây]` |
-| | Demo Checkpoints & Assertions (Pass/Fail) | `[Điền link YouTube unlisted tại đây]` |
-| | Demo Data-Driven Testing (CSV Data Binding) | `[Điền link YouTube unlisted tại đây]` |
-| | Demo AI Assistant (StudioAssist & Self-healing) | `[Điền link YouTube unlisted tại đây]` |
-| **Phần III: Phức tạp** | Task 1: End-to-End Checkout Testing | `[Điền link YouTube unlisted tại đây]` |
-| | Task 2: Negative Validation & Lockout | `[Điền link YouTube unlisted tại đây]` |
-| | Task 3: Cart State & Integrity Testing | `[Điền link YouTube unlisted tại đây]` |
+| **Phần II: Cơ bản** | Demo Record & Playback (Web Recorder) | [Xem trên YouTube](https://youtu.be/jdlmC17YhFI) |
+| | Demo Checkpoints & Assertions (Pass/Fail) | [Xem trên YouTube](https://youtu.be/FTytqRN1kRo) |
+| | Demo Data-Driven Testing (CSV Data Binding) | [Xem trên YouTube](https://youtu.be/d5oPU46Qh1o) |
+| **Phần III: Phức tạp** | Complex Flow: End-to-End Checkout Testing (E2E 9 bước) | [Xem trên YouTube](https://youtu.be/ou3ri1LkKhM) |

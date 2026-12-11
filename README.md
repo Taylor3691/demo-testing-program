@@ -70,9 +70,7 @@ tools/<tên_công_cụ>/
 │   ├── data-driven/               # Task 1: Kiểm thử điều khiển bằng dữ liệu ngoài (CSV / JSON)
 │   ├── ai-testing/                # Task 1: Tính năng AI hỗ trợ (Prompt-to-Code, Auto-healing)
 │   └── complex/                   # Task 2: Kiểm thử luồng phức tạp End-to-End trên EShop
-│       ├── end-to-end-checkout/   # Task 2.1: Quy trình mua hàng hoàn chỉnh 9 bước & kiểm tra sửa giá
-│       ├── validation-testing/    # Task 2.2: Dữ liệu không hợp lệ, khóa tài khoản & mã giảm giá
-│       └── cart-state-testing/    # Task 2.3: Tính toàn vẹn giỏ hàng & xác minh khiếm khuyết giao diện
+│       └── end-to-end-checkout/   # Luồng phức tạp trọng tâm: Quy trình mua hàng hoàn chỉnh 9 bước (E2E Checkout)
 ├── test-run/                      # Script thực thi tự động (CLI, runner script, test suite)
 └── test-summary/                  # Báo cáo kết quả kiểm thử, execution logs và ảnh chụp bằng chứng lỗi
 ```
@@ -94,22 +92,13 @@ $$\text{Đăng nhập (/login)} \longrightarrow \text{Thêm vào giỏ} \longrig
 
 ---
 
-### 🔹 Task 2: Demo Luồng Kiểm Thử Phức Tạp (Complex Flow / End-to-End Testing)
-Kịch bản đánh giá quy trình nghiệp vụ chuyên sâu, kết hợp đa kỹ thuật và phân tích lỗi cài cắm trong SUT:
+### 🔹 Task 2: Demo Luồng Kiểm Thử Phức Tạp (Complex Flow — End-to-End Checkout)
+Kịch bản đánh giá quy trình nghiệp vụ mua hàng hoàn chỉnh (duy nhất 1 luồng trọng tâm thống nhất cho toàn bộ công cụ), kết hợp đa kỹ thuật và phát hiện lỗi cài cắm trong SUT:
 
-1. **Task 1: End-to-End Checkout Testing (Quy trình mua hàng hoàn chỉnh):**
-   - Chu trình 9 bước từ đăng nhập, thêm nhiều sản phẩm (*AirPods Pro 2* và *Keychron Q1*), xác minh giỏ hàng 10.000.000 VND.
-   - Áp dụng mã giảm giá `BIGBUY` giảm 50.000 VND còn 9.950.000 VND và xác nhận đơn hàng thành công tại `/profile`.
-   - **Phát hiện lỗi AUT FR-08:** Thẻ input cho phép người dùng tự sửa tổng tiền; giỏ hàng không tự động xóa sau thanh toán nếu không tải lại trang.
-   - **Test bảo mật sửa giá (Price Tampering):** Sửa giá đơn hàng thành `1 VND`, backend tin tưởng dữ liệu client và vẫn lưu đơn giá 1 VND &rarr; Lỗ hổng toàn vẹn dữ liệu nghiêm trọng.
-2. **Task 2: Data-Driven Negative Testing & Validation:**
-   - Đăng nhập tiêu cực với bộ dữ liệu L01 – L04.
-   - **Khóa tài khoản theo FR-02:** Kiểm thử tài khoản bị khóa sau 3 lần sai liên tiếp trong 30 giây &rarr; Phát hiện lỗi AUT: Backend tăng bộ đếm 2 đơn vị mỗi lần sai (bị khóa ngay từ lần thứ 2) và thời gian khóa kéo dài tới 180 giây thay vì 30 giây.
-   - **Xác thực Coupon theo FR-09:** Thử nghiệm mã `BIGBUY`, `EXPIRED`, `NOTFOUND` và `SAVE10` &rarr; Phát hiện lỗi backend tính sai công thức khiến giá vọt lên 60.000.000 VND.
-3. **Task 3: Shopping Cart State & Workflow Integrity:**
-   - Thao tác giỏ hàng S01 – S04: Thêm nhiều món, xóa món đơn lẻ, làm rỗng giỏ hàng.
-   - **Lỗi AUT S04:** Thêm cùng 1 sản phẩm 2 lần liên tiếp tạo ra 2 dòng riêng biệt thay vì cộng dồn số lượng.
-   - **Các khiếm khuyết khác:** Lỗi bỏ qua lần nhấp đầu tiên tại trang chi tiết sản phẩm; thiếu badge số lượng trên navbar (FR-23); thiếu dialog xác nhận khi bấm xóa (FR-24); reload F5 làm mất sạch giỏ hàng do chỉ lưu trong React memory.
+1. **End-to-End Checkout Testing (Quy trình mua hàng hoàn chỉnh 9 bước):**
+   - Chu trình từ đăng nhập (`test@eshop.com`), thêm nhiều sản phẩm (*AirPods Pro 2* và *Keychron Q1*), xác minh giỏ hàng 10.000.000 VND.
+   - Điều hướng sang `/checkout`, áp dụng mã giảm giá `BIGBUY` giảm 50.000 VND còn 9.950.000 VND và xác nhận đơn hàng thành công tại `/profile`.
+   - **Phát hiện lỗi AUT FR-08:** Thẻ input cho phép người dùng tự sửa tổng tiền (nguy cơ Price Tampering); giỏ hàng không tự động xóa sau khi thanh toán thành công nếu không tải lại trang.
 
 ---
 
@@ -124,13 +113,13 @@ Kịch bản đánh giá quy trình nghiệp vụ chuyên sâu, kết hợp đa 
 | 1 | **Cypress** | [Xem Video](https://youtu.be/aCL3zg8R6J8) | [Xem Video](https://youtu.be/fn-iB0vuXGU) | [Xem Video](https://youtu.be/0mTKGd4Rts4) | [Xem Video](https://youtu.be/ZN7fuhALpY0) | [Xem Video](https://youtu.be/bQv6WbT12aU) |
 | 2 | **Puppeteer** | [Xem Video](https://youtu.be/mUjdHkKioJo) | [Xem Video](https://youtu.be/r6htZGw4x-U) | [Xem Video](https://youtu.be/VUT93LGoQ9g) | [Xem Video](https://youtu.be/9MM-k5MO8OA) | *(Lược bỏ)* |
 | 3 | **Playwright** | [Xem Video](https://www.youtube.com/watch?v=oaj5BZe5qu4) | [Xem Video](https://youtu.be/u15L_yxzcv8) | [Xem Video](https://youtu.be/EjBuXzOAlBI) | [Xem Video](https://youtu.be/yXdRM9kgGsU) | [Xem Video](https://www.youtube.com/watch?v=jdxNrnfDeXY) |
-| 4 | **testRigor** | [Xem Video](https://www.youtube.com/watch?v=fIPrAvGE5W4) | [Xem Video](https://youtu.be/_msyN7INYHQ) | [Xem Video](https://youtu.be/5sYYpmk_lOk) | [Xem Video](https://youtu.be/wi1Q09FtmWw) | *(Đang cập nhật)* |
+| 4 | **testRigor** | [Xem Video](https://www.youtube.com/watch?v=fIPrAvGE5W4) | [Xem Video](https://youtu.be/_msyN7INYHQ) | [Xem Video](https://youtu.be/5sYYpmk_lOk) | [Xem Video](https://youtu.be/wi1Q09FtmWw) | [Xem Video](https://www.youtube.com/watch?v=WuLM3l9_n9Y) |
 | 5 | **Stagehand** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | — | — | [Xem Tổng hợp](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) | [Xem Video](https://youtu.be/dW0bNU0pFtU) |
 | 6 | **Midscene** | [Xem Drive](https://drive.google.com/drive/folders/1OjPYxmbgwrKisg2cICAzGDrg87CqtuD3) | — | — | [Xem Tổng hợp](https://drive.google.com/file/d/1UO2fVv46yyMcF_2L_o_Xpe_WoRuMuJ01/view?usp=sharing) | [Xem Video](https://youtu.be/867zyyK11-Q) |
 | 7 | **Selenium** | [Xem Video](https://www.youtube.com/watch?v=nB9v7bolzTw) | [Xem Video](https://youtu.be/0GxGxQp4OrY) | [Xem Video](https://youtu.be/Fvep0A5g69U) | [Xem Video](https://youtu.be/GKmPMkZSmpM) | [Xem Video](https://youtu.be/KLzQP9TXjIo) |
 | 8 | **Browser Use** | [Xem Video](https://www.youtube.com/watch?v=5zfyfkAiPEw) | — | [Xem Video](https://youtu.be/pb858hoK9Q8) | [Xem Video](https://youtu.be/YqiCXjU28Lw) | [Xem Video](https://youtu.be/80DbCZ3ZG94) |
-| 9 | **Katalon Studio** | [Xem Drive](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | [Kịch bản](tools/katalon/test-cases/record-and-playback/) | [Kịch bản](tools/katalon/test-cases/basic-test/) | [Kịch bản](tools/katalon/test-cases/data-driven/) | [Kịch bản](tools/katalon/test-cases/complex/end-to-end-checkout/) |
-| 10 | **mabl** | [Xem Drive](https://drive.google.com/file/d/1w9i9ilsgG1OfQyT46kkrn1WOMIb2sHuu/view?usp=drive_link) | [Kịch bản](tools/mabl/test-cases/record-and-playback/) | [Kịch bản](tools/mabl/test-cases/basic-test/) | [Kịch bản](tools/mabl/test-cases/data-driven/) | [Kịch bản](tools/mabl/test-cases/complex/end-to-end-checkout/) |
+| 9 | **Katalon Studio** | [Xem Drive](https://drive.google.com/file/d/1PsRV1bQdVUgYXbsY1yZrZ87T8rtX5wLd/view?usp=drive_link) | [Xem Video](https://youtu.be/jdlmC17YhFI) | [Xem Video](https://youtu.be/FTytqRN1kRo) | [Xem Video](https://youtu.be/d5oPU46Qh1o) | [Xem Video](https://youtu.be/ou3ri1LkKhM) |
+| 10 | **mabl** | [Xem Video](https://youtu.be/AQW7wcmuwX8) | [Xem Video](https://youtu.be/7F3V7eXuVlY) | [Xem Video](https://youtu.be/v4lLZurctEw) | [Xem Video](https://youtu.be/p0O6wUietzQ) | [Xem Video](https://youtu.be/lxbVSDcrxIE) |
 
 ---
 

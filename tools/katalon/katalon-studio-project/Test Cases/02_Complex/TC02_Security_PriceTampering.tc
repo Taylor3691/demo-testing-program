@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Task 2 - Complex 1: Security Price Tampering (FR-08)</description>
+   <name>TC02_Security_PriceTampering</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>22222222-0002-4000-8000-000000000002</testCaseGuid>
+</TestCaseEntity>
