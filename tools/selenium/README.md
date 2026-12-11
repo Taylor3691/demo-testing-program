@@ -88,4 +88,5 @@ See the [application requirements](../../eshop-sut/README.md) and
 | Record and playback | [Selenium record and playback](https://youtu.be/0GxGxQp4OrY) |
 | Checkpoints/assertions | [Selenium checkpoints/assertions](https://youtu.be/Fvep0A5g69U) |
 | Data-driven | [Selenium data-driven testing](https://youtu.be/GKmPMkZSmpM) |
+| Complex checkout | [Selenium end-to-end checkout](https://youtu.be/KLzQP9TXjIo) |
 

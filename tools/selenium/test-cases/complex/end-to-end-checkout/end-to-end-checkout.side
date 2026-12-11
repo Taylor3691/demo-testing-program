@@ -1,0 +1,577 @@
+{
+  "id": "b35df504-91ea-42c4-8c57-406b790f4deb",
+  "version": "3.0",
+  "name": "Eshop complex checkout",
+  "url": "http://www.google.com",
+  "urls": [
+    "http://www.google.com"
+  ],
+  "plugins": [],
+  "suites": [
+    {
+      "id": "ea78c2a1-157b-4337-8cd4-75788a742b8a",
+      "name": "New Suite",
+      "parallel": false,
+      "persistSession": false,
+      "tests": [
+        "5fa961cb-6d64-4e7a-b1b0-8bf9bace3fc3"
+      ],
+      "timeout": 30000
+    }
+  ],
+  "tests": [
+    {
+      "id": "5fa961cb-6d64-4e7a-b1b0-8bf9bace3fc3",
+      "name": "Checkout with BIGBUY",
+      "commands": [
+        {
+          "id": "c9f59b4e-dc09-4267-a26d-189311810d02",
+          "command": "open",
+          "target": "http://localhost:5173/login",
+          "value": ""
+        },
+        {
+          "command": "click",
+          "target": "css=div:nth-of-type(1) > .border",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "a2877f20-5f9f-4118-887d-930c9c27ac04",
+          "targets": [
+            [
+              "css=div:nth-of-type(1) > .border",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@value=''])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/form/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "type",
+          "target": "css=div:nth-of-type(1) > .border",
+          "value": "test@eshop.com",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "3018bc14-e250-4ee7-8aff-0d7ffefeba21",
+          "targets": [
+            [
+              "css=div:nth-of-type(1) > .border",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@value='test@eshop.com'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/form/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "css=div:nth-of-type(2) > .border",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "cb447a7f-2487-456b-8016-5a9579d00bdf",
+          "targets": [
+            [
+              "css=div:nth-of-type(2) > .border",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@value=''])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/form/div[2]/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "type",
+          "target": "css=div:nth-of-type(2) > .border",
+          "value": "Test1234!",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "9de88390-90e0-45e4-8a7d-9bf908cf55ef",
+          "targets": [
+            [
+              "css=div:nth-of-type(2) > .border",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@value='Test1234!'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/form/div[2]/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "css=button",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "6c8344b5-99dd-4806-a886-421b6855ccdb",
+          "targets": [
+            [
+              "css=button",
+              "css:finder"
+            ],
+            [
+              "xpath=(//button[@type='submit' and text()='Sign In'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/form/button)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//button[contains(.,'Sign In')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "css=header a[href='/profile']",
+          "value": "5000",
+          "id": "e05f593d-e147-4af5-9656-885cc9222ca7"
+        },
+        {
+          "command": "assertText",
+          "target": "css=header a[href='/profile']",
+          "value": "Chào, Test User",
+          "id": "a9caac89-8610-431c-b3c2-3799584b3aaf"
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h2[normalize-space()='Bàn phím cơ Keychron Q1']",
+          "value": "5000",
+          "id": "ccccb7e6-b8fa-41c4-9150-a3c26622bb24"
+        },
+        {
+          "command": "executeScript",
+          "target": "return location.pathname;",
+          "value": "currentPath",
+          "id": "ea891643-6bd6-420c-af10-d310d2a095fa"
+        },
+        {
+          "command": "assert",
+          "target": "currentPath",
+          "value": "/",
+          "id": "17ff9c20-368b-4f94-b33b-6e3b5a7a85f3"
+        },
+        {
+          "command": "click",
+          "target": "xpath=//main//h2[normalize-space()='Tai nghe AirPods Pro 2']/parent::div//button[normalize-space()='Thêm vào giỏ']",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "dfea34c4-3f59-4f52-a6f0-2bc00af63169",
+          "targets": [
+            [
+              "xpath=//main//h2[normalize-space()='Tai nghe AirPods Pro 2']/parent::div//button[normalize-space()='Thêm vào giỏ']",
+              "xpath"
+            ],
+            [
+              "css=div:nth-of-type(4) .text-white",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/div[2]/div[4]/div/button)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "xpath=//main//h2[normalize-space()='Bàn phím cơ Keychron Q1']/parent::div//button[normalize-space()='Thêm vào giỏ']",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "6df79bbc-cdc7-4745-bbea-562bfa7562f0",
+          "targets": [
+            [
+              "xpath=//main//h2[normalize-space()='Bàn phím cơ Keychron Q1']/parent::div//button[normalize-space()='Thêm vào giỏ']",
+              "xpath"
+            ],
+            [
+              "css=div:nth-of-type(5) .text-white",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/div[2]/div[5]/div/button)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "linkText=Giỏ hàng",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "1740b5aa-39af-45cd-afa5-742da6ad4be0",
+          "targets": [
+            [
+              "linkText=Giỏ hàng",
+              "linkText"
+            ],
+            [
+              "css=.text-white > .flex > [data-discover=\"true\"]",
+              "css:finder"
+            ],
+            [
+              "xpath=(//a[contains(text(),'Giỏ hàng')])[1]",
+              "xpath:link"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/header/nav/a)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=(//a[contains(@href, '/cart')])[1]",
+              "xpath:href"
+            ],
+            [
+              "xpath=//a[contains(.,'Giỏ hàng')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "css=main tbody tr",
+          "value": "5000",
+          "id": "a130b201-9f6e-4a8c-9bbb-355e9362cd90"
+        },
+        {
+          "command": "executeScript",
+          "target": "return document.querySelectorAll('main tbody tr').length;",
+          "value": "cartRows",
+          "id": "3a4339ba-4b87-44ed-af92-6d4d33382174"
+        },
+        {
+          "command": "assert",
+          "target": "cartRows",
+          "value": "2",
+          "id": "dab4e21e-f028-45a1-9ee7-7210b3b35c7b"
+        },
+        {
+          "command": "executeScript",
+          "target": "const digits = (text) => text.replace(/[^0-9]/g, '');\nreturn Array.from(document.querySelectorAll('main tbody tr'), (row) => {\n  const [name, price, quantity, lineTotal] = Array.from(row.cells, (cell) => cell.textContent.trim());\n  return [name, digits(price), quantity, digits(lineTotal)].join(':');\n}).sort().join(' / ');",
+          "value": "cartItems",
+          "id": "253f0893-1491-4c14-a82e-20dc6da6d79a"
+        },
+        {
+          "command": "assert",
+          "target": "cartItems",
+          "value": "Bàn phím cơ Keychron Q1:4000000:1:4000000 / Tai nghe AirPods Pro 2:6000000:1:6000000",
+          "id": "ff62337e-6f64-4f1e-829f-038a2cc61753"
+        },
+        {
+          "command": "executeScript",
+          "target": "const total = Array.from(document.querySelectorAll('main div'))\n  .find((node) => node.firstChild?.textContent.trim().startsWith('Tổng tạm tính:'));\nreturn total.querySelector('span').textContent.replace(/[^0-9]/g, '');",
+          "value": "cartTotal",
+          "id": "c9ebcc8d-6f3d-41c6-a410-2cf4c968aaee"
+        },
+        {
+          "command": "assert",
+          "target": "cartTotal",
+          "value": "10000000",
+          "id": "47bf9e44-8dce-42ca-85ed-357e8838bf96"
+        },
+        {
+          "command": "click",
+          "target": "xpath=//main//button[normalize-space()='Tiến hành thanh toán']",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "61f58145-634e-4288-b75b-7ace6825f076",
+          "targets": [
+            [
+              "xpath=//main//button[normalize-space()='Tiến hành thanh toán']",
+              "xpath"
+            ],
+            [
+              "css=.flex > .flex > .text-white",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/div/div[2]/button)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//button[contains(.,'Tiến hành thanh toán')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "css=main input[type='number']",
+          "value": "5000",
+          "id": "88ec34cb-ded0-4887-8b55-d39da55509df"
+        },
+        {
+          "command": "assertText",
+          "target": "css=main h2",
+          "value": "Xác Nhận Đơn Hàng",
+          "id": "6915c9bb-8533-4178-9a92-4e0c7372c461"
+        },
+        {
+          "command": "executeScript",
+          "target": "return Array.from(document.querySelectorAll('main ul li'), (item) => {\n  const [, name, quantity, total] = item.textContent.trim().match(/^(.*?) x (\\d+)\\s*—\\s*(.+)$/);\n  return [name, quantity, total.replace(/[^0-9]/g, '')].join(':');\n}).sort().join(' / ');",
+          "value": "checkoutItems",
+          "id": "789c5c16-2102-400b-bd6f-84ce13cbeb48"
+        },
+        {
+          "command": "assert",
+          "target": "checkoutItems",
+          "value": "Bàn phím cơ Keychron Q1:1:4000000 / Tai nghe AirPods Pro 2:1:6000000",
+          "id": "3f7c862b-43e8-4ba2-b2c8-446e93af7a97"
+        },
+        {
+          "command": "executeScript",
+          "target": "return location.pathname;",
+          "value": "currentPath",
+          "id": "dc6e69f9-d42c-4c99-ba59-b718de0d890b"
+        },
+        {
+          "command": "assert",
+          "target": "currentPath",
+          "value": "/checkout",
+          "id": "dd7507d4-24ac-47ad-8fc9-15703f2cedc5"
+        },
+        {
+          "command": "assertValue",
+          "target": "css=main input[type='number']",
+          "value": "10000000",
+          "id": "aa28707c-f682-48a2-a6fc-f48c23d151e2"
+        },
+        {
+          "command": "verifyNotEditable",
+          "target": "css=main input[type='number']",
+          "value": "",
+          "id": "5cd2cfd4-91a0-4776-bb14-1d102ad8f6a8"
+        },
+        {
+          "command": "click",
+          "target": "css=.uppercase",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "cee75775-f0a1-4293-b954-d2b540c201f6",
+          "targets": [
+            [
+              "css=.uppercase",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@value=''])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/div[3]/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "type",
+          "target": "css=.uppercase",
+          "value": "BIGBUY",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "332cbce1-64d8-4ad4-85e9-00db487a9de6",
+          "targets": [
+            [
+              "css=.uppercase",
+              "css:finder"
+            ],
+            [
+              "xpath=(//input[@value='BIGBUY'])[1]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/div[3]/div/input)[1]",
+              "xpath:idRelative"
+            ]
+          ]
+        },
+        {
+          "command": "click",
+          "target": "xpath=//main//button[normalize-space()='Áp dụng']",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "5e298265-6096-4f11-ac4d-97127311c98a",
+          "targets": [
+            [
+              "xpath=//main//button[normalize-space()='Áp dụng']",
+              "xpath"
+            ],
+            [
+              "css=.border > .flex > .text-white",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/div[3]/div/button)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//button[contains(.,'Áp dụng')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//p[starts-with(normalize-space(), 'Tiết kiệm:')]/strong",
+          "value": "5000",
+          "id": "b56cc401-9c9f-4b81-9b2e-d664f0743345"
+        },
+        {
+          "command": "executeScript",
+          "target": "const savings = Array.from(document.querySelectorAll('main p'))\n  .find((node) => node.textContent.trim().startsWith('Tiết kiệm:'));\nreturn savings.querySelector('strong').textContent.replace(/[^0-9]/g, '');",
+          "value": "discount",
+          "id": "5236c57c-82ae-4366-be0a-680fc5a5d2eb"
+        },
+        {
+          "command": "assert",
+          "target": "discount",
+          "value": "50000",
+          "id": "e62e2044-08a5-4d03-b286-917d8f080f52"
+        },
+        {
+          "command": "executeScript",
+          "target": "const total = Array.from(document.querySelectorAll('main span'))\n  .find((node) => node.textContent.trim().startsWith('Tổng thanh toán:'));\nreturn total.textContent.replace(/[^0-9]/g, '');",
+          "value": "payableTotal",
+          "id": "58e00245-c60b-4262-b0fd-f4defffc1a74"
+        },
+        {
+          "command": "assert",
+          "target": "payableTotal",
+          "value": "9950000",
+          "id": "305c4d6d-ce40-4f91-ae98-a495ff91880b"
+        },
+        {
+          "command": "click",
+          "target": "xpath=//main//button[normalize-space()='Xác Nhận Thanh Toán']",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "04c3d06b-149e-45e1-ac6a-0d8bdb28c968",
+          "targets": [
+            [
+              "xpath=//main//button[normalize-space()='Xác Nhận Thanh Toán']",
+              "xpath"
+            ],
+            [
+              "css=.border > .text-white",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/main/div/button)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//button[contains(.,'Xác Nhận Thanh Toán')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h2[normalize-space()='Thanh toán thành công!']",
+          "value": "5000",
+          "id": "af1d09cf-7771-4196-beda-e85a97a216bf"
+        },
+        {
+          "command": "assertText",
+          "target": "css=main h2",
+          "value": "Thanh toán thành công!",
+          "id": "8eee7e29-24cb-4baf-895a-d1fca921bb49"
+        },
+        {
+          "command": "click",
+          "target": "css=header a[href='/profile']",
+          "value": "",
+          "insertBeforeLastCommand": false,
+          "frameLocation": "root",
+          "winHandleId": "root",
+          "id": "5d7f6a22-71ed-41cb-b003-533071cc2c56",
+          "targets": [
+            [
+              "css=header a[href='/profile']",
+              "css"
+            ],
+            [
+              "css=span",
+              "css:finder"
+            ],
+            [
+              "xpath=(//div[@id='root']/div/header/nav/div/a/span)[1]",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//span[contains(.,'Chào, Test User')]",
+              "xpath:innerText"
+            ]
+          ]
+        },
+        {
+          "command": "waitForElementVisible",
+          "target": "css=main tbody tr:first-child",
+          "value": "5000",
+          "id": "9949812d-629e-4b16-8482-b279721d14f1"
+        },
+        {
+          "command": "executeScript",
+          "target": "return document.querySelector('main tbody tr:first-child td:nth-child(3)')\n  .textContent.replace(/[^0-9]/g, '');",
+          "value": "savedTotal",
+          "id": "89e98ed3-db0f-4b5e-8084-49f3db135a7b"
+        },
+        {
+          "command": "assert",
+          "target": "savedTotal",
+          "value": "9950000",
+          "id": "bf6260e1-fa9f-46dd-9c42-e8395ed340bc"
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "dependencies": {},
+    "tests": [],
+    "jest": {
+      "extraGlobals": []
+    }
+  }
+}
